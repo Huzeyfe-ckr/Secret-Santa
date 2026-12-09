@@ -1,7 +1,8 @@
-# 🎅 Secret Santa — La Poste du Pôle Nord
+# 🎄🥷 Secret Santa — Édition ninja
 
-Single Page Application pour organiser un **Secret Santa en mode _Pass & Play_** : un seul appareil
-circule de main en main, chacun ouvre son enveloppe et découvre en secret à qui il offre un cadeau.
+Single Page Application pour organiser un **Secret Santa en mode _Pass & Play_**, dans un village ninja sous la neige :
+un seul appareil circule de main en main, chacun brise le sceau de son **parchemin de mission** et découvre
+en secret à qui il offre un cadeau.
 
 > Mini-projet R5.DWeb-DI.05 — BUT MMI 3
 
@@ -13,13 +14,13 @@ circule de main en main, chacun ouvre son enveloppe et découvre en secret à qu
 
 | Écran | Contenu |
 | --- | --- |
-| **1. Accueil** | Identité « Poste du Pôle Nord » (nuit polaire, aurores, neige, sapins), titre animé lettre par lettre, boules de Noël qui se balancent, tampon postal rotatif, CTA. |
-| **2. Participants** | Ajout par **Entrée** ou bouton, refus des champs vides et des **doublons insensibles à la casse** (`Lucas` = `lucas` = `  LUCAS `), suppression d'un nom, liste animée (entrée/sortie/réorganisation), état vide, lancement bloqué sous 3 participants. |
-| **3. Tirage & révélation** | Animation de mélange, grille d'enveloppes scellées, parcours anti-spoiler en 3 temps (passer l'appareil → ouvrir l'enveloppe → refermer), progression, vue organisateur protégée par une modale « Attention aux spoilers ». |
+| **1. Accueil** | Village ninja enneigé sous la pleine lune : **torii vermillon** décoré d'une guirlande lumineuse qui se dresse, titre écrit lettre par lettre au pinceau, kunai lancé qui se plante dans le portique, lanternes en papier qui se balancent, neige, sapin et cadeaux. Puis sections animées **au scroll** avec des **stickers** illustrés : « Comment ça marche » (guirlande de lanternes), ninja qui livre un cadeau en courant de toit en toit, apparition dans un nuage de fumée, CTA. |
+| **2. Le clan (participants)** | Ajout par **Entrée** ou bouton, refus des champs vides et des **doublons insensibles à la casse** (`Lucas` = `lucas` = `  LUCAS `), suppression d'un nom, liste animée (entrée/sortie/réorganisation), état vide, lancement bloqué sous 3 participants. |
+| **3. Missions (tirage & révélation)** | Mélange des parchemins dans un nuage de fumée, grille de parchemins scellés, parcours anti-spoiler en 3 temps (passer l'appareil → dérouler le parchemin → le rouler), progression, vue organisateur protégée par une modale « Attention aux spoilers ». |
 
 Bonus :
 
-- 💾 **Persistance** `localStorage` : liste, tirage et enveloppes déjà ouvertes survivent à un rechargement (données relues puis **validées** avant usage).
+- 💾 **Persistance** `localStorage` : liste, tirage et parchemins déjà lus survivent à un rechargement (données relues puis **validées** avant usage).
 - 📱 **Responsive mobile-first** : barre d'action fixée sous le pouce, modales en _bottom sheet_ sur mobile, testé de 320 px à 1280 px.
 - ♿ **Accessibilité** : `role="dialog"`, focus piégé et restauré dans les modales, fermeture par Échap, messages d'erreur `role="alert"`, `aria-live` sur les compteurs, respect de `prefers-reduced-motion`.
 - 🔁 Refaire le tirage, modifier les participants, nouvelle partie (toutes ces actions sont confirmées).
@@ -27,23 +28,39 @@ Bonus :
 ## 🧱 Stack
 
 - **React 19** + **Vite**
-- **Tailwind CSS v4** — thème personnalisé déclaré dans `@theme` ([`src/index.css`](src/index.css)) : palettes `night`, `frost`, `gold`, `holly`, `pine`, `paper`, polices, ombres + utilitaires maison (`text-gilded`, `airmail`, `frosted`…)
+- **Tailwind CSS v4** — thème personnalisé déclaré dans `@theme` ([`src/index.css`](src/index.css)) : palettes `night`, `mist`, `flame`, `seal`, `bamboo`, `sakura`, `paper`, polices, ombres + utilitaires maison (`text-blaze`, `ink-outline`, `glass`, `paper-grain`, `sticker`…)
 - **Motion** (`motion/react`) pour toutes les animations clés
-- **Lucide** pour les icônes, **Fraunces** + **Manrope** (Fontsource, hébergées localement)
+- **Lucide** pour les icônes, **Shojumaru** (titres au pinceau), **Kaushan Script** (écriture des parchemins) et **Manrope** (Fontsource, hébergées localement)
 - **Vitest** pour les tests unitaires de la logique
+
+## 🎨 Stickers & personnages
+
+**Tes propres images de personnages** : dépose-les dans [`src/assets/personnages/`](src/assets/personnages/LISEZ-MOI.md)
+(`naruto.png`, `jiraiya.png`, `kakashi.png`…). Vite les indexe au build (`import.meta.glob`) et le composant
+[`Character`](src/components/stickers/Character.jsx) les affiche comme des stickers (contour découpé, animations, bonnet de
+Noël). La correspondance fichier → emplacement et la position des bonnets se règlent dans [`src/cast.js`](src/cast.js).
+Sans image, chaque emplacement affiche un ninja de remplacement dessiné en SVG.
+
+Les autres illustrations sont **dessinées en SVG dans le projet** ([`src/components/stickers`](src/components/stickers)) :
+ninjas de remplacement (apprenti, vieux maître, kunoichi, chat ninja), bonnet de Père Noël (pompon qui se balance), sapin,
+cadeau, sucre d'orge, bol de ramen, shuriken, kunai, panneau des missions ; décor : lanternes, torii enneigé, village.
+Le liseré blanc « découpé » vient de l'utilitaire Tailwind `sticker` (plusieurs `drop-shadow` empilés), déclaré dans
+[`src/index.css`](src/index.css) : il épouse la forme de n'importe quelle image à fond transparent.
 
 ## 🗂️ Architecture
 
 ```
 src/
 ├── App.jsx                     # routage entre écrans + transitions (AnimatePresence)
+├── cast.js                     # emplacements des personnages (fichier image → sticker, bonnet)
+├── assets/personnages/         # tes images de personnages (voir LISEZ-MOI.md)
 ├── index.css                   # thème Tailwind (@theme) + utilitaires
 ├── state/santaReducer.js       # état global (useReducer) + hydratation sécurisée
 ├── hooks/usePersistentReducer.js  # useReducer synchronisé avec localStorage
 ├── lib/
 │   ├── draw.js                 # algorithme de tirage + vérification  (+ draw.test.js)
 │   ├── names.js                # validation des prénoms               (+ names.test.js)
-│   └── palette.js              # couleurs des avatars « boules de Noël »
+│   └── palette.js              # couleurs des avatars « têtes de ninja »
 ├── screens/
 │   ├── LandingScreen.jsx       # écran 1
 │   ├── ParticipantsScreen.jsx  # écran 2
@@ -51,9 +68,11 @@ src/
 └── components/
     ├── Header.jsx              # logo + indicateur d'étapes
     ├── ui/                     # Button, Modal, ConfirmModal (design system)
-    ├── decor/                  # NightSky, Snowfall, PineHills, Postmark, HangingOrnament, EnvelopeMark
-    ├── participants/           # ParticipantForm, ParticipantList, Bauble
-    └── draw/                   # Envelope, RevealOverlay, ShuffleIntro, NameTile, RecapModal, ConfettiBurst
+    ├── decor/                  # NightSky, Snowfall, VillageSkyline, Lantern, SealStamp, ScrollMark
+    ├── stickers/               # Character (images perso), SantaHat, illustrations SVG + wrapper Sticker
+    ├── landing/                # sections de l'accueil : Hero (+ Torii), HowItWorks (+ LanternString), RooftopRun, FinalCall
+    ├── participants/           # ParticipantForm, ParticipantList, NinjaBadge
+    └── draw/                   # MissionScroll, RevealOverlay, ShuffleIntro, NameTile, RecapModal, ConfettiBurst
 ```
 
 Le **reducer reste pur** : le hasard du tirage est calculé dans `App.jsx` puis transmis dans l'action `SET_DRAW`.
@@ -76,10 +95,16 @@ Les tests lancent 1 000 tirages de 3 à 30 participants.
 ## 🎬 Animations (Motion)
 
 - **Transitions d'écrans** : `AnimatePresence mode="wait"`.
-- **Accueil** : titre lettre par lettre (variants + `staggerChildren`), ornements à ressort, reflet sur le CTA, aurores, étoiles, neige.
+- **Accueil** : torii qui se dresse en ressort, titre lettre par lettre (variants + `staggerChildren`), kunai lancé qui se plante puis vibre, guirlande du torii qui clignote, lanternes à ressort qui rayonnent, nuages qui dérivent, neige, pompons des bonnets qui se balancent, reflet sur le CTA.
+- **Animations au scroll** (`useScroll` + `useTransform`) :
+  - le contenu du hero s'estompe et recule pendant que le torii et les stickers défilent en **parallaxe** ;
+  - la **guirlande de lanternes** se tend (`pathLength`) et les lanternes s'allument une à une ;
+  - un **ninja court de toit en toit** devant la lune : trois bonds en arc (`useTransform` avec une fonction), un salto au milieu, suivi de ses **images rémanentes** ;
+  - un **nuage de fumée** enfle (« Pouf ! ») et le vieux maître apparaît quand il se dissipe.
+- **Stickers** (`whileInView`) : ils « se collent » avec un rebond en entrant dans l'écran, flottent, se soulèvent au survol et peuvent être tirés à la souris (`drag` + `dragSnapToOrigin`).
 - **Liste** : `AnimatePresence mode="popLayout"` + `layout` pour l'entrée, la sortie et le replacement des étiquettes ; secousse du champ en cas d'erreur (`useAnimate`).
-- **Mélange** : enveloppes qui virevoltent via keyframes.
-- **Révélation** : timeline `useAnimate` en 4 temps — le sceau saute, le rabat pivote en 3D (`rotateX`), la lettre glisse hors de l'enveloppe puis passe devant en ressort ; confettis ; fermeture inverse.
+- **Mélange** : parchemins qui virevoltent via keyframes, puis se posent dans un nuage de fumée.
+- **Révélation** : timeline `useAnimate` — le sceau saute, le cordon se dénoue, les deux rouleaux s'écartent pendant que le papier se dévoile depuis le centre (`clip-path`), le prénom s'écrit au pinceau, le tampon 秘 est apposé ; confettis de Noël et shuriken ; fermeture inverse.
 - **Micro-interactions** : `whileHover` / `whileTap` sur les boutons et tuiles, barre de progression, pastilles du minimum de participants.
 
 `MotionConfig reducedMotion="user"` + `useReducedMotion` : les séquences deviennent instantanées si l'utilisateur le demande.
@@ -102,4 +127,3 @@ npm run preview   # prévisualiser le build
 Activer une fois : _Settings → Pages → Source : GitHub Actions_.
 
 **Vercel** — importer le dépôt, preset « Vite » détecté automatiquement (build `npm run build`, sortie `dist`).
-# Secret-Santa

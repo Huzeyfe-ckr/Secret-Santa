@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Secret Santa — « Édition ninja »
+   Thème Tailwind CSS v4 : tous les tokens (couleurs, polices, ombres)
+   sont déclarés dans @theme et deviennent des classes utilitaires
+   (bg-night-900, text-flame-300, font-display, shadow-glow…).
+   ========================================================================== */
+
+@import '@fontsource/shojumaru';
+@import '@fontsource/kaushan-script';
+@import '@fontsource-variable/manrope';
+@import 'tailwindcss';
+
+@theme {
+  /* --- Typographie ------------------------------------------------------ */
+  --font-display: 'Shojumaru', ui-serif, Georgia, serif; /* titres, coups de pinceau */
+  --font-brush: 'Kaushan Script', cursive; /* écriture manuscrite des parchemins */
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-kanji: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif;
+
+  /* --- Nuit indigo (fonds) ---------------------------------------------- */
+  --color-night-950: #0a0918;
+  --color-night-900: #12102a;
+  --color-night-800: #1c1840;
+  --color-night-700: #29225a;
+  --color-night-600: #3a3078;
+
+  /* --- Brume (textes secondaires) --------------------------------------- */
+  --color-mist-50: #f7f5ff;
+  --color-mist-100: #ece8fb;
+  --color-mist-200: #d4cef0;
+  --color-mist-300: #b0a7d9;
+  --color-mist-400: #8b81bd;
+
+  /* --- Flamme (action principale) --------------------------------------- */
+  --color-flame-200: #ffe2b0;
+  --color-flame-300: #ffc46a;
+  --color-flame-400: #ffa13a;
+  --color-flame-500: #f57f1f;
+  --color-flame-600: #cf600d;
+
+  /* --- Vermillon (sceaux, torii, erreurs) ------------------------------- */
+  --color-seal-300: #ff9b8c;
+  --color-seal-400: #f4604c;
+  --color-seal-500: #dc3a2b;
+  --color-seal-600: #b82b1f;
+  --color-seal-700: #8a1d15;
+
+  /* --- Bambou (succès) -------------------------------------------------- */
+  --color-bamboo-300: #9fe5a9;
+  --color-bamboo-400: #5cc579;
+  --color-bamboo-500: #2f9c57;
+  --color-bamboo-700: #1a5c34;
+
+  /* --- Sakura (touches douces) ------------------------------------------ */
+  --color-sakura-200: #ffdbe5;
+  --color-sakura-300: #ffb5c9;
+  --color-sakura-400: #f388a7;
+
+  /* --- Parchemin ---------------------------------------------------------- */
+  --color-paper-50: #fdf7e6;
+  --color-paper-100: #f5e9cc;
+  --color-paper-200: #ead5a8;
+  --color-paper-300: #d8ba80;
+  --color-paper-700: #6e5128;
+  --color-ink: #1d1611;
+
+  /* --- Ombres & lueurs -------------------------------------------------- */
+  --shadow-glow: 0 0 0 1px rgb(255 196 106 / 0.4), 0 10px 40px -8px rgb(245 127 31 / 0.6);
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 24px 60px -24px rgb(0 0 0 / 0.7);
+  --shadow-paper: 0 2px 0 rgb(255 255 255 / 0.6) inset, 0 18px 40px -16px rgb(0 0 0 / 0.65);
+
+  --radius-4xl: 2rem;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply min-h-dvh bg-night-950 font-sans text-mist-100 antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  ::selection {
+    @apply bg-flame-400 text-night-950;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-flame-300;
+  }
+
+  /* Shojumaru n'existe qu'en graisse 400 : pas de faux gras ni de faux italique */
+  .font-display,
+  .font-brush {
+    font-synthesis: none;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+/* ==========================================================================
+   Utilitaires maison (composables avec les classes Tailwind)
+   ========================================================================== */
+
+/* Titre « coup de pinceau » : dégradé soleil couchant + contour encré */
+@utility text-blaze {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-flame-200) 0%,
+    var(--color-flame-300) 35%,
+    var(--color-flame-500) 75%,
+    var(--color-seal-500) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Contour d'encre épais autour des titres (lisible sur tous les fonds) */
+@utility ink-outline {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.14em var(--color-ink);
+}
+
+/* Panneau voilé de brume (glassmorphism) */
+@utility glass {
+  background-color: rgb(28 24 64 / 0.58);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgb(212 206 240 / 0.12);
+  box-shadow: var(--shadow-card);
+}
+
+/* Grain de papier très léger */
+@utility paper-grain {
+  background-image:
+    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.55), transparent 45%),
+    radial-gradient(circle at 80% 90%, rgb(216 186 128 / 0.4), transparent 50%),
+    repeating-linear-gradient(90deg, rgb(110 81 40 / 0.035) 0 2px, transparent 2px 7px);
+}
+
+/* Marges sûres pour les mobiles à encoche */
+@utility safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Effet « sticker » : contour blanc découpé + ombre portée.
+   Les drop-shadow successifs s'additionnent et dessinent le liseré. */
+@utility sticker {
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff)
+    drop-shadow(0 -3px 0 #fff) drop-shadow(0 12px 14px rgb(0 0 0 / 0.45));
+}

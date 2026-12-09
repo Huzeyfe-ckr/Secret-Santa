@@ -1,0 +1,13 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+// base: './' → chemins relatifs : le build fonctionne aussi bien sur
+// GitHub Pages (sous-dossier /nom-du-repo/) que sur Vercel (racine).
+export default defineConfig({
+  base: './',
+  plugins: [react(), tailwindcss()],
+  test: {
+    environment: 'node',
+  },
+})

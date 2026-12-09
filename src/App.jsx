@@ -1,0 +1,80 @@
+import { useCallback } from 'react'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import NightSky from './components/decor/NightSky'
+import LandingScreen from './screens/LandingScreen'
+import ParticipantsScreen from './screens/ParticipantsScreen'
+import DrawScreen from './screens/DrawScreen'
+import { usePersistentReducer } from './hooks/usePersistentReducer'
+import { actions, hydrateState, initialState, santaReducer } from './state/santaReducer'
+import { drawAssignments } from './lib/draw'
+
+const STORAGE_KEY = 'secret-santa:v1'
+
+// Transition entre les écrans (AnimatePresence mode="wait").
+// Pas de `filter` ici : il casserait les éléments `position: fixed` des écrans.
+const pageVariants = {
+  initial: { opacity: 0, y: 32 },
+  enter: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+  exit: { opacity: 0, y: -24, transition: { duration: 0.28, ease: 'easeIn' } },
+}
+
+export default function App() {
+  const [state, dispatch] = usePersistentReducer(santaReducer, initialState, STORAGE_KEY, hydrateState)
+  const { screen, participants, assignments, revealed, drawId } = state
+
+  const goTo = useCallback((target) => dispatch(actions.goTo(target)), [dispatch])
+
+  // Le hasard est calculé ici (et non dans le reducer) pour garder ce dernier pur.
+  const launchDraw = useCallback(() => {
+    dispatch(actions.setDraw(drawAssignments(participants.map((p) => p.id))))
+  }, [dispatch, participants])
+
+  let page
+  if (screen === 'participants') {
+    page = (
+      <ParticipantsScreen
+        participants={participants}
+        onAdd={(name) => dispatch(actions.addParticipant(name))}
+        onRemove={(id) => dispatch(actions.removeParticipant(id))}
+        onClear={() => dispatch(actions.clearParticipants())}
+        onLaunch={launchDraw}
+        onHome={() => goTo('landing')}
+      />
+    )
+  } else if (screen === 'draw' && assignments) {
+    page = (
+      <DrawScreen
+        key={drawId} // nouveau tirage → écran remonté → animation de mélange rejouée
+        participants={participants}
+        assignments={assignments}
+        revealed={revealed}
+        onRevealed={(id) => dispatch(actions.markRevealed(id))}
+        onRedraw={launchDraw}
+        onEditParticipants={() => dispatch(actions.cancelDraw())}
+        onHome={() => goTo('landing')}
+      />
+    )
+  } else {
+    page = (
+      <LandingScreen
+        hasSession={participants.length > 0}
+        hasDraw={Boolean(assignments)}
+        onStart={() => goTo(assignments ? 'draw' : 'participants')}
+        onReset={() => dispatch(actions.resetAll())}
+      />
+    )
+  }
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <NightSky />
+      <div className="relative z-10 min-h-dvh">
+        <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
+          <motion.div key={screen} variants={pageVariants} initial="initial" animate="enter" exit="exit">
+            {page}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
+  )
+}
