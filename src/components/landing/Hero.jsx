@@ -1,11 +1,10 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { motion, useScroll, useTransform } from 'motion/react'
 import { ChevronDown } from 'lucide-react'
 import Lantern from '../decor/Lantern'
 import SealStamp from '../decor/SealStamp'
-import { Character, Gift, Kunai, Ramen, Sapin, Shuriken, Sticker } from '../stickers'
+import { Character, Gift, Ramen, Sapin, Shuriken, Sticker } from '../stickers'
 import StartActions from './StartActions'
-import Torii from './Torii'
 
 const container = {
   hidden: {},
@@ -36,32 +35,10 @@ function AnimatedWord({ word, className }) {
   )
 }
 
-/** Kunai lancé qui vient se planter dans le pilier du portique, puis vibre. */
-function ThrownKunai({ className = '' }) {
-  const reduce = useReducedMotion()
-  return (
-    <motion.div
-      className={`pointer-events-none absolute ${className}`}
-      initial={reduce ? false : { x: '-120vw', opacity: 1 }}
-      animate={{ x: 0, rotate: reduce ? 90 : [90, 84, 95, 88, 91, 90] }}
-      transition={{
-        x: { duration: 0.45, delay: 1.5, ease: [0.2, 0.9, 0.3, 1] },
-        rotate: { duration: 0.7, delay: 1.95, ease: 'easeOut' },
-      }}
-      style={{ rotate: 90 }}
-      aria-hidden
-    >
-      <div className="sticker">
-        <Kunai className="w-full" />
-      </div>
-    </motion.div>
-  )
-}
-
 /**
- * Section d'accueil : un portique vermillon sous la pleine lune.
- *   - le torii se dresse, le titre s'écrit lettre par lettre, un kunai vient se planter ;
- *   - autour, lanternes et stickers ninjas en parallaxe.
+ * Section d'accueil, devant le village de Konoha enneigé (fond fixe, voir NightSky) :
+ *   - le titre s'écrit lettre par lettre au pinceau ;
+ *   - autour, lanternes et stickers des personnages en parallaxe.
  * Au scroll, le contenu s'estompe et recule.
  */
 export default function Hero({ ctaLabel, onStart, hasSession, onAskReset }) {
@@ -70,39 +47,13 @@ export default function Hero({ ctaLabel, onStart, hasSession, onAskReset }) {
   const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -120])
   const contentScale = useTransform(scrollYProgress, [0, 1], [1, 0.9])
-  const toriiY = useTransform(scrollYProgress, [0, 1], [0, 140])
 
   const scrollToSteps = () => document.getElementById('comment')?.scrollIntoView({ behavior: 'smooth' })
 
   return (
     <section ref={ref} className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-5 pt-28 pb-36 text-center sm:pt-24">
-      {/* Pleine lune */}
-      <div className="pointer-events-none absolute top-[8%] -right-12 size-52 sm:top-[12%] sm:right-[8%] sm:size-72" aria-hidden>
-        <div className="absolute -inset-1/2 rounded-full bg-[radial-gradient(circle,rgb(255_226_176/0.25),transparent_62%)]" />
-        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_38%_35%,#fffaf0_0%,#fde9c4_55%,#f2cd93_100%)] shadow-[0_0_80px_10px_rgb(255_210_150/0.25)]" />
-        <span className="absolute top-[30%] left-[58%] size-[16%] rounded-full bg-[#ecd0a0]/60" />
-        <span className="absolute top-[58%] left-[30%] size-[11%] rounded-full bg-[#ecd0a0]/55" />
-        <span className="absolute top-[20%] left-[28%] size-[7%] rounded-full bg-[#ecd0a0]/50" />
-      </div>
-
       {/* Lueur du couchant derrière le portique */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-[radial-gradient(ellipse_60%_55%_at_50%_70%,rgb(245_127_31/0.28),transparent_70%)]" aria-hidden />
-
-      {/* Portique */}
-      <motion.div
-        style={{ y: toriiY }}
-        className="pointer-events-none absolute bottom-12 left-1/2 w-[104vw] max-w-[760px] -translate-x-1/2 sm:bottom-10 sm:w-[96vw]"
-      >
-        <motion.div
-          className="origin-bottom"
-          initial={{ opacity: 0, scaleY: 0.4 }}
-          animate={{ opacity: 1, scaleY: 1 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 14, delay: 0.1 }}
-        >
-          <Torii className="w-full opacity-90 drop-shadow-[0_20px_40px_rgb(0_0_0/0.5)]" />
-        </motion.div>
-        <ThrownKunai className="top-[56%] left-[12%] w-[4%]" />
-      </motion.div>
 
       {/* Lanternes */}
       <Lantern className="left-[5%] sm:left-[10%]" length={40} size={40} kanji="忍" delay={0.4} />
@@ -133,7 +84,7 @@ export default function Hero({ ctaLabel, onStart, hasSession, onAskReset }) {
       {/* Titre + accroche + CTA */}
       <motion.div style={{ opacity: contentOpacity, y: contentY, scale: contentScale }} className="relative z-10">
         <motion.div className="flex max-w-3xl flex-col items-center" variants={container} initial="hidden" animate="show">
-          <motion.p variants={item} className="text-xs font-bold tracking-[0.35em] text-flame-300 uppercase sm:text-sm">
+          <motion.p variants={item} className="text-[0.68rem] font-bold tracking-[0.22em] text-flame-300 uppercase min-[400px]:text-xs min-[400px]:tracking-[0.35em] sm:text-sm">
             Édition ninja · Missions de Noël
           </motion.p>
 

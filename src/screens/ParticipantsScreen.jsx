@@ -24,12 +24,13 @@ export default function ParticipantsScreen({ participants, onAdd, onRemove, onCl
         <div className="flex items-end justify-between gap-3">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
             <p className="text-xs font-bold tracking-[0.3em] text-flame-300 uppercase">Étape 1 · Le clan</p>
-            <h2 className="ink-outline mt-2 font-display text-4xl text-mist-50 sm:text-5xl">Qui rejoint le clan&nbsp;?</h2>
-            <p className="mt-3 max-w-lg text-mist-300">
+            <h2 className="ink-outline mt-2 font-display text-[2rem] leading-tight text-mist-50 min-[400px]:text-4xl sm:text-5xl">Qui rejoint le clan&nbsp;?</h2>
+            <p className="mt-3 max-w-lg text-mist-100 drop-shadow-[0_2px_6px_rgb(0_0_0/0.9)]">
               Ajoute le prénom de chaque ninja qui participe à l’échange de cadeaux.
             </p>
           </motion.div>
-          <Sticker className="-mb-4 w-20 shrink-0 sm:w-28" rotate={8} delay={0.35} from="right">
+          {/* Sticker « qui dépasse » : ses mains s'accrochent au rebord du panneau juste en dessous */}
+          <Sticker className="relative z-10 -mb-10 w-22 shrink-0 min-[400px]:w-28 sm:w-36" rotate={0} delay={0.35} from="bottom">
             <Character slot="participants" />
           </Sticker>
         </div>

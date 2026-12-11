@@ -70,13 +70,13 @@ export default function FinalCall({ ctaLabel, onStart, hasSession, onAskReset })
         transition={{ type: 'spring', stiffness: 120, damping: 18 }}
       >
         <h2 className="ink-outline mt-12 font-display text-4xl text-mist-50 sm:text-5xl">Prêts pour la mission de Noël&nbsp;?</h2>
-        <p className="mx-auto mt-3 max-w-md text-mist-300">
+        <p className="mx-auto mt-3 max-w-md text-mist-100 drop-shadow-[0_2px_6px_rgb(0_0_0/0.9)]">
           Il ne faut qu’une minute pour préparer les parchemins. Les ninjas du Père Noël s’occupent du reste.
         </p>
         <div className="mt-8">
           <StartActions label={ctaLabel} onStart={onStart} hasSession={hasSession} onAskReset={onAskReset} />
         </div>
-        <p className="mt-6 inline-flex items-center gap-2 text-xs text-mist-400">
+        <p className="mt-6 inline-flex items-center gap-2 text-xs text-mist-200 drop-shadow-[0_1px_4px_rgb(0_0_0/0.9)]">
           <HardDriveDownload className="size-3.5" aria-hidden /> Votre partie est sauvegardée sur cet appareil.
         </p>
       </motion.div>

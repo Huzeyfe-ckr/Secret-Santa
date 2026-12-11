@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { house } from '../decor/VillageSkyline'
+import { house } from '../decor/roofs'
 import { Character, Gift } from '../stickers'
 
 const START = 0.1
@@ -36,7 +36,7 @@ const ROOFS = [
 ]
 
 /**
- * Scène pilotée par le scroll : un ninja file de toit en toit devant la lune,
+ * Scène pilotée par le scroll : un ninja file de toit en toit au-dessus du village enneigé,
  * en trois bonds (dont un salto), suivi de ses images rémanentes.
  */
 export default function RooftopRun() {
@@ -44,8 +44,6 @@ export default function RooftopRun() {
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
 
-  const moonY = useTransform(scrollYProgress, [0, 1], [90, -90])
-  const moonScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.85, 1, 0.9])
   const textOpacity = useTransform(scrollYProgress, [0.15, 0.32, 0.62, 0.8], [0, 1, 1, 0])
   const textY = useTransform(scrollYProgress, [0.15, 0.4], [50, 0])
 
@@ -58,16 +56,6 @@ export default function RooftopRun() {
         </p>
       </motion.div>
 
-      {/* Lune */}
-      <motion.div
-        style={{ y: moonY, scale: moonScale }}
-        className="absolute top-[34%] left-1/2 size-56 -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_38%_35%,#fffaf0,#fde9c4_55%,#f2cd93)] shadow-[0_0_100px_30px_rgb(255_210_150/0.25)] sm:size-80"
-        aria-hidden
-      >
-        <span className="absolute top-[24%] left-[56%] size-[16%] rounded-full bg-[#ecd0a0]/60" />
-        <span className="absolute top-[58%] left-[28%] size-[11%] rounded-full bg-[#ecd0a0]/60" />
-      </motion.div>
-
       {/* Toits */}
       <svg
         viewBox="0 50 1000 100"
@@ -75,13 +63,19 @@ export default function RooftopRun() {
         aria-hidden
         focusable="false"
       >
-        <g fill="#0d0b1f">
+        {/* neige sur les toits : silhouette claire décalée vers le haut */}
+        <g fill="#eef2fd" transform="translate(0 -4)">
+          {ROOFS.map(([x, base, w, h]) => (
+            <path key={x} d={house(x, base, w, h)} />
+          ))}
+        </g>
+        <g fill="#14112e">
           {ROOFS.map(([x, base, w, h]) => (
             <path key={x} d={house(x, base, w, h)} />
           ))}
         </g>
       </svg>
-      <div className="absolute inset-x-0 bottom-0 h-[14.5%] bg-[#0d0b1f]" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-[14.5%] bg-linear-to-b from-[#14112e] to-transparent" aria-hidden />
 
       {/* Ninja + images rémanentes */}
       {reduce ? (

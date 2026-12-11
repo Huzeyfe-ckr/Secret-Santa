@@ -75,15 +75,15 @@ export default function MissionScroll({ giverName, receiverName, isOpen, onSealC
         <div className="relative flex h-full flex-col items-center justify-center px-[13%] text-center text-ink">
           <span
             data-stamp
-            className="absolute top-[14%] right-[11%] grid size-9 rotate-[-8deg] place-items-center rounded-md border-2 border-seal-500 font-kanji text-lg font-bold text-seal-500 opacity-0 sm:size-11 sm:text-2xl"
+            className="absolute top-[3%] right-[7%] grid size-9 rotate-[-8deg] place-items-center rounded-md border-2 border-seal-500 bg-paper-50/80 font-kanji text-lg font-bold text-seal-500 opacity-0 sm:size-11 sm:text-2xl"
             aria-hidden
           >
             秘
           </span>
           <p className="text-[0.6rem] font-extrabold tracking-[0.28em] text-seal-600 uppercase sm:text-[0.68rem]">
-            Mission de Noël top secrète
+            Mission top secrète
           </p>
-          <p className="mt-1 max-w-[85%] truncate font-brush text-base text-paper-700 sm:text-lg">{giverName}, ta mission :</p>
+          <p className="mt-1 line-clamp-2 max-w-full font-brush text-base leading-tight text-paper-700 sm:text-lg">{giverName}, ta mission de Noël :</p>
           <p className="mt-1 text-[0.6rem] font-extrabold tracking-[0.2em] text-paper-700/80 uppercase sm:text-[0.68rem]">
             offrir un cadeau à
           </p>

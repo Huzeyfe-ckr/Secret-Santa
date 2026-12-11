@@ -38,7 +38,7 @@
   --color-flame-500: #f57f1f;
   --color-flame-600: #cf600d;
 
-  /* --- Vermillon (sceaux, torii, erreurs) ------------------------------- */
+  /* --- Vermillon (sceaux, erreurs) ------------------------------- */
   --color-seal-300: #ff9b8c;
   --color-seal-400: #f4604c;
   --color-seal-500: #dc3a2b;
@@ -157,4 +157,9 @@
 @utility sticker {
   filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff)
     drop-shadow(0 -3px 0 #fff) drop-shadow(0 12px 14px rgb(0 0 0 / 0.45));
+}
+
+/* Images de personnages qui ont déjà leur propre liseré blanc : on garde seulement l'ombre portée */
+.sticker:has([data-outline='none']) {
+  filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.45));
 }

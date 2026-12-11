@@ -40,7 +40,7 @@ export default function HowItWorks() {
         transition={{ type: 'spring', stiffness: 120, damping: 18 }}
       >
         <h2 className="ink-outline font-display text-4xl text-mist-50 sm:text-6xl">Comment ça marche&nbsp;?</h2>
-        <p className="mt-3 text-mist-300">Trois étapes, un seul téléphone, zéro spoiler. Discrétion de ninja garantie.</p>
+        <p className="mt-3 text-mist-100 drop-shadow-[0_2px_6px_rgb(0_0_0/0.9)]">Trois étapes, un seul téléphone, zéro spoiler. Discrétion de ninja garantie.</p>
       </motion.div>
 
       <LanternString progress={scrollYProgress} className="mx-auto mt-6 w-full max-w-xl" />

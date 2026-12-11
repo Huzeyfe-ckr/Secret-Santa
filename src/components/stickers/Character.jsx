@@ -1,4 +1,4 @@
-import { CAST } from '../../cast'
+import { CAST, OWN_BORDER } from '../../cast'
 import SantaHat from './SantaHat'
 
 // Images déposées dans src/assets/personnages/, indexées au build par Vite :
@@ -11,11 +11,11 @@ const IMAGES = Object.fromEntries(
   Object.entries(FILES).map(([path, url]) => [path.split('/').pop().replace(/\.[^.]+$/, '').toLowerCase(), url]),
 )
 
-/** URL de la première image trouvée parmi `files`, sinon null. */
+/** Première image trouvée parmi `files` ({ name, url }), sinon null. */
 export function findImage(files) {
-  for (const name of files) {
-    const url = IMAGES[name.toLowerCase()]
-    if (url) return url
+  for (const file of files) {
+    const name = file.toLowerCase()
+    if (IMAGES[name]) return { name, url: IMAGES[name] }
   }
   return null
 }
@@ -29,14 +29,15 @@ export default function Character({ slot, className = '', hat = true }) {
   const role = CAST[slot]
   if (!role) throw new Error(`Emplacement de personnage inconnu : ${slot}`)
 
-  const src = findImage(role.files)
+  const image = findImage(role.files)
   const Fallback = role.fallback.component
-  const hatPosition = src ? role.hat : role.fallback.hat
+  const hatPosition = image ? role.hat : role.fallback.hat
 
   return (
-    <div className={`relative ${className}`}>
-      {src ? (
-        <img src={src} alt="" draggable={false} className="block h-auto w-full select-none" />
+    // data-outline="none" : le parent .sticker n'ajoute que l'ombre (voir index.css)
+    <div className={`relative ${className}`} data-outline={image && OWN_BORDER.includes(image.name) ? 'none' : undefined}>
+      {image ? (
+        <img src={image.url} alt="" draggable={false} className="block h-auto w-full select-none" />
       ) : (
         <Fallback className="block w-full" {...role.fallback.props} />
       )}

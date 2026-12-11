@@ -14,14 +14,14 @@ en secret à qui il offre un cadeau.
 
 | Écran | Contenu |
 | --- | --- |
-| **1. Accueil** | Village ninja enneigé sous la pleine lune : **torii vermillon** décoré d'une guirlande lumineuse qui se dresse, titre écrit lettre par lettre au pinceau, kunai lancé qui se plante dans le portique, lanternes en papier qui se balancent, neige, sapin et cadeaux. Puis sections animées **au scroll** avec des **stickers** illustrés : « Comment ça marche » (guirlande de lanternes), ninja qui livre un cadeau en courant de toit en toit, apparition dans un nuage de fumée, CTA. |
+| **1. Accueil** | Fond fixe : **le village de Konoha sous la neige** (image fournie, assombrie en ambiance nuit, légère parallaxe), neige animée par-dessus ; titre écrit lettre par lettre au pinceau, lanternes en papier qui se balancent, sapin, cadeaux et personnages en stickers. Puis sections animées **au scroll** avec des **stickers** illustrés : « Comment ça marche » (guirlande de lanternes), ninja qui livre un cadeau en courant de toit en toit, apparition dans un nuage de fumée, CTA. |
 | **2. Le clan (participants)** | Ajout par **Entrée** ou bouton, refus des champs vides et des **doublons insensibles à la casse** (`Lucas` = `lucas` = `  LUCAS `), suppression d'un nom, liste animée (entrée/sortie/réorganisation), état vide, lancement bloqué sous 3 participants. |
 | **3. Missions (tirage & révélation)** | Mélange des parchemins dans un nuage de fumée, grille de parchemins scellés, parcours anti-spoiler en 3 temps (passer l'appareil → dérouler le parchemin → le rouler), progression, vue organisateur protégée par une modale « Attention aux spoilers ». |
 
 Bonus :
 
 - 💾 **Persistance** `localStorage` : liste, tirage et parchemins déjà lus survivent à un rechargement (données relues puis **validées** avant usage).
-- 📱 **Responsive mobile-first** : barre d'action fixée sous le pouce, modales en _bottom sheet_ sur mobile, testé de 320 px à 1280 px.
+- 📱 **Pensé pour le mobile** : barre d'action fixée sous le pouce, modales en _bottom sheet_, tailles de titres et de stickers adaptées aux petits écrans ; testé à 320, 360 et 390 px (et jusqu'à 1280 px).
 - ♿ **Accessibilité** : `role="dialog"`, focus piégé et restauré dans les modales, fermeture par Échap, messages d'erreur `role="alert"`, `aria-live` sur les compteurs, respect de `prefers-reduced-motion`.
 - 🔁 Refaire le tirage, modifier les participants, nouvelle partie (toutes ces actions sont confirmées).
 
@@ -43,7 +43,7 @@ Sans image, chaque emplacement affiche un ninja de remplacement dessiné en SVG.
 
 Les autres illustrations sont **dessinées en SVG dans le projet** ([`src/components/stickers`](src/components/stickers)) :
 ninjas de remplacement (apprenti, vieux maître, kunoichi, chat ninja), bonnet de Père Noël (pompon qui se balance), sapin,
-cadeau, sucre d'orge, bol de ramen, shuriken, kunai, panneau des missions ; décor : lanternes, torii enneigé, village.
+cadeau, sucre d'orge, bol de ramen, shuriken, kunai, panneau des missions ; décor : lanternes, toits enneigés.
 Le liseré blanc « découpé » vient de l'utilitaire Tailwind `sticker` (plusieurs `drop-shadow` empilés), déclaré dans
 [`src/index.css`](src/index.css) : il épouse la forme de n'importe quelle image à fond transparent.
 
@@ -68,9 +68,9 @@ src/
 └── components/
     ├── Header.jsx              # logo + indicateur d'étapes
     ├── ui/                     # Button, Modal, ConfirmModal (design system)
-    ├── decor/                  # NightSky, Snowfall, VillageSkyline, Lantern, SealStamp, ScrollMark
+    ├── decor/                  # NightSky (fond Konoha), Snowfall, Lantern, SealStamp, ScrollMark, roofs
     ├── stickers/               # Character (images perso), SantaHat, illustrations SVG + wrapper Sticker
-    ├── landing/                # sections de l'accueil : Hero (+ Torii), HowItWorks (+ LanternString), RooftopRun, FinalCall
+    ├── landing/                # sections de l'accueil : Hero, HowItWorks (+ LanternString), RooftopRun, FinalCall
     ├── participants/           # ParticipantForm, ParticipantList, NinjaBadge
     └── draw/                   # MissionScroll, RevealOverlay, ShuffleIntro, NameTile, RecapModal, ConfettiBurst
 ```
@@ -95,11 +95,11 @@ Les tests lancent 1 000 tirages de 3 à 30 participants.
 ## 🎬 Animations (Motion)
 
 - **Transitions d'écrans** : `AnimatePresence mode="wait"`.
-- **Accueil** : torii qui se dresse en ressort, titre lettre par lettre (variants + `staggerChildren`), kunai lancé qui se plante puis vibre, guirlande du torii qui clignote, lanternes à ressort qui rayonnent, nuages qui dérivent, neige, pompons des bonnets qui se balancent, reflet sur le CTA.
+- **Accueil** : fond de Konoha qui recule à l'ouverture puis suit le défilement en parallaxe, titre lettre par lettre (variants + `staggerChildren`), lanternes à ressort qui rayonnent, nuages qui dérivent, neige, pompons des bonnets qui se balancent, reflet sur le CTA.
 - **Animations au scroll** (`useScroll` + `useTransform`) :
-  - le contenu du hero s'estompe et recule pendant que le torii et les stickers défilent en **parallaxe** ;
+  - le contenu du hero s'estompe et recule pendant que les stickers défilent en **parallaxe** ;
   - la **guirlande de lanternes** se tend (`pathLength`) et les lanternes s'allument une à une ;
-  - un **ninja court de toit en toit** devant la lune : trois bonds en arc (`useTransform` avec une fonction), un salto au milieu, suivi de ses **images rémanentes** ;
+  - un **ninja court de toit en toit** au-dessus du village enneigé : trois bonds en arc (`useTransform` avec une fonction), un salto au milieu, suivi de ses **images rémanentes** ;
   - un **nuage de fumée** enfle (« Pouf ! ») et le vieux maître apparaît quand il se dissipe.
 - **Stickers** (`whileInView`) : ils « se collent » avec un rebond en entrant dans l'écran, flottent, se soulèvent au survol et peuvent être tirés à la souris (`drag` + `dragSnapToOrigin`).
 - **Liste** : `AnimatePresence mode="popLayout"` + `layout` pour l'entrée, la sortie et le replacement des étiquettes ; secousse du champ en cas d'erreur (`useAnimate`).

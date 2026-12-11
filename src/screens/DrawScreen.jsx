@@ -50,8 +50,8 @@ export default function DrawScreen({ participants, assignments, revealed, onReve
               <div className="flex items-end justify-between gap-3">
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
                   <p className="text-xs font-bold tracking-[0.3em] text-flame-300 uppercase">Étape 2 · La révélation</p>
-                  <h2 className="ink-outline mt-2 font-display text-4xl text-mist-50 sm:text-5xl">À qui le tour&nbsp;?</h2>
-                  <p className="mt-3 max-w-lg text-mist-300">
+                  <h2 className="ink-outline mt-2 font-display text-[2rem] leading-tight text-mist-50 min-[400px]:text-4xl sm:text-5xl">À qui le tour&nbsp;?</h2>
+                  <p className="mt-3 max-w-lg text-mist-100 drop-shadow-[0_2px_6px_rgb(0_0_0/0.9)]">
                     Chacun son tour : touche ton prénom, déroule ton parchemin en secret, roule-le, puis passe l’appareil.
                   </p>
                 </motion.div>
