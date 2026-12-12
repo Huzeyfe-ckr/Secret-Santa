@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { X } from 'lucide-react'
 import { Gift, Sticker } from '../stickers'
 import NinjaBadge from './NinjaBadge'
+import NinjaText from '../ui/NinjaText'
 
 /**
  * Liste animée des participants.
@@ -74,7 +75,9 @@ function EmptyState() {
       <Sticker className="w-20" rotate={-8} draggable={false}>
         <Gift className="w-full" />
       </Sticker>
-      <p className="mt-4 font-display text-xl text-mist-50">La hotte du dojo est vide…</p>
+      <p className="mt-4 font-display text-xl text-mist-50">
+        <NinjaText>La hotte du dojo est vide…</NinjaText>
+      </p>
       <p className="mt-1 max-w-xs text-sm text-mist-300">
         Ajoute le prénom de chaque ninja. Il en faut au moins 3 pour lancer le tirage.
       </p>

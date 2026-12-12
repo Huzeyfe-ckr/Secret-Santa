@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { X } from 'lucide-react'
+import NinjaText from './NinjaText'
 
 const TONES = {
   default: 'bg-flame-300/15 text-flame-300',
@@ -90,7 +91,7 @@ export default function Modal({ open, onClose, title, icon: Icon, tone = 'defaul
             )}
 
             <h2 id={titleId} className="pr-8 font-display text-2xl text-mist-50 sm:text-3xl">
-              {title}
+              <NinjaText>{title}</NinjaText>
             </h2>
             <div className="mt-3 text-mist-200">{children}</div>
           </motion.div>

@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { HardDriveDownload } from 'lucide-react'
 import { CandyCane, Character, MissionBoard, Sticker } from '../stickers'
 import StartActions from './StartActions'
+import NinjaText from '../ui/NinjaText'
 
 const PUFFS = [
   { left: '8%', top: '40%', size: '46%' },
@@ -69,7 +70,9 @@ export default function FinalCall({ ctaLabel, onStart, hasSession, onAskReset })
         viewport={{ once: true, amount: 0.6 }}
         transition={{ type: 'spring', stiffness: 120, damping: 18 }}
       >
-        <h2 className="ink-outline mt-12 font-display text-4xl text-mist-50 sm:text-5xl">Prêts pour la mission de Noël&nbsp;?</h2>
+        <h2 className="ink-outline mt-12 font-display text-4xl text-mist-50 sm:text-5xl">
+          <NinjaText>Prêts pour la mission de Noël&nbsp;?</NinjaText>
+        </h2>
         <p className="mx-auto mt-3 max-w-md text-mist-100 drop-shadow-[0_2px_6px_rgb(0_0_0/0.9)]">
           Il ne faut qu’une minute pour préparer les parchemins. Les ninjas du Père Noël s’occupent du reste.
         </p>

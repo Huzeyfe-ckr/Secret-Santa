@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowLeft, Check, Hand, Info, Lock, Smartphone, X } from 'lucide-react'
+import { ArrowLeft, Check, ChevronsDown, Hand, Info, Lock, Smartphone, X } from 'lucide-react'
 import Button from '../ui/Button'
 import MissionScroll from './MissionScroll'
 import ConfettiBurst from './ConfettiBurst'
+import NinjaText from '../ui/NinjaText'
 
 const stepMotion = {
   initial: { opacity: 0, y: 30, scale: 0.97 },
@@ -13,22 +14,25 @@ const stepMotion = {
 }
 
 const HINTS = {
-  closed: 'Brise le sceau pour dérouler ton parchemin',
-  opening: 'Le parchemin se déroule…',
+  sealed: 'Brise le sceau pour libérer ton parchemin',
+  unsealed: 'Tire le rouleau vers le bas',
+  summoning: 'Invocation !',
   open: 'Retiens bien ce prénom !',
   closing: 'On roule le parchemin…',
+  closed: 'On roule le parchemin…',
 }
 
 /**
  * Parcours de révélation anti-spoiler, en plein écran, pour UN participant :
  *   1. « confirm »  : passe l'appareil à X, vérifie que personne ne regarde
- *   2. « scroll »   : X brise le sceau, le parchemin se déroule, il lit, puis le roule
+ *   2. « scroll »   : X déchire le talisman, tire le rouleau pour dérouler le parchemin,
+ *                     le prénom est « invoqué » dans un nuage de fumée, puis X le roule
  *   3. « done »     : confirmation, on peut passer l'appareil au suivant
  * Le destinataire n'est visible qu'à l'étape 2, parchemin déroulé.
  */
 export default function RevealOverlay({ giver, receiver, alreadyRevealed, onRevealed, onClose }) {
   const [step, setStep] = useState('confirm')
-  const [phase, setPhase] = useState('closed') // closed | opening | open | closing
+  const [phase, setPhase] = useState('sealed') // sealed | unsealed | summoning | open | closing | closed
   const onCloseRef = useRef(onClose)
   useEffect(() => {
     onCloseRef.current = onClose
@@ -45,18 +49,10 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
     }
   }, [])
 
-  function handleSealClick() {
-    if (phase === 'closed') setPhase('opening')
-  }
-
-  function handleAnimationComplete(state) {
-    if (state === 'open') {
-      setPhase('open')
-      onRevealed()
-    } else {
-      setPhase('closed')
-      setStep('done')
-    }
+  function handlePhaseChange(next) {
+    setPhase(next)
+    if (next === 'open') onRevealed()
+    if (next === 'closed') setStep('done')
   }
 
   return createPortal(
@@ -78,14 +74,14 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
         <X className="size-5" aria-hidden />
       </button>
 
-      <div className="flex min-h-full flex-col items-center justify-center px-5 py-16 text-center">
+      <div className="flex min-h-full flex-col items-center justify-center px-5 py-14 text-center">
         <AnimatePresence mode="wait">
           {step === 'confirm' && (
             <motion.div key="confirm" {...stepMotion} className="flex max-w-md flex-col items-center">
               <PassDeviceAnimation />
               <p className="mt-8 text-sm font-bold tracking-[0.25em] text-mist-300 uppercase">Passe l’appareil à</p>
               <h2 className="ink-outline mt-2 font-display text-5xl leading-tight break-words text-blaze sm:text-6xl">
-                {giver.name}
+                <NinjaText>{giver.name}</NinjaText>
               </h2>
               <p className="mt-4 leading-relaxed text-mist-200">
                 {giver.name}, assure-toi que personne d’autre ne regarde l’écran avant de dérouler ton parchemin de mission.
@@ -114,14 +110,14 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
               <AnimatePresence mode="wait">
                 <motion.p
                   key={phase}
-                  className="font-display text-xl text-mist-50 sm:text-2xl"
+                  className="font-display text-xl text-mist-50 min-[400px]:text-2xl"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.2 }}
                   aria-live="polite"
                 >
-                  {HINTS[phase]}
+                  <NinjaText>{HINTS[phase]}</NinjaText>
                 </motion.p>
               </AnimatePresence>
 
@@ -129,14 +125,13 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
                 <MissionScroll
                   giverName={giver.name}
                   receiverName={receiver.name}
-                  isOpen={phase === 'opening' || phase === 'open'}
-                  onSealClick={handleSealClick}
-                  onAnimationComplete={handleAnimationComplete}
+                  phase={phase}
+                  onPhaseChange={handlePhaseChange}
                 />
                 {phase === 'open' && <ConfettiBurst />}
               </div>
 
-              <div className="mt-8 flex min-h-14 items-center justify-center">
+              <div className="mt-2 flex min-h-14 items-center justify-center">
                 <AnimatePresence mode="wait">
                   {phase === 'open' ? (
                     <motion.div
@@ -149,21 +144,21 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
                         Mission acceptée, je roule
                       </Button>
                     </motion.div>
-                  ) : phase === 'closed' ? (
+                  ) : phase === 'sealed' || phase === 'unsealed' ? (
                     <motion.p
-                      key="tap-hint"
+                      key={`hint-${phase}`}
                       className="flex items-center gap-2 text-sm text-mist-300"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                     >
                       <motion.span
-                        animate={{ y: [0, -5, 0] }}
+                        animate={phase === 'sealed' ? { y: [0, -5, 0] } : { y: [0, 5, 0] }}
                         transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
                       >
-                        <Hand className="size-4" aria-hidden />
+                        {phase === 'sealed' ? <Hand className="size-4" aria-hidden /> : <ChevronsDown className="size-4" aria-hidden />}
                       </motion.span>
-                      Le sceau rouge, au centre
+                      {phase === 'sealed' ? 'Touche le talisman 封 sur le rouleau' : 'Glisse le gland vers le bas, ou touche le rouleau'}
                     </motion.p>
                   ) : null}
                 </AnimatePresence>
@@ -181,7 +176,9 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
               >
                 <Check className="size-12" strokeWidth={3} aria-hidden />
               </motion.span>
-              <h2 className="mt-7 font-display text-4xl text-mist-50">Parchemin roulé !</h2>
+              <h2 className="mt-7 font-display text-4xl text-mist-50">
+                <NinjaText>Parchemin roulé !</NinjaText>
+              </h2>
               <p className="mt-3 leading-relaxed text-mist-200">
                 Garde bien le secret, {giver.name} 🤫 Un ninja ne parle jamais.
                 <br />

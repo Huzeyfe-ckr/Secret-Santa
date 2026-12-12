@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { FastForward } from 'lucide-react'
 import ScrollMark from '../decor/ScrollMark'
 import Button from '../ui/Button'
+import NinjaText from '../ui/NinjaText'
 
 const random = (min, max) => min + Math.random() * (max - min)
 const SHUFFLE_DURATION = 2.2
@@ -81,11 +82,13 @@ export default function ShuffleIntro({ count, onDone }) {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ type: 'spring', stiffness: 300, damping: 15 }}
             >
-              C’est tiré !
+              <NinjaText>C’est tiré !</NinjaText>
             </motion.p>
           ) : (
             <motion.div key="shuffling" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -10 }}>
-              <p className="font-display text-2xl text-mist-50 sm:text-3xl">Les ninjas mélangent les parchemins…</p>
+              <p className="font-display text-2xl text-mist-50 sm:text-3xl">
+                <NinjaText>Les ninjas mélangent les parchemins…</NinjaText>
+              </p>
               <Button variant="ghost" size="sm" icon={FastForward} className="mt-4" onClick={() => onDoneRef.current()}>
                 Passer
               </Button>

@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { house } from '../decor/roofs'
 import { Character, Gift } from '../stickers'
+import NinjaText from '../ui/NinjaText'
 
 const START = 0.1
 const END = 0.9
@@ -50,7 +51,9 @@ export default function RooftopRun() {
   return (
     <section ref={ref} className="relative h-[115vh] overflow-hidden" aria-label="Un ninja file sur les toits">
       <motion.div style={{ opacity: textOpacity, y: textY }} className="absolute inset-x-0 top-[10%] z-10 px-6 text-center">
-        <p className="ink-outline font-display text-5xl text-blaze sm:text-7xl">Livraison en cours…</p>
+        <p className="ink-outline font-display text-5xl text-blaze sm:text-7xl">
+          <NinjaText>Livraison en cours…</NinjaText>
+        </p>
         <p className="mx-auto mt-4 max-w-md text-mist-200 drop-shadow-[0_2px_8px_rgb(0_0_0/0.9)] sm:text-lg">
           Les ninjas filent sur les toits enneigés pour livrer les cadeaux… mais personne ne sait qui gâte qui.
         </p>

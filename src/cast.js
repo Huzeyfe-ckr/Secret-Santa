@@ -20,7 +20,7 @@ import Sensei from './components/stickers/Sensei'
  */
 
 /** Images qui ont déjà leur propre liseré blanc de sticker : on n'en rajoute pas un second. */
-export const OWN_BORDER = ['tsunade', 'gamabunta', 'kisame']
+export const OWN_BORDER = ['tsunade', 'gamabunta', 'kisame', 'crapauds']
 
 const FALLBACKS = {
   kid: { component: NinjaKid, props: { wave: true }, hat: { top: '-5%', left: '22%', width: '51%', rotate: -8 } },
@@ -42,4 +42,6 @@ export const CAST = {
   participants: { files: ['shikamaru'], hat: null, fallback: FALLBACKS.kunoichi },
   draw: { files: ['tsunade'], hat: null, fallback: FALLBACKS.cat },
   done: { files: ['naruto-ramen', 'naruto'], hat: null, fallback: FALLBACKS.onigiri },
+  // invoqués dans la fumée quand le parchemin de mission se déroule
+  summon: { files: ['crapauds'], hat: null, fallback: FALLBACKS.cat },
 }

@@ -14,9 +14,9 @@ en secret à qui il offre un cadeau.
 
 | Écran | Contenu |
 | --- | --- |
-| **1. Accueil** | Fond fixe : **le village de Konoha sous la neige** (image fournie, assombrie en ambiance nuit, légère parallaxe), neige animée par-dessus ; titre écrit lettre par lettre au pinceau, lanternes en papier qui se balancent, sapin, cadeaux et personnages en stickers. Puis sections animées **au scroll** avec des **stickers** illustrés : « Comment ça marche » (guirlande de lanternes), ninja qui livre un cadeau en courant de toit en toit, apparition dans un nuage de fumée, CTA. |
+| **1. Accueil** | Fond fixe : **le village de Konoha sous la neige** (image fournie, assombrie en ambiance nuit, légère parallaxe), neige animée par-dessus ; titre écrit lettre par lettre au pinceau, lanternes en papier qui se balancent, sapin, cadeaux et personnages en stickers. Puis sections animées **au scroll** avec des **stickers** illustrés : « Comment ça marche » en **ordres de mission qui s'empilent** au défilement, ninja qui livre un cadeau en courant de toit en toit, apparition dans un nuage de fumée, CTA. |
 | **2. Le clan (participants)** | Ajout par **Entrée** ou bouton, refus des champs vides et des **doublons insensibles à la casse** (`Lucas` = `lucas` = `  LUCAS `), suppression d'un nom, liste animée (entrée/sortie/réorganisation), état vide, lancement bloqué sous 3 participants. |
-| **3. Missions (tirage & révélation)** | Mélange des parchemins dans un nuage de fumée, grille de parchemins scellés, parcours anti-spoiler en 3 temps (passer l'appareil → dérouler le parchemin → le rouler), progression, vue organisateur protégée par une modale « Attention aux spoilers ». |
+| **3. Missions (tirage & révélation)** | Mélange des parchemins dans un nuage de fumée, grille de parchemins scellés, parcours anti-spoiler en 3 temps (passer l'appareil → déchirer le talisman et **tirer le rouleau** pour dérouler le parchemin, le prénom est invoqué dans la fumée → le rouler), progression, vue organisateur protégée par une modale « Attention aux spoilers ». |
 
 Bonus :
 
@@ -30,7 +30,8 @@ Bonus :
 - **React 19** + **Vite**
 - **Tailwind CSS v4** — thème personnalisé déclaré dans `@theme` ([`src/index.css`](src/index.css)) : palettes `night`, `mist`, `flame`, `seal`, `bamboo`, `sakura`, `paper`, polices, ombres + utilitaires maison (`text-blaze`, `ink-outline`, `glass`, `paper-grain`, `sticker`…)
 - **Motion** (`motion/react`) pour toutes les animations clés
-- **Lucide** pour les icônes, **Shojumaru** (titres au pinceau), **Kaushan Script** (écriture des parchemins) et **Manrope** (Fontsource, hébergées localement)
+- **Lucide** pour les icônes ; polices hébergées localement : **Ninja Naruto** (titres, fichier `.ttf` d'origine dans `src/assets/fonts/ninja-naruto/` avec sa licence), **Kaushan Script** (écriture des parchemins), **Manrope** (texte) et **Shojumaru** en secours (Fontsource)
+- **Accents avec une police ASCII** : Ninja Naruto ne contient aucun accent et sa licence interdit de la modifier. Le composant `NinjaText` affiche la lettre de base et pose l'accent par-dessus en pseudo-élément, dessiné avec un signe de la police elle-même (`` ` `` retourné pour l'aigu, `^`, deux points pour le tréma, virgule pour la cédille) ; ’ et … deviennent ' et ... ; le texte d'origine reste lu par les lecteurs d'écran.
 - **Vitest** pour les tests unitaires de la logique
 
 ## 🎨 Stickers & personnages
@@ -101,10 +102,16 @@ Les tests lancent 1 000 tirages de 3 à 30 participants.
   - la **guirlande de lanternes** se tend (`pathLength`) et les lanternes s'allument une à une ;
   - un **ninja court de toit en toit** au-dessus du village enneigé : trois bonds en arc (`useTransform` avec une fonction), un salto au milieu, suivi de ses **images rémanentes** ;
   - un **nuage de fumée** enfle (« Pouf ! ») et le vieux maître apparaît quand il se dissipe.
+- **Ordres de mission empilés** : chaque étape est une carte `sticky` ; la suivante vient se poser dessus pendant que la carte recouverte recule (`scale`), s'assombrit et son perso s'efface. Le timing est piloté par `useScroll` sur un intercalaire non sticky placé après chaque carte (repère fiable, contrairement à un élément sticky), et le sceau kanji (壱 弐 参) se tamponne à l'arrivée.
 - **Stickers** (`whileInView`) : ils « se collent » avec un rebond en entrant dans l'écran, flottent, se soulèvent au survol et peuvent être tirés à la souris (`drag` + `dragSnapToOrigin`).
 - **Liste** : `AnimatePresence mode="popLayout"` + `layout` pour l'entrée, la sortie et le replacement des étiquettes ; secousse du champ en cas d'erreur (`useAnimate`).
 - **Mélange** : parchemins qui virevoltent via keyframes, puis se posent dans un nuage de fumée.
-- **Révélation** : timeline `useAnimate` — le sceau saute, le cordon se dénoue, les deux rouleaux s'écartent pendant que le papier se dévoile depuis le centre (`clip-path`), le prénom s'écrit au pinceau, le tampon 秘 est apposé ; confettis de Noël et shuriken ; fermeture inverse.
+- **Révélation interactive** (`MissionScroll`, pensée pour le pouce) :
+  1. un talisman 封 lie les deux rouleaux : le toucher le **déchire en deux** (animation de sortie `AnimatePresence` + variants, étincelles) ;
+  2. on **tire le rouleau du bas** (ou son gland) : `drag="y"` sur un `useMotionValue` qui pilote à la fois la hauteur du papier (`useTransform`) et les rainures du rouleau qui défilent (il « tourne ») ; relâché au-delà de 42 % ou d'un geste vif, il finit de se dérouler, sinon il remonte en ressort. Une main fantôme et une piste en pointillés montrent le geste ; un simple toucher ou la touche Entrée déroule aussi ;
+  3. le nuage qui cachait le prénom **explose** (« Pouf ! », couronne de fumée, secousse et vibration du téléphone) : le prénom apparaît net depuis le flou, le tampon 秘 est apposé et **les crapauds sont invoqués** sur le rouleau ; confettis de Noël ;
+  4. « je roule » : les crapauds disparaissent dans la fumée, le nuage recouvre le prénom, le parchemin s'enroule et le talisman revient.
+  Le prénom n'est inséré dans le DOM qu'une fois le parchemin entièrement ouvert (anti-spoiler, même en tirant à moitié).
 - **Micro-interactions** : `whileHover` / `whileTap` sur les boutons et tuiles, barre de progression, pastilles du minimum de participants.
 
 `MotionConfig reducedMotion="user"` + `useReducedMotion` : les séquences deviennent instantanées si l'utilisateur le demande.

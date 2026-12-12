@@ -12,7 +12,8 @@
 
 @theme {
   /* --- Typographie ------------------------------------------------------ */
-  --font-display: 'Shojumaru', ui-serif, Georgia, serif; /* titres, coups de pinceau */
+  /* Ninja Naruto (ASCII seul) ; Shojumaru ne sert que de secours pour un caractère absent */
+  --font-display: 'Ninja Naruto', 'Shojumaru', ui-serif, Georgia, serif; /* titres, coups de pinceau */
   --font-brush: 'Kaushan Script', cursive; /* écriture manuscrite des parchemins */
   --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
   --font-kanji: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif;
@@ -75,6 +76,16 @@
 /* ==========================================================================
    Base
    ========================================================================== */
+/* Police « Ninja Naruto » (sk89q / The Risen Realm, 2004) : fichier d'origine non modifié,
+   licence dans assets/fonts/ninja-naruto/readme.txt. Pas d'accents : voir .ninja-mark plus bas. */
+@font-face {
+  font-family: 'Ninja Naruto';
+  src: url('./assets/fonts/ninja-naruto/njnaruto.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block; /* 19 Ko : on attend la police plutôt que d'afficher un titre de secours */
+}
+
 @layer base {
   html {
     color-scheme: dark;
@@ -94,10 +105,15 @@
     @apply outline-2 outline-offset-2 outline-flame-300;
   }
 
-  /* Shojumaru n'existe qu'en graisse 400 : pas de faux gras ni de faux italique */
+  /* Polices en une seule graisse : pas de faux gras ni de faux italique */
   .font-display,
   .font-brush {
     font-synthesis: none;
+  }
+
+  /* L'espace de Ninja Naruto est très étroit (0,19 em) : les mots se collaient */
+  .font-display {
+    word-spacing: 0.16em;
   }
 
   button:not(:disabled),
@@ -162,4 +178,61 @@
 /* Images de personnages qui ont déjà leur propre liseré blanc : on garde seulement l'ombre portée */
 .sticker:has([data-outline='none']) {
   filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.45));
+}
+
+/* ==========================================================================
+   Accents pour la police Ninja Naruto (composant NinjaText)
+   La lettre de base est dans la police ; l'accent est un signe de la même police
+   (même coup de pinceau), posé au-dessus ou en dessous en pseudo-élément.
+   ========================================================================== */
+.ninja-mark {
+  position: relative;
+}
+
+.ninja-mark::after {
+  position: absolute;
+  left: 50%;
+  top: -0.36em;
+  translate: -50% 0;
+  font-size: 0.62em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.ninja-mark-grave::after {
+  content: '`';
+}
+.ninja-mark-acute::after {
+  content: '`';
+  scale: -1 1; /* grave retourné = aigu */
+}
+.ninja-mark-circ::after {
+  content: '^';
+}
+.ninja-mark-tilde::after {
+  content: '~';
+}
+.ninja-mark-uml::after {
+  content: '..';
+  top: -0.66em;
+  letter-spacing: 0.1em;
+  text-indent: 0.1em;
+}
+.ninja-mark-cedil::after {
+  content: ',';
+  top: 0.76em;
+}
+
+/* Titres en dégradé (fond découpé sur le texte) : l'accent, positionné en absolu, n'en profite pas */
+.text-blaze .ninja-mark::after {
+  color: var(--color-flame-200);
+}
+
+/* Titres en dégradé + contour : les traits de Ninja Naruto sont fins, le text-stroke recouvrait
+   presque tout le dégradé. Contour remplacé par quatre ombres portées nettes (autour, pas dessus). */
+.ink-outline.text-blaze,
+.ink-outline .text-blaze {
+  -webkit-text-stroke: 0;
+  filter: drop-shadow(0.05em 0 0 var(--color-ink)) drop-shadow(-0.05em 0 0 var(--color-ink))
+    drop-shadow(0 0.05em 0 var(--color-ink)) drop-shadow(0 -0.05em 0 var(--color-ink));
 }

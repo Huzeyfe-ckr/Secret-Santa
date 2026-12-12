@@ -4,6 +4,7 @@ import { ArrowRight, Eye, EyeOff, TriangleAlert } from 'lucide-react'
 import Modal from '../ui/Modal'
 import Button from '../ui/Button'
 import NinjaBadge from '../participants/NinjaBadge'
+import NinjaText from '../ui/NinjaText'
 
 /**
  * Vue organisateur protégée : une première étape d'avertissement
@@ -47,7 +48,7 @@ export default function RecapModal({ open, onClose, pairs }) {
                   <span className="min-w-0 flex-1 truncate font-bold text-mist-50">{giver.name}</span>
                   <ArrowRight className="size-4 shrink-0 text-flame-300" aria-label="offre à" />
                   <span className="min-w-0 flex-1 truncate text-right font-display text-lg text-flame-300">
-                    {receiver.name}
+                    <NinjaText>{receiver.name}</NinjaText>
                   </span>
                 </motion.li>
               ))}

@@ -8,6 +8,7 @@ import ParticipantForm from '../components/participants/ParticipantForm'
 import ParticipantList from '../components/participants/ParticipantList'
 import { MIN_PARTICIPANTS } from '../lib/draw'
 import { Character, Sticker } from '../components/stickers'
+import NinjaText from '../components/ui/NinjaText'
 
 /** Écran 2 : saisie et gestion de la liste des participants. */
 export default function ParticipantsScreen({ participants, onAdd, onRemove, onClear, onLaunch, onHome }) {
@@ -24,7 +25,9 @@ export default function ParticipantsScreen({ participants, onAdd, onRemove, onCl
         <div className="flex items-end justify-between gap-3">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
             <p className="text-xs font-bold tracking-[0.3em] text-flame-300 uppercase">Étape 1 · Le clan</p>
-            <h2 className="ink-outline mt-2 font-display text-[2rem] leading-tight text-mist-50 min-[400px]:text-4xl sm:text-5xl">Qui rejoint le clan&nbsp;?</h2>
+            <h2 className="ink-outline mt-2 font-display text-4xl leading-tight text-mist-50 sm:text-5xl">
+              <NinjaText>Qui rejoint le clan&nbsp;?</NinjaText>
+            </h2>
             <p className="mt-3 max-w-lg text-mist-100 drop-shadow-[0_2px_6px_rgb(0_0_0/0.9)]">
               Ajoute le prénom de chaque ninja qui participe à l’échange de cadeaux.
             </p>
