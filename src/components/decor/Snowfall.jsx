@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-
-const random = (min, max) => min + Math.random() * (max - min)
+import { random } from '../../lib/random'
 
 /**
  * Chute de neige pilotée par Motion : chaque flocon a sa propre

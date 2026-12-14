@@ -1,8 +1,10 @@
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, animate, motion, useDragControls, useMotionValue } from 'motion/react'
 import { X } from 'lucide-react'
 import NinjaText from './NinjaText'
+import { useLatest } from '../../hooks/useLatest'
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 
 const TONES = {
   default: 'bg-flame-300/15 text-flame-300',
@@ -13,26 +15,27 @@ const TONES = {
 /**
  * Fenêtre modale accessible : rôle dialog, fermeture par Échap ou clic
  * sur le fond, focus restauré à la fermeture, défilement de la page bloqué.
- * Sur mobile elle remonte du bas de l'écran (bottom sheet).
+ * Sur mobile elle remonte du bas de l'écran (bottom sheet) et se ferme
+ * en la faisant glisser vers le bas par sa poignée.
  */
 export default function Modal({ open, onClose, title, icon: Icon, tone = 'default', children }) {
   const titleId = useId()
   const panelRef = useRef(null)
+  const dragControls = useDragControls()
+  const dragY = useMotionValue(0) // décalage du glisser, séparé de l'animation d'entrée/sortie
   // Ref vers le dernier onClose : évite de relancer l'effet à chaque rendu du parent.
-  const onCloseRef = useRef(onClose)
-  useEffect(() => {
-    onCloseRef.current = onClose
-  })
+  const onCloseRef = useLatest(onClose)
+  useBodyScrollLock(open)
 
   useEffect(() => {
     if (!open) return
+    dragY.set(0)
     const previouslyFocused = document.activeElement
     const onKeyDown = (event) => {
       if (event.key === 'Escape') onCloseRef.current?.()
       if (event.key === 'Tab') trapFocus(event, panelRef.current)
     }
     document.addEventListener('keydown', onKeyDown)
-    document.body.style.overflow = 'hidden'
 
     // Si aucun bouton n'a pris le focus via autoFocus, on le donne au panneau.
     requestAnimationFrame(() => {
@@ -41,10 +44,9 @@ export default function Modal({ open, onClose, title, icon: Icon, tone = 'defaul
 
     return () => {
       document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = ''
       previouslyFocused?.focus?.()
     }
-  }, [open])
+  }, [open, onCloseRef, dragY])
 
   return createPortal(
     <AnimatePresence>
@@ -58,42 +60,68 @@ export default function Modal({ open, onClose, title, icon: Icon, tone = 'defaul
         >
           <div className="absolute inset-0 bg-night-950/75 backdrop-blur-sm" onClick={onClose} aria-hidden />
 
+          {/* Calque du glisser (mobile) : suit le doigt vers le bas ; le panneau dedans gère l'entrée et la sortie */}
           <motion.div
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            tabIndex={-1}
-            className="glass relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-4xl bg-night-800/90 p-6 outline-none sm:p-7"
-            initial={{ y: 60, scale: 0.94, opacity: 0 }}
-            animate={{ y: 0, scale: 1, opacity: 1 }}
-            exit={{ y: 40, scale: 0.96, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+            className="relative w-full max-w-md"
+            style={{ y: dragY }}
+            drag="y"
+            dragControls={dragControls}
+            dragListener={false} // seulement depuis la poignée : le contenu doit pouvoir défiler
+            dragConstraints={{ top: 0 }}
+            dragElastic={0}
+            dragMomentum={false}
+            onDragEnd={(_, info) => {
+              // assez loin, ou d'un geste vif : on ferme ; sinon la fenêtre remonte en place
+              if (info.offset.y > 90 || info.velocity.y > 500) onClose()
+              else animate(dragY, 0, { type: 'spring', stiffness: 420, damping: 34 })
+            }}
           >
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Fermer"
-              className="absolute top-4 right-4 grid size-9 place-items-center rounded-full text-mist-300 transition-colors hover:bg-white/8 hover:text-mist-50"
+            <motion.div
+              ref={panelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={titleId}
+              tabIndex={-1}
+              className="glass relative max-h-[88dvh] w-full overflow-y-auto rounded-4xl bg-night-800/90 p-6 pt-4 outline-none sm:p-7"
+              initial={{ y: 60, scale: 0.94, opacity: 0 }}
+              animate={{ y: 0, scale: 1, opacity: 1 }}
+              exit={{ y: 40, scale: 0.96, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             >
-              <X className="size-5" aria-hidden />
-            </button>
-
-            {Icon && (
-              <motion.div
-                className={`mb-4 grid size-14 place-items-center rounded-2xl ${TONES[tone]}`}
-                initial={{ scale: 0, rotate: -20 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 14, delay: 0.1 }}
+              {/* Poignée du bottom sheet (mobile) */}
+              <div
+                className="-mx-6 mb-3 flex h-6 cursor-grab touch-none justify-center active:cursor-grabbing sm:hidden"
+                onPointerDown={(event) => dragControls.start(event)}
+                aria-hidden
               >
-                <Icon className="size-7" aria-hidden strokeWidth={2.2} />
-              </motion.div>
-            )}
+                <span className="mt-1 h-1.5 w-12 rounded-full bg-mist-200/30" />
+              </div>
 
-            <h2 id={titleId} className="pr-8 font-display text-2xl text-mist-50 sm:text-3xl">
-              <NinjaText>{title}</NinjaText>
-            </h2>
-            <div className="mt-3 text-mist-200">{children}</div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Fermer"
+                className="absolute top-4 right-4 grid size-9 place-items-center rounded-full text-mist-300 transition-colors hover:bg-white/8 hover:text-mist-50 max-sm:top-7"
+              >
+                <X className="size-5" aria-hidden />
+              </button>
+
+              {Icon && (
+                <motion.div
+                  className={`mb-4 grid size-14 place-items-center rounded-2xl sm:mt-2 ${TONES[tone]}`}
+                  initial={{ scale: 0, rotate: -20 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 14, delay: 0.1 }}
+                >
+                  <Icon className="size-7" aria-hidden strokeWidth={2.2} />
+                </motion.div>
+              )}
+
+              <h2 id={titleId} className="pr-8 font-display text-2xl text-mist-50 sm:text-3xl">
+                <NinjaText>{title}</NinjaText>
+              </h2>
+              <div className="mt-3 text-mist-200">{children}</div>
+            </motion.div>
           </motion.div>
         </motion.div>
       )}

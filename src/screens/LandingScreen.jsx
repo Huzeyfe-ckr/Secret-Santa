@@ -8,7 +8,7 @@ import FinalCall from '../components/landing/FinalCall'
 
 /**
  * Écran 1 : page d'accueil en plusieurs sections animées au défilement.
- *   Hero → Comment ça marche → Traîneau → Appel final
+ *   Hero → Comment ça marche → Course sur les toits → Appel final
  */
 export default function LandingScreen({ hasSession, hasDraw, onStart, onReset }) {
   const [confirmReset, setConfirmReset] = useState(false)

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft, Check, ChevronsDown, Hand, Info, Lock, Smartphone, X } from 'lucide-react'
@@ -6,6 +6,8 @@ import Button from '../ui/Button'
 import MissionScroll from './MissionScroll'
 import ConfettiBurst from './ConfettiBurst'
 import NinjaText from '../ui/NinjaText'
+import { useLatest } from '../../hooks/useLatest'
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 
 const stepMotion = {
   initial: { opacity: 0, y: 30, scale: 0.97 },
@@ -33,21 +35,15 @@ const HINTS = {
 export default function RevealOverlay({ giver, receiver, alreadyRevealed, onRevealed, onClose }) {
   const [step, setStep] = useState('confirm')
   const [phase, setPhase] = useState('sealed') // sealed | unsealed | summoning | open | closing | closed
-  const onCloseRef = useRef(onClose)
-  useEffect(() => {
-    onCloseRef.current = onClose
-  })
+  const onCloseRef = useLatest(onClose)
+  useBodyScrollLock()
 
-  // Échap pour quitter + blocage du défilement de la page en arrière-plan.
+  // Échap pour quitter
   useEffect(() => {
     const onKeyDown = (event) => event.key === 'Escape' && onCloseRef.current()
     document.addEventListener('keydown', onKeyDown)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = ''
-    }
-  }, [])
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [onCloseRef])
 
   function handlePhaseChange(next) {
     setPhase(next)

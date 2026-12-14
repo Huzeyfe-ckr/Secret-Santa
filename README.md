@@ -14,14 +14,14 @@ en secret à qui il offre un cadeau.
 
 | Écran | Contenu |
 | --- | --- |
-| **1. Accueil** | Fond fixe : **le village de Konoha sous la neige** (image fournie, assombrie en ambiance nuit, légère parallaxe), neige animée par-dessus ; titre écrit lettre par lettre au pinceau, lanternes en papier qui se balancent, sapin, cadeaux et personnages en stickers. Puis sections animées **au scroll** avec des **stickers** illustrés : « Comment ça marche » en **ordres de mission qui s'empilent** au défilement, ninja qui livre un cadeau en courant de toit en toit, apparition dans un nuage de fumée, CTA. |
-| **2. Le clan (participants)** | Ajout par **Entrée** ou bouton, refus des champs vides et des **doublons insensibles à la casse** (`Lucas` = `lucas` = `  LUCAS `), suppression d'un nom, liste animée (entrée/sortie/réorganisation), état vide, lancement bloqué sous 3 participants. |
+| **1. Accueil** | Fond fixe : **une ruelle de Kyoto et sa pagode sous la neige, de nuit** (photo libre de droits, recadrage portrait sur mobile et paysage sur grand écran, légère parallaxe), neige animée par-dessus ; titre écrit lettre par lettre au pinceau, lanternes en papier qui se balancent, sapin, cadeaux et personnages en stickers. **Toucher un personnage déclenche la technique de substitution** (« Pouf ! », une bûche de Noël prend sa place). Puis sections animées **au scroll** avec des **stickers** illustrés : « Comment ça marche » en **ordres de mission qui s'empilent** au défilement, ninja qui livre un cadeau en courant de toit en toit, apparition dans un nuage de fumée, CTA. |
+| **2. Le clan (participants)** | Ajout par **Entrée** ou bouton, refus des champs vides et des **doublons insensibles à la casse** (`Lucas` = `lucas` = `  LUCAS `), suppression d'un nom, liste animée (entrée/sortie/réorganisation), **rang ninja** de chaque participant (Genin, Chûnin, Jônin, ANBU, Sannin, Kage), état vide, lancement bloqué sous 3 participants. |
 | **3. Missions (tirage & révélation)** | Mélange des parchemins dans un nuage de fumée, grille de parchemins scellés, parcours anti-spoiler en 3 temps (passer l'appareil → déchirer le talisman et **tirer le rouleau** pour dérouler le parchemin, le prénom est invoqué dans la fumée → le rouler), progression, vue organisateur protégée par une modale « Attention aux spoilers ». |
 
 Bonus :
 
 - 💾 **Persistance** `localStorage` : liste, tirage et parchemins déjà lus survivent à un rechargement (données relues puis **validées** avant usage).
-- 📱 **Pensé pour le mobile** : barre d'action fixée sous le pouce, modales en _bottom sheet_, tailles de titres et de stickers adaptées aux petits écrans ; testé à 320, 360 et 390 px (et jusqu'à 1280 px).
+- 📱 **Pensé pour le mobile** : barre d'action fixée sous le pouce, modales en _bottom sheet_ qu'on ferme en les **glissant vers le bas** par leur poignée, **vibrations** discrètes (ajout d'un ninja, erreur, sceau brisé, invocation — Android), image de fond recadrée en portrait (le téléphone ne télécharge que sa version), tailles de titres et de stickers adaptées aux petits écrans ; testé à 320, 360 et 390 px (et jusqu'à 1280 px).
 - ♿ **Accessibilité** : `role="dialog"`, focus piégé et restauré dans les modales, fermeture par Échap, messages d'erreur `role="alert"`, `aria-live` sur les compteurs, respect de `prefers-reduced-motion`.
 - 🔁 Refaire le tirage, modifier les participants, nouvelle partie (toutes ces actions sont confirmées).
 
@@ -36,15 +36,14 @@ Bonus :
 
 ## 🎨 Stickers & personnages
 
-**Tes propres images de personnages** : dépose-les dans [`src/assets/personnages/`](src/assets/personnages/LISEZ-MOI.md)
-(`naruto.png`, `jiraiya.png`, `kakashi.png`…). Vite les indexe au build (`import.meta.glob`) et le composant
-[`Character`](src/components/stickers/Character.jsx) les affiche comme des stickers (contour découpé, animations, bonnet de
-Noël). La correspondance fichier → emplacement et la position des bonnets se règlent dans [`src/cast.js`](src/cast.js).
-Sans image, chaque emplacement affiche un ninja de remplacement dessiné en SVG.
+Les **images de personnages** sont dans [`src/assets/personnages/`](src/assets/personnages/LISEZ-MOI.md) et sont importées
+directement dans [`src/cast.js`](src/cast.js), qui associe chaque emplacement de l'appli à une image (un fichier manquant fait
+échouer le build au lieu d'afficher une image cassée). Le composant [`Character`](src/components/stickers/Character.jsx) les
+affiche comme des stickers.
 
 Les autres illustrations sont **dessinées en SVG dans le projet** ([`src/components/stickers`](src/components/stickers)) :
-ninjas de remplacement (apprenti, vieux maître, kunoichi, chat ninja), bonnet de Père Noël (pompon qui se balance), sapin,
-cadeau, sucre d'orge, bol de ramen, shuriken, kunai, panneau des missions ; décor : lanternes, toits enneigés.
+sapin, cadeau, sucre d'orge, bol de ramen, shuriken, panneau des missions, **bûche de substitution** (avec houx et shuriken
+planté dedans) ; décor : lanternes, toits enneigés, fumée.
 Le liseré blanc « découpé » vient de l'utilitaire Tailwind `sticker` (plusieurs `drop-shadow` empilés), déclaré dans
 [`src/index.css`](src/index.css) : il épouse la forme de n'importe quelle image à fond transparent.
 
@@ -53,27 +52,34 @@ Le liseré blanc « découpé » vient de l'utilitaire Tailwind `sticker` (plusi
 ```
 src/
 ├── App.jsx                     # routage entre écrans + transitions (AnimatePresence)
-├── cast.js                     # emplacements des personnages (fichier image → sticker, bonnet)
-├── assets/personnages/         # tes images de personnages (voir LISEZ-MOI.md)
+├── cast.js                     # emplacements des personnages (image → sticker)
+├── assets/
+│   ├── personnages/            # images des personnages (voir LISEZ-MOI.md)
+│   └── decor/                  # fond : pagode de Kyoto sous la neige (portrait + paysage)
 ├── index.css                   # thème Tailwind (@theme) + utilitaires
 ├── state/santaReducer.js       # état global (useReducer) + hydratation sécurisée
-├── hooks/usePersistentReducer.js  # useReducer synchronisé avec localStorage
+├── hooks/
+│   ├── usePersistentReducer.js # useReducer synchronisé avec localStorage
+│   ├── useLatest.js            # ref vers le dernier callback (effets et tâches async)
+│   └── useBodyScrollLock.js    # bloque le défilement sous les modales (compteur partagé)
 ├── lib/
 │   ├── draw.js                 # algorithme de tirage + vérification  (+ draw.test.js)
 │   ├── names.js                # validation des prénoms               (+ names.test.js)
-│   └── palette.js              # couleurs des avatars « têtes de ninja »
+│   ├── ninja.js                # badge et rang ninja d'un participant (+ ninja.test.js)
+│   ├── easing.js · random.js   # courbes d'animation et hasard partagés
+│   └── haptics.js              # vibrations (ignorées sans support)
 ├── screens/
 │   ├── LandingScreen.jsx       # écran 1
 │   ├── ParticipantsScreen.jsx  # écran 2
 │   └── DrawScreen.jsx          # écran 3
 └── components/
     ├── Header.jsx              # logo + indicateur d'étapes
-    ├── ui/                     # Button, Modal, ConfirmModal (design system)
-    ├── decor/                  # NightSky (fond Konoha), Snowfall, Lantern, SealStamp, ScrollMark, roofs
-    ├── stickers/               # Character (images perso), SantaHat, illustrations SVG + wrapper Sticker
+    ├── ui/                     # Button, Modal (bottom sheet glissable), ConfirmModal, NinjaText
+    ├── decor/                  # NightSky (fond), Snowfall, SmokeBurst, Lantern, SealStamp, ScrollMark, roofs
+    ├── stickers/               # Sticker (animations + substitution), Character, Log, illustrations SVG
     ├── landing/                # sections de l'accueil : Hero, HowItWorks (+ LanternString), RooftopRun, FinalCall
     ├── participants/           # ParticipantForm, ParticipantList, NinjaBadge
-    └── draw/                   # MissionScroll, RevealOverlay, ShuffleIntro, NameTile, RecapModal, ConfettiBurst
+    └── draw/                   # MissionScroll (+ ScrollRoller, Talisman), RevealOverlay, ShuffleIntro, NameTile, RecapModal, ConfettiBurst
 ```
 
 Le **reducer reste pur** : le hasard du tirage est calculé dans `App.jsx` puis transmis dans l'action `SET_DRAW`.
@@ -96,7 +102,7 @@ Les tests lancent 1 000 tirages de 3 à 30 participants.
 ## 🎬 Animations (Motion)
 
 - **Transitions d'écrans** : `AnimatePresence mode="wait"`.
-- **Accueil** : fond de Konoha qui recule à l'ouverture puis suit le défilement en parallaxe, titre lettre par lettre (variants + `staggerChildren`), lanternes à ressort qui rayonnent, nuages qui dérivent, neige, pompons des bonnets qui se balancent, reflet sur le CTA.
+- **Accueil** : fond (pagode sous la neige) qui recule à l'ouverture puis suit le défilement en parallaxe, titre lettre par lettre (variants + `staggerChildren`), lanternes à ressort qui rayonnent, neige, reflet sur le CTA.
 - **Animations au scroll** (`useScroll` + `useTransform`) :
   - le contenu du hero s'estompe et recule pendant que les stickers défilent en **parallaxe** ;
   - la **guirlande de lanternes** se tend (`pathLength`) et les lanternes s'allument une à une ;
@@ -104,6 +110,8 @@ Les tests lancent 1 000 tirages de 3 à 30 participants.
   - un **nuage de fumée** enfle (« Pouf ! ») et le vieux maître apparaît quand il se dissipe.
 - **Ordres de mission empilés** : chaque étape est une carte `sticky` ; la suivante vient se poser dessus pendant que la carte recouverte recule (`scale`), s'assombrit et son perso s'efface. Le timing est piloté par `useScroll` sur un intercalaire non sticky placé après chaque carte (repère fiable, contrairement à un élément sticky), et le sceau kanji (壱 弐 参) se tamponne à l'arrivée.
 - **Stickers** (`whileInView`) : ils « se collent » avec un rebond en entrant dans l'écran, flottent, se soulèvent au survol et peuvent être tirés à la souris (`drag` + `dragSnapToOrigin`).
+- **Kawarimi no jutsu** (technique de substitution) : toucher un personnage (`onTap`) le fait disparaître dans un nuage de fumée « Pouf ! » ; une bûche de Noël prend sa place (`AnimatePresence`), puis il revient. Une bulle « Touche-moi ! » invite à essayer jusqu'au premier toucher.
+- **Bottom sheet** : la modale suit le doigt depuis sa poignée (`useDragControls`) ; relâchée assez bas ou d'un geste vif elle se ferme, sinon elle remonte en ressort.
 - **Liste** : `AnimatePresence mode="popLayout"` + `layout` pour l'entrée, la sortie et le replacement des étiquettes ; secousse du champ en cas d'erreur (`useAnimate`).
 - **Mélange** : parchemins qui virevoltent via keyframes, puis se posent dans un nuage de fumée.
 - **Révélation interactive** (`MissionScroll`, pensée pour le pouce) :
@@ -115,6 +123,11 @@ Les tests lancent 1 000 tirages de 3 à 30 participants.
 - **Micro-interactions** : `whileHover` / `whileTap` sur les boutons et tuiles, barre de progression, pastilles du minimum de participants.
 
 `MotionConfig reducedMotion="user"` + `useReducedMotion` : les séquences deviennent instantanées si l'utilisateur le demande.
+
+## 📷 Crédits
+
+- Photo de fond : [Julien (@domsson)](https://unsplash.com/@domsson) — [« Rue enneigée avec pagode à Kyoto »](https://unsplash.com/photos/KyDRCMZlsUo), [licence Unsplash](https://unsplash.com/license) (usage libre, crédit apprécié).
+- Police « Ninja Naruto » : voir sa licence dans `src/assets/fonts/ninja-naruto/readme.txt`.
 
 ## 🚀 Lancer le projet
 

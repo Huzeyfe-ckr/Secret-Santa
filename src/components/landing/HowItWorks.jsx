@@ -121,7 +121,7 @@ function MissionCard({ step, index, total }) {
           />
 
           <motion.div style={{ opacity: artOpacity }} className={`absolute ${step.sticker.className}`}>
-            <Sticker rotate={step.sticker.rotate} delay={0.15} from="bottom">
+            <Sticker rotate={step.sticker.rotate} delay={0.15} from="bottom" kawarimi>
               <Character slot={step.slot} />
             </Sticker>
           </motion.div>

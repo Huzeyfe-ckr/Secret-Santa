@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useAnimate } from 'motion/react'
 import { CircleAlert, Plus, UserRoundPlus } from 'lucide-react'
 import Button from '../ui/Button'
 import { MAX_NAME_LENGTH, validateName } from '../../lib/names'
+import { vibrate } from '../../lib/haptics'
 
 /**
  * Formulaire d'ajout d'un participant.
@@ -22,12 +23,14 @@ export default function ParticipantForm({ participants, onAdd }) {
 
     if (!result.ok) {
       setError(result.error)
+      vibrate([40, 60, 40])
       animate(fieldScope.current, { x: [0, -12, 11, -8, 6, -3, 0] }, { duration: 0.5, ease: 'easeOut' })
       inputRef.current?.focus()
       return
     }
 
     onAdd(result.name)
+    vibrate(12)
     setValue('')
     setError(null)
     inputRef.current?.focus()

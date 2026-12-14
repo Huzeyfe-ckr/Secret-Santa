@@ -14,7 +14,7 @@ export default function NameTile({ participant, revealed, isNext, onClick }) {
       <motion.button
         type="button"
         onClick={onClick}
-        whileHover={{ y: -6, scale: 1.025, rotateX: 2 }}
+        whileHover={{ y: -6, scale: 1.025 }}
         whileTap={{ scale: 0.95 }}
         aria-label={`${participant.name} : ${revealed ? 'parchemin déjà lu, le relire' : 'dérouler mon parchemin'}`}
         className={`relative flex w-full flex-col items-center gap-3 overflow-hidden rounded-3xl border px-3 pt-6 pb-4 text-center transition-colors ${
@@ -63,13 +63,14 @@ export default function NameTile({ participant, revealed, isNext, onClick }) {
         <span className={`w-full truncate font-bold ${revealed ? 'text-mist-300' : 'text-mist-50'}`}>
           {participant.name}
         </span>
-        <AnimateStatus revealed={revealed} isNext={isNext} />
+        <StatusPill revealed={revealed} isNext={isNext} />
       </motion.button>
     </motion.li>
   )
 }
 
-function AnimateStatus({ revealed, isNext }) {
+/** Pastille d'état : « Scellé », « À toi ? » ou « Lu » (rejoue une petite entrée à chaque changement). */
+function StatusPill({ revealed, isNext }) {
   const label = revealed ? 'Lu' : isNext ? 'À toi ?' : 'Scellé'
   const color = revealed
     ? 'bg-bamboo-500/15 text-bamboo-300'

@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { FastForward } from 'lucide-react'
 import ScrollMark from '../decor/ScrollMark'
+import SmokeBurst from '../decor/SmokeBurst'
 import Button from '../ui/Button'
 import NinjaText from '../ui/NinjaText'
-
-const random = (min, max) => min + Math.random() * (max - min)
+import { useLatest } from '../../hooks/useLatest'
+import { random } from '../../lib/random'
 const SHUFFLE_DURATION = 2.2
 
 /**
@@ -16,10 +17,7 @@ const SHUFFLE_DURATION = 2.2
 export default function ShuffleIntro({ count, onDone }) {
   const reduce = useReducedMotion()
   const [done, setDone] = useState(false)
-  const onDoneRef = useRef(onDone)
-  useEffect(() => {
-    onDoneRef.current = onDone
-  })
+  const onDoneRef = useLatest(onDone)
 
   const [cards] = useState(() => {
     const n = Math.min(count, 7)
@@ -43,12 +41,12 @@ export default function ShuffleIntro({ count, onDone }) {
       clearTimeout(t1)
       clearTimeout(t2)
     }
-  }, [reduce])
+  }, [reduce, onDoneRef])
 
   return (
     <div className="flex min-h-[72dvh] flex-col items-center justify-center gap-12 py-10 text-center" role="status">
       <div className="relative h-36 w-52 sm:h-40 sm:w-60">
-        {done && !reduce && <SmokePuff />}
+        {done && <SmokeBurst count={10} spread={0.8} />}
         {cards.map((c, i) => (
           <motion.div
             key={c.id}
@@ -96,33 +94,6 @@ export default function ShuffleIntro({ count, onDone }) {
           )}
         </AnimatePresence>
       </div>
-    </div>
-  )
-}
-
-const PUFFS = [
-  { x: -70, y: 10, size: 90 },
-  { x: 60, y: 0, size: 100 },
-  { x: -10, y: -40, size: 110 },
-  { x: 10, y: 40, size: 90 },
-  { x: -90, y: -30, size: 60 },
-  { x: 95, y: -35, size: 64 },
-]
-
-/** Nuage de fumée qui se gonfle puis se dissipe autour de la pile. */
-function SmokePuff() {
-  return (
-    <div className="pointer-events-none absolute top-1/2 left-1/2" aria-hidden>
-      {PUFFS.map((p, i) => (
-        <motion.span
-          key={i}
-          className="absolute rounded-full bg-mist-100/70 blur-[2px]"
-          style={{ width: p.size, height: p.size, marginLeft: -p.size / 2, marginTop: -p.size / 2 }}
-          initial={{ x: 0, y: 0, scale: 0.2, opacity: 0.9 }}
-          animate={{ x: p.x, y: p.y, scale: [0.2, 1.1, 1.3], opacity: [0.9, 0.7, 0] }}
-          transition={{ duration: 0.9, delay: i * 0.03, ease: 'easeOut' }}
-        />
-      ))}
     </div>
   )
 }

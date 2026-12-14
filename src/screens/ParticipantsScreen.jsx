@@ -33,7 +33,7 @@ export default function ParticipantsScreen({ participants, onAdd, onRemove, onCl
             </p>
           </motion.div>
           {/* Sticker « qui dépasse » : ses mains s'accrochent au rebord du panneau juste en dessous */}
-          <Sticker className="relative z-10 -mb-10 w-22 shrink-0 min-[400px]:w-28 sm:w-36" rotate={0} delay={0.35} from="bottom">
+          <Sticker className="relative z-10 -mb-10 w-22 shrink-0 min-[400px]:w-28 sm:w-36" rotate={0} delay={0.35} from="bottom" kawarimi>
             <Character slot="participants" />
           </Sticker>
         </div>
@@ -82,11 +82,8 @@ export default function ParticipantsScreen({ participants, onAdd, onRemove, onCl
               {Array.from({ length: MIN_PARTICIPANTS }, (_, i) => (
                 <motion.span
                   key={i}
-                  className="size-3 rounded-full border border-flame-300/40"
-                  animate={{
-                    backgroundColor: i < count ? '#f8c950' : 'rgba(248,201,80,0)',
-                    scale: i < count ? [1, 1.4, 1] : 1,
-                  }}
+                  className={`size-3 rounded-full border border-flame-300/40 transition-colors duration-300 ${i < count ? 'bg-flame-300' : 'bg-transparent'}`}
+                  animate={{ scale: i < count ? [1, 1.4, 1] : 1 }}
                   transition={{ duration: 0.35 }}
                 />
               ))}

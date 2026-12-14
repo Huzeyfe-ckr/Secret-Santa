@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
+import { random } from '../../lib/random'
 
 const COLORS = ['#dc3a2b', '#f4604c', '#2f9c57', '#5cc579', '#ffc46a', '#ffffff']
-const random = (min, max) => min + Math.random() * (max - min)
 const SHURIKEN = 'polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%)'
 
 /**

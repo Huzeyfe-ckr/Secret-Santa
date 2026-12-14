@@ -36,9 +36,10 @@ function AnimatedWord({ word, className }) {
 }
 
 /**
- * Section d'accueil, devant le village de Konoha enneigé (fond fixe, voir NightSky) :
+ * Section d'accueil, devant la pagode enneigée (fond fixe, voir NightSky) :
  *   - le titre s'écrit lettre par lettre au pinceau ;
- *   - autour, lanternes et stickers des personnages en parallaxe.
+ *   - autour, lanternes et stickers des personnages en parallaxe ;
+ *   - toucher un personnage déclenche la technique de substitution (voir Sticker).
  * Au scroll, le contenu s'estompe et recule.
  */
 export default function Hero({ ctaLabel, onStart, hasSession, onAskReset }) {
@@ -62,10 +63,10 @@ export default function Hero({ ctaLabel, onStart, hasSession, onAskReset }) {
       <SealStamp className="absolute top-32 right-6 hidden size-32 text-flame-300/20 lg:block" />
 
       {/* Stickers en parallaxe */}
-      <Sticker className="absolute bottom-10 -left-3 z-20 w-28 sm:left-[3%] sm:w-40 lg:w-48" rotate={-8} delay={1} parallax={0.12}>
+      <Sticker className="absolute bottom-10 -left-3 z-20 w-28 sm:left-[3%] sm:w-40 lg:w-48" rotate={-8} delay={1} parallax={0.12} kawarimi hint="Touche-moi !">
         <Character slot="heroLeft" />
       </Sticker>
-      <Sticker className="absolute -right-3 bottom-10 z-20 w-28 sm:right-[3%] sm:w-40 lg:w-48" rotate={7} delay={1.15} parallax={0.18}>
+      <Sticker className="absolute -right-3 bottom-10 z-20 w-28 sm:right-[3%] sm:w-40 lg:w-48" rotate={7} delay={1.15} parallax={0.18} kawarimi>
         <Character slot="heroRight" />
       </Sticker>
       <Sticker className="absolute bottom-8 left-[17%] z-10 hidden w-28 md:block lg:left-[19%] lg:w-32" rotate={-5} delay={1.25} parallax={0.1}>

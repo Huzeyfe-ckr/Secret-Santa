@@ -58,7 +58,7 @@ export default function DrawScreen({ participants, assignments, revealed, onReve
                     Chacun son tour : touche ton prénom, déroule ton parchemin en secret, roule-le, puis passe l’appareil.
                   </p>
                 </motion.div>
-                <Sticker className="-mb-3 w-16 shrink-0 sm:w-24" rotate={-7} delay={0.3} from="right">
+                <Sticker className="-mb-3 w-16 shrink-0 sm:w-24" rotate={-7} delay={0.3} from="right" kawarimi>
                   <Character slot="draw" />
                 </Sticker>
               </div>
@@ -97,7 +97,7 @@ export default function DrawScreen({ participants, assignments, revealed, onReve
                     transition={{ type: 'spring', stiffness: 160, damping: 18 }}
                   >
                     <ConfettiBurst count={30} spread={140} />
-                    <Sticker className="w-20 shrink-0 sm:w-24" rotate={-6} delay={0.2} draggable={false}>
+                    <Sticker className="w-20 shrink-0 sm:w-24" rotate={-6} delay={0.2} draggable={false} kawarimi>
                       <Character slot="done" />
                     </Sticker>
                     <div>

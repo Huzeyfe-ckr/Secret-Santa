@@ -7,6 +7,7 @@ import DrawScreen from './screens/DrawScreen'
 import { usePersistentReducer } from './hooks/usePersistentReducer'
 import { actions, hydrateState, initialState, santaReducer } from './state/santaReducer'
 import { drawAssignments } from './lib/draw'
+import { EASE_OUT } from './lib/easing'
 
 const STORAGE_KEY = 'secret-santa:v1'
 
@@ -14,7 +15,7 @@ const STORAGE_KEY = 'secret-santa:v1'
 // Pas de `filter` ici : il casserait les éléments `position: fixed` des écrans.
 const pageVariants = {
   initial: { opacity: 0, y: 32 },
-  enter: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+  enter: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE_OUT } },
   exit: { opacity: 0, y: -24, transition: { duration: 0.28, ease: 'easeIn' } },
 }
 

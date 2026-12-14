@@ -1,4 +1,4 @@
-import { badgeFor, initialOf } from '../../lib/palette'
+import { badgeFor, initialOf } from '../../lib/ninja'
 import NinjaText from '../ui/NinjaText'
 
 /** Avatar « tête de ninja » : bandeau noué et initiale du participant. */

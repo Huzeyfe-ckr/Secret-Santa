@@ -4,6 +4,7 @@ import { HardDriveDownload } from 'lucide-react'
 import { CandyCane, Character, MissionBoard, Sticker } from '../stickers'
 import StartActions from './StartActions'
 import NinjaText from '../ui/NinjaText'
+import { PUFF } from '../decor/SmokeBurst'
 
 const PUFFS = [
   { left: '8%', top: '40%', size: '46%' },
@@ -45,7 +46,7 @@ export default function FinalCall({ ctaLabel, onStart, hasSession, onAskReset })
               {PUFFS.map((p) => (
                 <span
                   key={p.left + p.top}
-                  className="absolute rounded-full bg-mist-100 shadow-[inset_-8px_-10px_0_rgb(176_167_217/0.6)]"
+                  className={PUFF}
                   style={{ left: p.left, top: p.top, width: p.size, aspectRatio: 1 }}
                 />
               ))}

@@ -3,6 +3,7 @@ import { X } from 'lucide-react'
 import { Gift, Sticker } from '../stickers'
 import NinjaBadge from './NinjaBadge'
 import NinjaText from '../ui/NinjaText'
+import { rankFor } from '../../lib/ninja'
 
 /**
  * Liste animée des participants.
@@ -48,7 +49,9 @@ function ParticipantItem({ participant, index, onRemove, ref }) {
       </motion.span>
       <span className="min-w-0 flex-1">
         <span className="block truncate font-bold text-mist-50">{participant.name}</span>
-        <span className="block text-xs text-mist-400">Ninja n°{index + 1}</span>
+        <span className="block truncate text-xs text-mist-400">
+          Ninja n°{index + 1} · <span className="font-bold text-flame-300/90">{rankFor(participant.id)}</span>
+        </span>
       </span>
       <motion.button
         type="button"
