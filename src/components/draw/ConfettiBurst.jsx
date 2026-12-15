@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { random } from '../../lib/random'
 
-const COLORS = ['#dc3a2b', '#f4604c', '#2f9c57', '#5cc579', '#ffc46a', '#ffffff']
-const SHURIKEN = 'polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%)'
+// Couleurs des confettis (classes du thème, voir index.css)
+const COLORS = ['bg-seal-500', 'bg-seal-400', 'bg-bamboo-500', 'bg-bamboo-400', 'bg-flame-300', 'bg-white']
 
 /**
  * Explosion de confettis de Noël et de petits shuriken (Motion) depuis le centre du parent.
@@ -37,11 +37,11 @@ export default function ConfettiBurst({ count = 44, spread = 180 }) {
       {pieces.map((p) => (
         <motion.span
           key={p.id}
-          className="absolute block"
+          className={`absolute block ${p.shape === 2 ? 'clip-shuriken bg-metal' : `rounded-leaf ${p.color}`}`}
           style={
             p.shape === 2
-              ? { width: p.size * 1.3, height: p.size * 1.3, backgroundColor: '#c9cfe0', clipPath: SHURIKEN }
-              : { width: p.size * 1.2, height: p.size * 0.75, borderRadius: '100% 0', backgroundColor: p.color }
+              ? { width: p.size * 1.3, height: p.size * 1.3 }
+              : { width: p.size * 1.2, height: p.size * 0.75 }
           }
           initial={{ x: 0, y: 0, scale: 0, opacity: 1, rotate: 0 }}
           animate={{

@@ -21,9 +21,9 @@ export default function Header({ current, onHome }) {
           aria-label="Retour à l’accueil"
         >
           <motion.span whileHover={{ rotate: -8, scale: 1.08 }} className="block">
-            <ScrollMark className="h-7 w-auto drop-shadow-[0_4px_10px_rgb(0_0_0/0.5)]" />
+            <ScrollMark className="h-7 w-auto drop-shadow-lift-sm" />
           </motion.span>
-          <span className="font-display text-xl text-blaze max-[440px]:hidden">
+          <span className="font-display text-xl text-blaze max-xs-lg:hidden">
             Secret Santa
           </span>
         </button>
@@ -48,10 +48,10 @@ export default function Header({ current, onHome }) {
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
-                  <span className="relative grid size-5 place-items-center rounded-full bg-black/15 text-[0.7rem]">
+                  <span className="relative grid size-5 place-items-center rounded-full bg-black/15 text-2xs">
                     {done ? <Check className="size-3" strokeWidth={3.5} aria-hidden /> : index + 1}
                   </span>
-                  <span className="relative max-[340px]:sr-only">{step.label}</span>
+                  <span className="relative max-3xs:sr-only">{step.label}</span>
                 </span>
               </li>
             )

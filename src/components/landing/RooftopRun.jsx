@@ -22,10 +22,10 @@ function Leaper({ progress, lag = 0, className = '' }) {
     return t > 1 && t < 2 ? (t - 1) * 360 : 0
   })
   return (
-    <motion.div style={{ x, y, rotate }} className={`absolute bottom-[calc(14%+40px)] left-0 w-32 sm:bottom-[calc(14%+64px)] sm:w-44 ${className}`} aria-hidden>
+    <motion.div style={{ x, y, rotate }} className={`rooftop-runner absolute left-0 w-32 sm:w-44 ${className}`} aria-hidden>
       <div className="sticker relative">
         <Character slot="runner" />
-        <Gift className="absolute -right-[12%] bottom-[18%] w-[38%] rotate-12" />
+        <Gift className="rooftop-gift absolute rotate-12" />
       </div>
     </motion.div>
   )
@@ -49,12 +49,12 @@ export default function RooftopRun() {
   const textY = useTransform(scrollYProgress, [0.15, 0.4], [50, 0])
 
   return (
-    <section ref={ref} className="relative h-[115vh] overflow-hidden" aria-label="Un ninja file sur les toits">
-      <motion.div style={{ opacity: textOpacity, y: textY }} className="absolute inset-x-0 top-[10%] z-10 px-6 text-center">
+    <section ref={ref} className="relative h-rooftop overflow-hidden" aria-label="Un ninja file sur les toits">
+      <motion.div style={{ opacity: textOpacity, y: textY }} className="absolute inset-x-0 top-1/10 z-10 px-6 text-center">
         <p className="ink-outline font-display text-5xl text-blaze sm:text-7xl">
           <NinjaText>Livraison en cours…</NinjaText>
         </p>
-        <p className="mx-auto mt-4 max-w-md text-mist-200 drop-shadow-[0_2px_8px_rgb(0_0_0/0.9)] sm:text-lg">
+        <p className="mx-auto mt-4 max-w-md text-mist-200 drop-shadow-legible-lg sm:text-lg">
           Les ninjas filent sur les toits enneigés pour livrer les cadeaux… mais personne ne sait qui gâte qui.
         </p>
       </motion.div>
@@ -62,27 +62,27 @@ export default function RooftopRun() {
       {/* Toits */}
       <svg
         viewBox="0 50 1000 100"
-        className="absolute bottom-[14%] left-1/2 w-[max(100%,900px)] -translate-x-1/2"
+        className="rooftop-skyline absolute left-1/2 -translate-x-1/2"
         aria-hidden
         focusable="false"
       >
         {/* neige sur les toits : silhouette claire décalée vers le haut */}
-        <g fill="#eef2fd" transform="translate(0 -4)">
+        <g className="fill-snow" transform="translate(0 -4)">
           {ROOFS.map(([x, base, w, h]) => (
             <path key={x} d={house(x, base, w, h)} />
           ))}
         </g>
-        <g fill="#14112e">
+        <g className="fill-roof">
           {ROOFS.map(([x, base, w, h]) => (
             <path key={x} d={house(x, base, w, h)} />
           ))}
         </g>
       </svg>
-      <div className="absolute inset-x-0 bottom-0 h-[14.5%] bg-linear-to-b from-[#14112e] to-transparent" aria-hidden />
+      <div className="rooftop-fade absolute inset-x-0 bottom-0 bg-linear-to-b from-roof to-transparent" aria-hidden />
 
       {/* Ninja + images rémanentes */}
       {reduce ? (
-        <div className="absolute bottom-[calc(14%+40px)] left-1/2 w-36 -translate-x-1/2 sm:bottom-[calc(14%+64px)] sm:w-44" aria-hidden>
+        <div className="rooftop-runner absolute left-1/2 w-36 -translate-x-1/2 sm:w-44" aria-hidden>
           <div className="sticker">
             <Character slot="runner" />
           </div>

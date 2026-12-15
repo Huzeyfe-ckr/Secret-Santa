@@ -1,29 +1,7 @@
 /**
- * Palette commune des stickers (style cartoon plat) + petits utilitaires de tracé.
+ * Petits utilitaires de tracé partagés par les stickers SVG.
+ * Les couleurs viennent du thème (index.css) via les classes fill-* et stroke-*.
  */
-export const C = {
-  white: '#ffffff',
-  ink: '#1d1611',
-  indigoDark: '#1f1c52',
-  red: '#dc3a2b',
-  redDark: '#a5261b',
-  orange: '#f57f1f',
-  gold: '#f5c24a',
-  sakura: '#f8a5bd',
-  green: '#4f9a5c',
-  greenDark: '#2f6b3b',
-  bamboo: '#8cc56a',
-  bambooDark: '#5d9440',
-  wood: '#a8713d',
-  woodDark: '#7a4a22',
-  paper: '#f5e9cc',
-  metal: '#c9cfe0',
-  metalLight: '#eef1f8',
-  metalDark: '#7c859f',
-  goldDark: '#e0a325',
-  greenLight: '#43bd83',
-  blue: '#5b9cf0',
-}
 
 /** Tracé d'une étoile à n branches centrée en (cx, cy). */
 export function starPath(cx, cy, outer, inner, branches = 5) {

@@ -34,7 +34,7 @@ export default function FinalCall({ ctaLabel, onStart, hasSession, onAskReset })
           <CandyCane className="w-full" />
         </Sticker>
 
-        <div className="relative aspect-[22/25] w-44 shrink-0 sm:w-56" aria-hidden>
+        <div className="relative aspect-22/25 w-44 shrink-0 sm:w-56" aria-hidden>
           <motion.div
             style={reduce ? undefined : { scale: senseiScale, opacity: senseiOpacity }}
             className="sticker absolute inset-0 origin-bottom"
@@ -42,7 +42,7 @@ export default function FinalCall({ ctaLabel, onStart, hasSession, onAskReset })
             <Character slot="final" />
           </motion.div>
           {!reduce && (
-            <motion.div style={{ scale: puffScale, opacity: puffOpacity }} className="absolute -inset-[20%]">
+            <motion.div style={{ scale: puffScale, opacity: puffOpacity }} className="absolute -inset-1/5">
               {PUFFS.map((p) => (
                 <span
                   key={p.left + p.top}
@@ -52,7 +52,7 @@ export default function FinalCall({ ctaLabel, onStart, hasSession, onAskReset })
               ))}
               <motion.span
                 style={{ rotate: poofRotate }}
-                className="ink-outline absolute top-[38%] left-1/2 -translate-x-1/2 font-display text-4xl text-blaze"
+                className="final-poof ink-outline absolute left-1/2 -translate-x-1/2 font-display text-4xl text-blaze"
               >
                 Pouf&nbsp;!
               </motion.span>
@@ -74,13 +74,13 @@ export default function FinalCall({ ctaLabel, onStart, hasSession, onAskReset })
         <h2 className="ink-outline mt-12 font-display text-4xl text-mist-50 sm:text-5xl">
           <NinjaText>Prêts pour la mission de Noël&nbsp;?</NinjaText>
         </h2>
-        <p className="mx-auto mt-3 max-w-md text-mist-100 drop-shadow-[0_2px_6px_rgb(0_0_0/0.9)]">
+        <p className="drop-shadow-legible mx-auto mt-3 max-w-md text-mist-100">
           Il ne faut qu’une minute pour préparer les parchemins. Les ninjas du Père Noël s’occupent du reste.
         </p>
         <div className="mt-8">
           <StartActions label={ctaLabel} onStart={onStart} hasSession={hasSession} onAskReset={onAskReset} />
         </div>
-        <p className="mt-6 inline-flex items-center gap-2 text-xs text-mist-200 drop-shadow-[0_1px_4px_rgb(0_0_0/0.9)]">
+        <p className="mt-6 inline-flex items-center gap-2 text-xs text-mist-200 drop-shadow-legible-sm">
           <HardDriveDownload className="size-3.5" aria-hidden /> Votre partie est sauvegardée sur cet appareil.
         </p>
       </motion.div>

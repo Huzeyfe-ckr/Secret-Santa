@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Eye, EyeOff, TriangleAlert } from 'lucide-react'
-import Modal from '../ui/Modal'
+import Modal, { ModalActions } from '../ui/Modal'
 import Button from '../ui/Button'
 import NinjaBadge from '../participants/NinjaBadge'
 import NinjaText from '../ui/NinjaText'
@@ -66,14 +66,14 @@ export default function RecapModal({ open, onClose, pairs }) {
               vont s’afficher en clair. À réserver à l’organisateur, en cas d’oubli.
             </p>
             <p className="mt-3 text-sm text-mist-300">Vérifiez que les autres participants ne regardent pas l’écran.</p>
-            <div className="mt-7 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
+            <ModalActions>
               <Button variant="ghost" onClick={onClose} autoFocus>
                 Annuler
               </Button>
               <Button variant="danger" icon={Eye} onClick={() => setUnlocked(true)}>
                 Oui, tout afficher
               </Button>
-            </div>
+            </ModalActions>
           </motion.div>
         )}
       </AnimatePresence>

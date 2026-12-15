@@ -5,7 +5,7 @@
 const f = (n) => n.toFixed(1)
 
 /** Toit japonais : bords relevés, pente concave. `top` = haut des murs. */
-export function roof(x, top, w, rh, overhang = w * 0.2) {
+function roof(x, top, w, rh, overhang = w * 0.2) {
   const l = x - overhang
   const r = x + w + overhang
   return [

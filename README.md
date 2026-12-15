@@ -14,7 +14,7 @@ en secret à qui il offre un cadeau.
 
 | Écran | Contenu |
 | --- | --- |
-| **1. Accueil** | Fond fixe : **une ruelle de Kyoto et sa pagode sous la neige, de nuit** (photo libre de droits, recadrage portrait sur mobile et paysage sur grand écran, légère parallaxe), neige animée par-dessus ; titre écrit lettre par lettre au pinceau, lanternes en papier qui se balancent, sapin, cadeaux et personnages en stickers. **Toucher un personnage déclenche la technique de substitution** (« Pouf ! », une bûche de Noël prend sa place). Puis sections animées **au scroll** avec des **stickers** illustrés : « Comment ça marche » en **ordres de mission qui s'empilent** au défilement, ninja qui livre un cadeau en courant de toit en toit, apparition dans un nuage de fumée, CTA. |
+| **1. Accueil** | Fond fixe **illustré façon autocollant, comme les stickers** : ciel étoilé, lune endormie au bonnet de Noël, village ninja enneigé avec sa pagode, ses maisons et des bonshommes de neige à bandeau (SVG original, cadré pour le mobile, légère parallaxe), neige animée par-dessus ; titre écrit lettre par lettre au pinceau, lanternes en papier qui se balancent, sapin, cadeaux et personnages en stickers. **Toucher un personnage déclenche la technique de substitution** (« Pouf ! », une bûche de Noël prend sa place). Puis sections animées **au scroll** avec des **stickers** illustrés : « Comment ça marche » en **ordres de mission qui s'empilent** au défilement, ninja qui livre un cadeau en courant de toit en toit, apparition dans un nuage de fumée, CTA. |
 | **2. Le clan (participants)** | Ajout par **Entrée** ou bouton, refus des champs vides et des **doublons insensibles à la casse** (`Lucas` = `lucas` = `  LUCAS `), suppression d'un nom, liste animée (entrée/sortie/réorganisation), **rang ninja** de chaque participant (Genin, Chûnin, Jônin, ANBU, Sannin, Kage), état vide, lancement bloqué sous 3 participants. |
 | **3. Missions (tirage & révélation)** | Mélange des parchemins dans un nuage de fumée, grille de parchemins scellés, parcours anti-spoiler en 3 temps (passer l'appareil → déchirer le talisman et **tirer le rouleau** pour dérouler le parchemin, le prénom est invoqué dans la fumée → le rouler), progression, vue organisateur protégée par une modale « Attention aux spoilers ». |
 
@@ -28,7 +28,7 @@ Bonus :
 ## 🧱 Stack
 
 - **React 19** + **Vite**
-- **Tailwind CSS v4** — thème personnalisé déclaré dans `@theme` ([`src/index.css`](src/index.css)) : palettes `night`, `mist`, `flame`, `seal`, `bamboo`, `sakura`, `paper`, polices, ombres + utilitaires maison (`text-blaze`, `ink-outline`, `glass`, `paper-grain`, `sticker`…)
+- **Tailwind CSS v4** — thème personnalisé déclaré dans `@theme` ([`src/index.css`](src/index.css)) : palettes `night`, `mist`, `flame`, `seal`, `bamboo`, `sakura`, `paper`, couleurs des illustrations (`gold`, `leaf`, `wood`, `metal`…), polices, tailles de texte, espacements, ombres + utilitaires maison (`text-blaze`, `ink-outline`, `glass`, `paper-grain`, `sticker`, dégradés des rouleaux, fumée, frises…). **Aucune valeur de style n'est écrite en dur dans les composants** : couleurs, dégradés, ombres, polices, points de rupture, dimensions et placements des illustrations viennent tous d'`index.css` (tokens `@theme` + utilitaires comme `hero-sapin`, `ninja-headband`, `rooftop-runner`…). Les SVG utilisent `fill-*` / `stroke-*` / `stop-*`.
 - **Motion** (`motion/react`) pour toutes les animations clés
 - **Lucide** pour les icônes ; polices hébergées localement : **Ninja Naruto** (titres, fichier `.ttf` d'origine dans `src/assets/fonts/ninja-naruto/` avec sa licence), **Kaushan Script** (écriture des parchemins), **Manrope** (texte) et **Shojumaru** en secours (Fontsource)
 - **Accents avec une police ASCII** : Ninja Naruto ne contient aucun accent et sa licence interdit de la modifier. Le composant `NinjaText` affiche la lettre de base et pose l'accent par-dessus en pseudo-élément, dessiné avec un signe de la police elle-même (`` ` `` retourné pour l'aigu, `^`, deux points pour le tréma, virgule pour la cédille) ; ’ et … deviennent ' et ... ; le texte d'origine reste lu par les lecteurs d'écran.
@@ -54,8 +54,7 @@ src/
 ├── App.jsx                     # routage entre écrans + transitions (AnimatePresence)
 ├── cast.js                     # emplacements des personnages (image → sticker)
 ├── assets/
-│   ├── personnages/            # images des personnages (voir LISEZ-MOI.md)
-│   └── decor/                  # fond : pagode de Kyoto sous la neige (portrait + paysage)
+│   └── personnages/            # images des personnages (voir LISEZ-MOI.md)
 ├── index.css                   # thème Tailwind (@theme) + utilitaires
 ├── state/santaReducer.js       # état global (useReducer) + hydratation sécurisée
 ├── hooks/
@@ -74,8 +73,9 @@ src/
 │   └── DrawScreen.jsx          # écran 3
 └── components/
     ├── Header.jsx              # logo + indicateur d'étapes
+    ├── ScreenIntro.jsx         # titre d'étape + consigne + sticker (écrans 2 et 3)
     ├── ui/                     # Button, Modal (bottom sheet glissable), ConfirmModal, NinjaText
-    ├── decor/                  # NightSky (fond), Snowfall, SmokeBurst, Lantern, SealStamp, ScrollMark, roofs
+    ├── decor/                  # NightSky (fond) = StarrySky + Moon + SnowVillage, OutlineFilter (liseré blanc), Snowfall, SmokeBurst, Lantern, SealStamp, ScrollMark, roofs
     ├── stickers/               # Sticker (animations + substitution), Character, Log, illustrations SVG
     ├── landing/                # sections de l'accueil : Hero, HowItWorks (+ LanternString), RooftopRun, FinalCall
     ├── participants/           # ParticipantForm, ParticipantList, NinjaBadge
@@ -102,7 +102,7 @@ Les tests lancent 1 000 tirages de 3 à 30 participants.
 ## 🎬 Animations (Motion)
 
 - **Transitions d'écrans** : `AnimatePresence mode="wait"`.
-- **Accueil** : fond (pagode sous la neige) qui recule à l'ouverture puis suit le défilement en parallaxe, titre lettre par lettre (variants + `staggerChildren`), lanternes à ressort qui rayonnent, neige, reflet sur le CTA.
+- **Accueil** : village enneigé qui monte à l'ouverture puis suit le défilement en parallaxe, étoiles qui scintillent, nuages qui dérivent, titre lettre par lettre (variants + `staggerChildren`), lanternes à ressort qui rayonnent, neige, reflet sur le CTA.
 - **Animations au scroll** (`useScroll` + `useTransform`) :
   - le contenu du hero s'estompe et recule pendant que les stickers défilent en **parallaxe** ;
   - la **guirlande de lanternes** se tend (`pathLength`) et les lanternes s'allument une à une ;
@@ -126,7 +126,7 @@ Les tests lancent 1 000 tirages de 3 à 30 participants.
 
 ## 📷 Crédits
 
-- Photo de fond : [Julien (@domsson)](https://unsplash.com/@domsson) — [« Rue enneigée avec pagode à Kyoto »](https://unsplash.com/photos/KyDRCMZlsUo), [licence Unsplash](https://unsplash.com/license) (usage libre, crédit apprécié).
+- Fond d'écran : illustration originale dessinée en SVG pour le projet (ciel étoilé, lune au bonnet de Noël, village ninja enneigé), dans le même style « autocollant » que les stickers. Aucune image externe ni générée.
 - Police « Ninja Naruto » : voir sa licence dans `src/assets/fonts/ninja-naruto/readme.txt`.
 
 ## 🚀 Lancer le projet

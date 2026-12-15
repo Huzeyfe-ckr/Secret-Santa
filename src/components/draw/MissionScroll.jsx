@@ -13,18 +13,6 @@ import { vibrate } from '../../lib/haptics'
 const TAIL = 80 // px : place sous le rouleau du bas (gland + crapauds)
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
-// Frise latérale du papier : spirale de nuage + petit crapaud, en motif répété
-const BAND = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' width='16' height='56' viewBox='0 0 16 56'>
-    <path d='M4 9c5-4 10-1 9 4-1 4-6 4-7 1-1-2 1-4 3-3' fill='none' stroke='#c4847c' stroke-width='1.8' stroke-linecap='round'/>
-    <g transform='translate(8 40)' fill='#4f7f70'>
-      <ellipse rx='6' ry='4.4'/><circle cx='-3.4' cy='-3.6' r='2.3'/><circle cx='3.4' cy='-3.6' r='2.3'/>
-      <circle cx='-3.4' cy='-3.9' r='0.9' fill='#17302a'/><circle cx='3.4' cy='-3.9' r='0.9' fill='#17302a'/>
-      <path d='M-3 1c2 1.6 4 1.6 6 0' stroke='#17302a' stroke-width='0.8' fill='none'/>
-    </g>
-  </svg>`,
-)}")`
-
 // Nuage qui cache le prénom tant que le parchemin n'est pas entièrement déroulé
 // [centre x %, centre y %, diamètre en % de la hauteur]
 const COVER = [
@@ -179,49 +167,44 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
   // Taille du prénom selon sa longueur et la largeur d'écran
   const nameSize =
     receiverName.length <= 7
-      ? 'text-4xl min-[400px]:text-5xl'
+      ? 'text-4xl xs:text-5xl'
       : receiverName.length <= 12
-        ? 'text-3xl min-[400px]:text-4xl'
-        : 'text-[1.35rem] min-[400px]:text-[1.7rem] sm:text-3xl'
+        ? 'text-3xl xs:text-4xl'
+        : 'text-name-sm xs:text-name-md sm:text-3xl'
   const canPull = phase === 'unsealed'
 
   return (
     <div
       ref={scope}
-      className="relative mx-auto w-[min(92vw,340px)] select-none"
+      className="relative mx-auto w-scroll select-none"
       style={{ height: ROLLER * 2 + height + TAIL }}
     >
       {/* Mesure de la hauteur du papier déroulé (dépend de la hauteur d'écran) */}
-      <div ref={measureRef} className="invisible absolute h-[clamp(16rem,calc(100svh-24rem),24rem)] w-px" aria-hidden />
+      <div ref={measureRef} className="invisible absolute h-scroll-paper w-px" aria-hidden />
 
       {/* ---------- Papier : se dévoile de haut en bas en suivant le rouleau ---------- */}
       <motion.div
-        className="absolute inset-x-[29px] z-10 overflow-hidden shadow-[0_18px_30px_-16px_rgb(0_0_0/0.75)]"
+        className="absolute inset-x-roller-cap z-10 overflow-hidden shadow-scroll"
         style={{ top: ROLLER / 2, height: paperHeight }}
       >
-        <div className="relative bg-[#f4ebd3] text-ink" style={{ height: height + ROLLER }}>
+        <div className="relative bg-parchment text-ink" style={{ height: height + ROLLER }}>
           <div className="paper-grain absolute inset-0" />
-          <span
-            className="absolute inset-y-0 left-0 w-4 border-r border-[#a98d5f]/60 bg-[#cdb38a]"
-            style={{ backgroundImage: BAND }}
-          />
-          <span
-            className="absolute inset-y-0 right-0 w-4 border-l border-[#a98d5f]/60 bg-[#cdb38a]"
-            style={{ backgroundImage: BAND, backgroundPositionY: 28 }}
-          />
+          {/* Frises latérales (motif déclaré dans index.css) */}
+          <span className="scroll-band absolute inset-y-0 left-0 w-4 border-r border-parchment-edge/60" />
+          <span className="scroll-band scroll-band-alt absolute inset-y-0 right-0 w-4 border-l border-parchment-edge/60" />
 
           <div
-            className="relative flex h-full flex-col items-center px-6 text-center min-[400px]:px-7"
+            className="relative flex h-full flex-col items-center px-6 text-center xs:px-7"
             style={{ paddingTop: ROLLER / 2 + 14, paddingBottom: ROLLER / 2 + 12 }}
           >
-            <p className="text-[0.62rem] font-extrabold tracking-[0.24em] text-seal-600 uppercase">
+            <p className="text-3xs font-extrabold tracking-caps-wide text-seal-600 uppercase">
               Contrat d’invocation
             </p>
-            <span className="mt-1.5 h-[3px] w-3/4 border-y border-paper-700/40" />
-            <p className="mt-2 line-clamp-2 font-brush text-base leading-tight text-paper-700 min-[400px]:text-lg">
+            <span className="mt-1.5 h-0.75 w-3/4 border-y border-paper-700/40" />
+            <p className="mt-2 line-clamp-2 font-brush text-base leading-tight text-paper-700 xs:text-lg">
               {giverName}, ta mission de Noël :
             </p>
-            <p className="mt-1 text-[0.62rem] font-extrabold tracking-[0.2em] text-paper-700/80 uppercase">
+            <p className="mt-1 text-3xs font-extrabold tracking-caps text-paper-700/80 uppercase">
               offrir un cadeau à
             </p>
 
@@ -232,7 +215,6 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
                   {revealed && (
                     <motion.p
                       key="name"
-                      data-name
                       className={`max-w-full font-display leading-tight break-words text-seal-600 ${nameSize}`}
                       initial={{ scale: 0.3, opacity: 0, filter: 'blur(10px)' }}
                       animate={{
@@ -261,7 +243,7 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
                 {revealed && (
                   <motion.span
                     key="stamp"
-                    className="absolute top-0 right-0 grid size-9 place-items-center rounded-md border-2 border-seal-500 bg-[#f4ebd3]/80 font-kanji text-lg font-bold text-seal-500"
+                    className="absolute top-0 right-0 grid size-9 place-items-center rounded-md border-2 border-seal-500 bg-parchment/80 font-kanji text-lg font-bold text-seal-500"
                     initial={{ scale: 2.6, opacity: 0, rotate: -30 }}
                     animate={{ scale: 1, opacity: 1, rotate: -10, transition: { delay: 0.8, type: 'spring', stiffness: 420, damping: 16 } }}
                     exit={{ opacity: 0, transition: { duration: 0.2 } }}
@@ -275,7 +257,7 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
               <AnimatePresence initial={false}>{!revealed && <SmokeCover key="cover" />}</AnimatePresence>
             </div>
 
-            <p className="flex items-center gap-1.5 text-[0.7rem] font-semibold text-paper-700">
+            <p className="flex items-center gap-1.5 text-2xs font-semibold text-paper-700">
               <Fingerprint className="h-5 w-4 shrink-0 -rotate-12 text-seal-500/80" />
               Garde le secret, comme un vrai ninja
             </p>
@@ -316,7 +298,7 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
         {(phase === 'sealed' || phase === 'unsealed') && (
           <motion.span
             key="track"
-            className="pointer-events-none absolute inset-x-[29px] rounded-sm border-2 border-dashed border-mist-200/15 bg-white/2"
+            className="pointer-events-none absolute inset-x-roller-cap rounded-sm border-2 border-dashed border-mist-200/15 bg-white/2"
             style={{ top: ROLLER * 2 + 8, height: height - 16 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -339,7 +321,7 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
         {canPull && !touched && (
           <motion.span
             key="ghost"
-            className="pointer-events-none absolute left-1/2 z-30 ml-3 text-flame-200 drop-shadow-[0_2px_6px_rgb(0_0_0/0.8)]"
+            className="pointer-events-none absolute left-1/2 z-30 ml-3 text-flame-200 drop-shadow-legible"
             style={{ top: ROLLER * 2 + 4 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 1, 1, 0], y: [0, 0, 70, 70] }}
@@ -363,8 +345,7 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
           <motion.div
             key="toads"
             ref={toadsRef}
-            className="pointer-events-none absolute -right-1 z-30 w-[40%] min-[400px]:-right-4 min-[400px]:w-[44%]"
-            style={{ bottom: -4 }}
+            className="pointer-events-none scroll-toads absolute -right-1 -bottom-1 z-30 xs:-right-4"
             initial={{ scale: 0, y: 50, rotate: -18, opacity: 0 }}
             animate={{ scale: 1, y: 0, rotate: 5, opacity: 1 }}
             exit={{ scale: 0, y: 20, rotate: 15, opacity: 0, transition: { duration: 0.25 } }}
@@ -390,7 +371,7 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
 /** Nuage posé sur le prénom : ses boules apparaissent en cascade et s'envolent à l'invocation. */
 function SmokeCover() {
   return (
-    <motion.div className="absolute inset-x-[2%] top-1/2 h-28 -translate-y-1/2" initial="hidden" animate="shown" exit="gone" aria-hidden>
+    <motion.div className="scroll-cloud absolute top-1/2 h-28 -translate-y-1/2" initial="hidden" animate="shown" exit="gone" aria-hidden>
       {COVER.map(([x, y, size], i) => (
         <motion.span
           key={i}

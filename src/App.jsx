@@ -1,4 +1,3 @@
-import { useCallback } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import NightSky from './components/decor/NightSky'
 import LandingScreen from './screens/LandingScreen'
@@ -23,12 +22,10 @@ export default function App() {
   const [state, dispatch] = usePersistentReducer(santaReducer, initialState, STORAGE_KEY, hydrateState)
   const { screen, participants, assignments, revealed, drawId } = state
 
-  const goTo = useCallback((target) => dispatch(actions.goTo(target)), [dispatch])
+  const goTo = (target) => dispatch(actions.goTo(target))
 
   // Le hasard est calculé ici (et non dans le reducer) pour garder ce dernier pur.
-  const launchDraw = useCallback(() => {
-    dispatch(actions.setDraw(drawAssignments(participants.map((p) => p.id))))
-  }, [dispatch, participants])
+  const launchDraw = () => dispatch(actions.setDraw(drawAssignments(participants.map((p) => p.id))))
 
   let page
   if (screen === 'participants') {

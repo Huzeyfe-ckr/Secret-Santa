@@ -29,7 +29,7 @@ export default function Snowfall({ count = 42 }) {
       {flakes.map((f) => (
         <motion.span
           key={f.id}
-          className={`absolute -top-4 block rounded-full bg-white ${f.blur ? 'blur-[1.5px]' : ''}`}
+          className={`absolute -top-4 block rounded-full bg-white ${f.blur ? 'blur-flake' : ''}`}
           style={{ left: `${f.left}%`, width: f.size, height: f.size, opacity: f.opacity }}
           animate={{ y: ['0vh', '108vh'], x: [0, f.drift, 0] }}
           transition={{

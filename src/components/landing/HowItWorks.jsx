@@ -5,6 +5,9 @@ import { Character, Sticker } from '../stickers'
 import LanternString from './LanternString'
 import NinjaText from '../ui/NinjaText'
 
+// Sticker posé sur le coin haut droit de la carte (étapes 1 et 2)
+const CORNER_STICKER = '-top-14 -right-1 w-20 xs:-top-16 xs:w-24 sm:-right-6 sm:w-28'
+
 const STEPS = [
   {
     slot: 'step1',
@@ -13,7 +16,7 @@ const STEPS = [
     title: 'Recrutez l’équipe',
     text: 'Au moins 3 ninjas, sans doublon. Chaque prénom est vérifié deux fois, comme la liste du Père Noël.',
     sticker: {
-      className: '-top-14 -right-1 w-20 min-[400px]:-top-16 min-[400px]:w-24 sm:-right-6 sm:w-28',
+      className: CORNER_STICKER,
       rotate: 8,
     },
   },
@@ -24,7 +27,7 @@ const STEPS = [
     title: 'Lancez le tirage',
     text: 'Les parchemins sont mélangés : personne ne tombe sur soi-même, et aucun échange croisé A ↔ B.',
     sticker: {
-      className: '-top-14 -right-1 w-20 min-[400px]:-top-16 min-[400px]:w-24 sm:-right-6 sm:w-28',
+      className: CORNER_STICKER,
       rotate: -7,
     },
   },
@@ -35,17 +38,14 @@ const STEPS = [
     title: 'Passez l’appareil',
     text: 'À tour de rôle, chacun brise le sceau de son parchemin, découvre sa mission en secret, puis le roule à nouveau.',
     // sticker « qui dépasse » : ses mains s'accrochent au bord supérieur de la carte
-    sticker: { className: '-top-[5.1rem] right-3 w-28 sm:w-32', rotate: 0 },
+    sticker: { className: '-top-card-sticker right-3 w-28 sm:w-32', rotate: 0 },
   },
 ]
 
 const STACK_TOP = 88 // px : où les cartes se figent en haut de l'écran
 const STACK_STEP = 16 // px : décalage qui laisse dépasser le haut de la carte précédente
-const GAP = 'h-[24vh]' // distance de défilement entre deux cartes
-const HOLD = 'h-[14vh]' // la pile complète reste affichée un instant avant de repartir
-
-/** Bordure de brocart (comme les parchemins du tirage). */
-const brocade = 'bg-[repeating-linear-gradient(90deg,var(--color-night-700)_0_14px,var(--color-night-600)_14px_16px)]'
+const GAP = 'h-card-gap' // distance de défilement entre deux cartes
+const HOLD = 'h-card-hold' // la pile complète reste affichée un instant avant de repartir
 
 /**
  * Une étape = un « ordre de mission » en parchemin. Les cartes sont `sticky` dans la même liste :
@@ -73,19 +73,19 @@ function MissionCard({ step, index, total }) {
       <li className="sticky" style={{ top: STACK_TOP + index * STACK_STEP }}>
         <motion.article
           style={{ scale }}
-          className="relative origin-top rounded-2xl bg-paper-50 text-ink shadow-[0_-6px_24px_-10px_rgb(0_0_0/0.5),0_24px_50px_-20px_rgb(0_0_0/0.8)]"
+          className="relative origin-top rounded-2xl bg-paper-50 text-ink shadow-stack"
           initial={{ opacity: 0, y: 60, rotate: index % 2 ? 2 : -2 }}
           whileInView={{ opacity: 1, y: 0, rotate: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ type: 'spring', stiffness: 120, damping: 16 }}
         >
           <div className="paper-grain pointer-events-none absolute inset-0 rounded-2xl" />
-          <div className={`h-3 rounded-t-2xl ${brocade}`} />
+          <div className="brocade h-3 rounded-t-2xl" />
 
-          <div className="relative px-4 pt-5 pb-6 min-[400px]:px-5 sm:px-7">
-            <div className="flex items-start gap-3 pr-14 min-[400px]:gap-3.5 min-[400px]:pr-18 sm:pr-24">
+          <div className="relative px-4 pt-5 pb-6 xs:px-5 sm:px-7">
+            <div className="flex items-start gap-3 pr-14 xs:gap-3.5 xs:pr-18 sm:pr-24">
               <motion.span
-                className="grid size-10 shrink-0 rotate-[-7deg] place-items-center rounded-lg border-[3px] border-seal-500 font-kanji text-2xl min-[400px]:size-13 min-[400px]:text-3xl font-bold text-seal-500"
+                className="grid size-10 shrink-0 -rotate-7 place-items-center rounded-lg border-3 border-seal-500 font-kanji text-2xl xs:size-13 xs:text-3xl font-bold text-seal-500"
                 initial={{ scale: 2.2, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
                 viewport={{ once: true, amount: 0.8 }}
@@ -100,11 +100,11 @@ function MissionCard({ step, index, total }) {
                 {step.kanji}
               </motion.span>
               <div>
-                <p className="flex items-center gap-1.5 text-[0.68rem] font-extrabold tracking-[0.14em] whitespace-nowrap text-seal-600 uppercase min-[400px]:tracking-[0.2em]">
+                <p className="flex items-center gap-1.5 text-2xs font-extrabold tracking-caps-tight whitespace-nowrap text-seal-600 uppercase xs:tracking-caps">
                   <Icon className="size-3.5" aria-hidden /> Mission n°
                   {index + 1}
                 </p>
-                <h3 className="mt-1 font-display text-xl leading-tight text-ink min-[400px]:text-2xl sm:text-3xl">
+                <h3 className="mt-1 font-display text-xl leading-tight text-ink xs:text-2xl sm:text-3xl">
                   <NinjaText>{step.title}</NinjaText>
                 </h3>
               </div>
@@ -112,7 +112,7 @@ function MissionCard({ step, index, total }) {
             <p className="mt-3.5 leading-relaxed text-paper-700">{step.text}</p>
           </div>
 
-          <div className={`h-3 rounded-b-2xl ${brocade}`} />
+          <div className="brocade h-3 rounded-b-2xl" />
 
           {/* Assombrissement quand la carte est recouverte par la suivante */}
           <motion.div
@@ -152,7 +152,7 @@ export default function HowItWorks() {
         <h2 className="ink-outline font-display text-4xl text-mist-50 sm:text-6xl">
           <NinjaText>Comment ça marche&nbsp;?</NinjaText>
         </h2>
-        <p className="mt-3 text-mist-100 drop-shadow-[0_2px_6px_rgb(0_0_0/0.9)]">
+        <p className="drop-shadow-legible mt-3 text-mist-100">
           Trois ordres de mission, un seul téléphone, zéro spoiler.
         </p>
       </motion.div>

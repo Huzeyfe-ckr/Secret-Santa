@@ -29,11 +29,8 @@ export default function LandingScreen({ hasSession, hasDraw, onStart, onReset })
 
       <ConfirmModal
         open={confirmReset}
-        onCancel={() => setConfirmReset(false)}
-        onConfirm={() => {
-          setConfirmReset(false)
-          onReset()
-        }}
+        onClose={() => setConfirmReset(false)}
+        onConfirm={onReset}
         icon={RotateCcw}
         title="Commencer une nouvelle partie ?"
         confirmLabel="Tout effacer"

@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { EASE_OUT } from '../../lib/easing'
+import { random } from '../../lib/random'
 
-/** Boule de fumée façon dessin animé : blanche, ombrée, cernée d'un trait lilas. */
-export const PUFF =
-  'absolute rounded-full bg-[radial-gradient(circle_at_38%_32%,#ffffff,#eeeaf6_45%,#c9c2da)] shadow-[inset_0_-5px_9px_rgb(80_70_120/0.22),0_0_0_1.5px_rgb(140_130_175/0.55)]'
+/** Boule de fumée façon dessin animé (utilitaire smoke-puff, voir index.css). */
+export const PUFF = 'smoke-puff absolute rounded-full'
 
 /**
  * Explosion de fumée (nuages qui partent en couronne) + onomatopée « Pouf ! » en option :
@@ -15,14 +15,14 @@ export default function SmokeBurst({ x = '50%', y = '50%', count = 14, spread = 
   const reduce = useReducedMotion()
   const [puffs] = useState(() =>
     Array.from({ length: count }, (_, i) => {
-      const angle = (i / count) * Math.PI * 2 + Math.random() * 0.5
-      const distance = (70 + Math.random() * 60) * spread
+      const angle = (i / count) * Math.PI * 2 + random(0, 0.5)
+      const distance = random(70, 130) * spread
       return {
         id: i,
         x: Math.cos(angle) * distance * 1.25,
         y: Math.sin(angle) * distance * 0.8,
-        size: (46 + Math.random() * 36) * Math.max(spread, 0.6),
-        delay: Math.random() * 0.08,
+        size: random(46, 82) * Math.max(spread, 0.6),
+        delay: random(0, 0.08),
       }
     }),
   )

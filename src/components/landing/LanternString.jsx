@@ -1,7 +1,8 @@
 import { motion, useTransform } from 'motion/react'
 
 const WIDTH = 600
-const COLORS = ['#dc3a2b', '#2f9c57', '#f5c24a', '#f5e9cc'] // rouge, vert, or, blanc : lanternes de Noël
+// Rouge, vert, or, blanc : lanternes de Noël (classes du thème, voir index.css)
+const COLORS = ['fill-seal-500', 'fill-bamboo-500', 'fill-gold', 'fill-paper-100']
 const sag = (x) => 10 + 26 * Math.sin((x / WIDTH) * Math.PI) // le fil pend au milieu
 
 const WIRE = Array.from({ length: 41 }, (_, i) => {
@@ -27,8 +28,8 @@ export default function LanternString({ progress, className = '' }) {
           <feGaussianBlur stdDeviation="6" />
         </filter>
       </defs>
-      <path d={WIRE} stroke="rgb(212 206 240 / 0.12)" strokeWidth="2" fill="none" />
-      <motion.path d={WIRE} stroke="#d4cef0" strokeOpacity="0.6" strokeWidth="2" fill="none" style={{ pathLength }} />
+      <path d={WIRE} className="stroke-mist-200/12" strokeWidth="2" fill="none" />
+      <motion.path d={WIRE} className="stroke-mist-200/60" strokeWidth="2" fill="none" style={{ pathLength }} />
       {LANTERNS.map((lantern, i) => (
         <SmallLantern key={i} {...lantern} progress={progress} threshold={(lantern.x / WIDTH) * 0.85} />
       ))}
@@ -41,15 +42,15 @@ function SmallLantern({ x, y, color, progress, threshold }) {
   const scale = useTransform(lit, [0, 1], [0.7, 1])
   return (
     <g transform={`translate(${x} ${y})`}>
-      <line x1="0" y1="0" x2="0" y2="6" stroke="#1d1611" strokeWidth="2" />
-      <motion.ellipse cx="0" cy="22" rx="18" ry="20" fill={color} filter="url(#lantern-glow)" style={{ opacity: lit }} />
-      <rect x="-12" y="8" width="24" height="28" rx="11" fill="rgb(212 206 240 / 0.14)" />
+      <line x1="0" y1="0" x2="0" y2="6" className="stroke-ink" strokeWidth="2" />
+      <motion.ellipse cx="0" cy="22" rx="18" ry="20" className={color} filter="url(#lantern-glow)" style={{ opacity: lit }} />
+      <rect x="-12" y="8" width="24" height="28" rx="11" className="fill-mist-200/14" />
       <motion.g style={{ opacity: lit, scale }}>
-        <rect x="-12" y="8" width="24" height="28" rx="11" fill={color} />
-        <path d="M-11 16 H11 M-12 22 H12 M-11 28 H11" stroke="#1d1611" strokeOpacity="0.25" strokeWidth="1.2" />
+        <rect x="-12" y="8" width="24" height="28" rx="11" className={color} />
+        <path d="M-11 16 H11 M-12 22 H12 M-11 28 H11" className="stroke-ink/25" strokeWidth="1.2" />
       </motion.g>
-      <rect x="-6" y="5" width="12" height="4" rx="1" fill="#1d1611" />
-      <rect x="-6" y="35" width="12" height="4" rx="1" fill="#1d1611" />
+      <rect x="-6" y="5" width="12" height="4" rx="1" className="fill-ink" />
+      <rect x="-6" y="35" width="12" height="4" rx="1" className="fill-ink" />
     </g>
   )
 }

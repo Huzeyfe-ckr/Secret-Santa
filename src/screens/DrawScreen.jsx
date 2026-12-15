@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Eye, Lock, PencilLine, Shuffle } from 'lucide-react'
 import Header from '../components/Header'
+import ScreenIntro from '../components/ScreenIntro'
 import Button from '../components/ui/Button'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import ShuffleIntro from '../components/draw/ShuffleIntro'
@@ -48,20 +49,17 @@ export default function DrawScreen({ participants, assignments, revealed, onReve
             </motion.div>
           ) : (
             <motion.div key="board" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <div className="flex items-end justify-between gap-3">
-                <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-                  <p className="text-xs font-bold tracking-[0.3em] text-flame-300 uppercase">Étape 2 · La révélation</p>
-                  <h2 className="ink-outline mt-2 font-display text-4xl leading-tight text-mist-50 sm:text-5xl">
-                    <NinjaText>À qui le tour&nbsp;?</NinjaText>
-                  </h2>
-                  <p className="mt-3 max-w-lg text-mist-100 drop-shadow-[0_2px_6px_rgb(0_0_0/0.9)]">
-                    Chacun son tour : touche ton prénom, déroule ton parchemin en secret, roule-le, puis passe l’appareil.
-                  </p>
-                </motion.div>
-                <Sticker className="-mb-3 w-16 shrink-0 sm:w-24" rotate={-7} delay={0.3} from="right" kawarimi>
-                  <Character slot="draw" />
-                </Sticker>
-              </div>
+              <ScreenIntro
+                eyebrow="Étape 2 · La révélation"
+                title="À qui le tour&nbsp;?"
+                sticker={
+                  <Sticker className="-mb-3 w-16 shrink-0 sm:w-24" rotate={-7} delay={0.3} from="right" kawarimi>
+                    <Character slot="draw" />
+                  </Sticker>
+                }
+              >
+                Chacun son tour : touche ton prénom, déroule ton parchemin en secret, roule-le, puis passe l’appareil.
+              </ScreenIntro>
 
               {/* Progression */}
               <motion.div
@@ -136,7 +134,7 @@ export default function DrawScreen({ participants, assignments, revealed, onReve
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
               >
-                <h3 className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-mist-300 uppercase">
+                <h3 className="flex items-center gap-2 text-xs font-bold tracking-caps text-mist-300 uppercase">
                   <Lock className="size-3.5" aria-hidden /> Espace organisateur
                 </h3>
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -173,11 +171,8 @@ export default function DrawScreen({ participants, assignments, revealed, onReve
 
       <ConfirmModal
         open={modal === 'redraw'}
-        onCancel={closeModal}
-        onConfirm={() => {
-          closeModal()
-          onRedraw()
-        }}
+        onClose={closeModal}
+        onConfirm={onRedraw}
         icon={Shuffle}
         title="Refaire le tirage ?"
         confirmLabel="Nouveau tirage"
@@ -189,11 +184,8 @@ export default function DrawScreen({ participants, assignments, revealed, onReve
 
       <ConfirmModal
         open={modal === 'edit'}
-        onCancel={closeModal}
-        onConfirm={() => {
-          closeModal()
-          onEditParticipants()
-        }}
+        onClose={closeModal}
+        onConfirm={onEditParticipants}
         icon={PencilLine}
         title="Modifier les participants ?"
         confirmLabel="Annuler le tirage"

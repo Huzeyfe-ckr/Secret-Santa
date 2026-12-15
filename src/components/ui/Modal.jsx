@@ -9,7 +9,6 @@ import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 const TONES = {
   default: 'bg-flame-300/15 text-flame-300',
   danger: 'bg-seal-500/20 text-seal-300',
-  success: 'bg-bamboo-500/20 text-bamboo-300',
 }
 
 /**
@@ -82,7 +81,7 @@ export default function Modal({ open, onClose, title, icon: Icon, tone = 'defaul
               aria-modal="true"
               aria-labelledby={titleId}
               tabIndex={-1}
-              className="glass relative max-h-[88dvh] w-full overflow-y-auto rounded-4xl bg-night-800/90 p-6 pt-4 outline-none sm:p-7"
+              className="glass relative max-h-modal w-full overflow-y-auto rounded-4xl bg-night-800/90 p-6 pt-4 outline-none sm:p-7"
               initial={{ y: 60, scale: 0.94, opacity: 0 }}
               animate={{ y: 0, scale: 1, opacity: 1 }}
               exit={{ y: 40, scale: 0.96, opacity: 0 }}
@@ -128,6 +127,11 @@ export default function Modal({ open, onClose, title, icon: Icon, tone = 'defaul
     </AnimatePresence>,
     document.body,
   )
+}
+
+/** Rangée de boutons au pied d'une modale : empilés sur mobile (action principale en haut), alignés à droite sinon. */
+export function ModalActions({ children }) {
+  return <div className="mt-7 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">{children}</div>
 }
 
 /** Garde le focus clavier à l'intérieur de la modale. */

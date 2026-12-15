@@ -11,15 +11,12 @@
  */
 import { isValidDraw } from '../lib/draw'
 
-export const SCREENS = /** @type {const} */ (['landing', 'participants', 'draw'])
+const SCREENS = /** @type {const} */ (['landing', 'participants', 'draw'])
 
-export const initialState = {
-  screen: 'landing',
-  participants: [],
-  assignments: null,
-  revealed: [],
-  drawId: null,
-}
+// Aucun tirage en cours. Toute modification de la liste revient à cet état : l'ancien tirage n'est plus valable.
+const NO_DRAW = { assignments: null, revealed: [], drawId: null }
+
+export const initialState = { screen: 'landing', participants: [], ...NO_DRAW }
 
 export const actions = {
   goTo: (screen) => ({ type: 'GO_TO', screen }),
@@ -39,26 +36,13 @@ export function santaReducer(state, action) {
       return SCREENS.includes(action.screen) ? { ...state, screen: action.screen } : state
 
     case 'ADD_PARTICIPANT':
-      // Modifier la liste invalide un éventuel tirage existant.
-      return {
-        ...state,
-        participants: [...state.participants, { id: action.id, name: action.name }],
-        assignments: null,
-        revealed: [],
-        drawId: null,
-      }
+      return { ...state, ...NO_DRAW, participants: [...state.participants, { id: action.id, name: action.name }] }
 
     case 'REMOVE_PARTICIPANT':
-      return {
-        ...state,
-        participants: state.participants.filter((p) => p.id !== action.id),
-        assignments: null,
-        revealed: [],
-        drawId: null,
-      }
+      return { ...state, ...NO_DRAW, participants: state.participants.filter((p) => p.id !== action.id) }
 
     case 'CLEAR_PARTICIPANTS':
-      return { ...state, participants: [], assignments: null, revealed: [], drawId: null }
+      return { ...state, ...NO_DRAW, participants: [] }
 
     case 'SET_DRAW':
       return { ...state, assignments: action.assignments, drawId: action.drawId, revealed: [], screen: 'draw' }
@@ -69,7 +53,7 @@ export function santaReducer(state, action) {
         : { ...state, revealed: [...state.revealed, action.id] }
 
     case 'CANCEL_DRAW':
-      return { ...state, assignments: null, revealed: [], drawId: null, screen: 'participants' }
+      return { ...state, ...NO_DRAW, screen: 'participants' }
 
     case 'RESET_ALL':
       return { ...initialState, screen: 'participants' }

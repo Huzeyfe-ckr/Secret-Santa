@@ -2,8 +2,6 @@ import { motion } from 'motion/react'
 import { EASE_OUT } from '../../lib/easing'
 import { ROLLER } from './ScrollRoller'
 
-const TORN_TOP = 'polygon(0 0,100% 0,100% 94%,84% 100%,68% 91%,52% 100%,36% 91%,20% 100%,0 92%)'
-const TORN_BOTTOM = 'polygon(0 8%,20% 0,36% 9%,52% 0,68% 9%,84% 0,100% 6%,100% 100%,0 100%)'
 const SPARKS = Array.from({ length: 9 }, (_, i) => {
   const angle = (i / 9) * Math.PI * 2
   return { x: Math.cos(angle) * 58, y: Math.sin(angle) * 48 }
@@ -46,8 +44,7 @@ export default function Talisman({ giverName, onBreak, disabled }) {
       </motion.span>
       {/* les deux moitiés, visibles seulement pendant la déchirure */}
       <motion.span
-        className="absolute inset-x-0 top-0 h-1/2 opacity-0"
-        style={{ clipPath: TORN_TOP }}
+        className="clip-torn-top absolute inset-x-0 top-0 h-1/2 opacity-0"
         variants={{
           torn: {
             x: -30,
@@ -62,8 +59,7 @@ export default function Talisman({ giverName, onBreak, disabled }) {
         <TalismanPaper top />
       </motion.span>
       <motion.span
-        className="absolute inset-x-0 bottom-0 h-1/2 opacity-0"
-        style={{ clipPath: TORN_BOTTOM }}
+        className="clip-torn-bottom absolute inset-x-0 bottom-0 h-1/2 opacity-0"
         variants={{
           torn: {
             x: 26,
@@ -80,7 +76,7 @@ export default function Talisman({ giverName, onBreak, disabled }) {
       {SPARKS.map((spark, i) => (
         <motion.span
           key={i}
-          className="pointer-events-none absolute top-1/2 left-1/2 size-1.5 rounded-full bg-flame-200 opacity-0 shadow-[0_0_8px_2px_var(--color-flame-400)]"
+          className="pointer-events-none absolute top-1/2 left-1/2 size-1.5 rounded-full bg-flame-200 opacity-0 shadow-spark"
           variants={{
             torn: { x: spark.x, y: spark.y, opacity: [0, 1, 0], scale: [0.5, 1.4, 0.2], transition: { duration: 0.55, ease: EASE_OUT } },
           }}
@@ -95,11 +91,11 @@ export default function Talisman({ giverName, onBreak, disabled }) {
 function TalismanPaper({ top = false, whole = false }) {
   return (
     <span
-      className={`absolute inset-x-0 flex flex-col items-center justify-center rounded-[3px] bg-[#f6ecd2] shadow-[0_4px_10px_rgb(0_0_0/0.45)] ${whole ? 'h-full' : 'h-[200%]'}`}
+      className={`absolute inset-x-0 flex flex-col items-center justify-center rounded-tab bg-talisman shadow-strip ${whole ? 'h-full' : 'h-double'}`}
       style={{ top: whole || top ? 0 : '-100%' }}
     >
-      <span className="absolute inset-y-1 left-1 w-[2px] bg-seal-500" />
-      <span className="absolute inset-y-1 right-1 w-[2px] bg-seal-500" />
+      <span className="absolute inset-y-1 left-1 w-0.5 bg-seal-500" />
+      <span className="absolute inset-y-1 right-1 w-0.5 bg-seal-500" />
       <span className="font-kanji text-2xl leading-none font-bold text-seal-600">封</span>
     </span>
   )

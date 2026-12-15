@@ -7,7 +7,7 @@ const VARIANTS = {
   secondary: 'glass text-mist-50 hover:bg-night-700/70 disabled:opacity-40',
   ghost: 'text-mist-200 hover:bg-white/6 hover:text-mist-50 disabled:opacity-40',
   danger:
-    'bg-linear-to-b from-seal-400 to-seal-600 text-white shadow-[0_10px_30px_-12px_var(--color-seal-500)] hover:from-seal-300 hover:to-seal-500 disabled:opacity-40',
+    'bg-linear-to-b from-seal-400 to-seal-600 text-white shadow-glow-danger hover:from-seal-300 hover:to-seal-500 disabled:opacity-40',
 }
 
 const SIZES = {
@@ -41,9 +41,9 @@ export default function Button({
       className={`inline-flex shrink-0 items-center justify-center rounded-full font-bold tracking-tight whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed disabled:shadow-none ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
       {...props}
     >
-      {Icon && <Icon aria-hidden className="size-[1.15em] shrink-0" strokeWidth={2.4} />}
+      {Icon && <Icon aria-hidden className="size-icon shrink-0" strokeWidth={2.4} />}
       {children}
-      {IconRight && <IconRight aria-hidden className="size-[1.15em] shrink-0" strokeWidth={2.4} />}
+      {IconRight && <IconRight aria-hidden className="size-icon shrink-0" strokeWidth={2.4} />}
     </motion.button>
   )
 }

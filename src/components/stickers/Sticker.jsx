@@ -102,7 +102,7 @@ export default function Sticker({
           {substituted && (
             <motion.div
               key="log"
-              className="sticker absolute inset-x-[12%] bottom-0"
+              className="sticker sticker-log absolute bottom-0"
               initial={{ opacity: 0, scale: 0.6, rotate: -20 }}
               animate={{ opacity: 1, scale: 1, rotate: 8 }}
               exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.15 } }}
@@ -146,7 +146,7 @@ function ParallaxLayer({ amount, children }) {
 function HintBubble({ text, delay }) {
   return (
     <motion.span
-      className="pointer-events-none absolute -top-9 left-[22%] z-10 origin-bottom-left rounded-full bg-paper-50 px-3 py-1 font-display text-sm whitespace-nowrap text-ink shadow-[0_6px_16px_rgb(0_0_0/0.45)] after:absolute after:top-full after:left-5 after:border-x-[6px] after:border-t-[7px] after:border-x-transparent after:border-t-paper-50"
+      className="pointer-events-none sticker-hint absolute -top-9 z-10 origin-bottom-left rounded-full bg-paper-50 px-3 py-1 font-display text-sm whitespace-nowrap text-ink shadow-bubble after:absolute after:top-full after:left-5 after:border-x-6 after:border-t-7 after:border-x-transparent after:border-t-paper-50"
       initial={{ opacity: 0, scale: 0.5, y: 10 }}
       animate={{ opacity: 1, scale: 1, y: [0, -4, 0] }}
       exit={{ opacity: 0, scale: 0.5, transition: { duration: 0.2 } }}

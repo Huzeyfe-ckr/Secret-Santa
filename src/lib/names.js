@@ -3,20 +3,20 @@
  */
 
 export const MAX_NAME_LENGTH = 24
-export const MAX_PARTICIPANTS = 30
+const MAX_PARTICIPANTS = 30
 
 /** Supprime les espaces superflus : "  jean   paul " → "jean paul" */
-export function normalizeName(raw) {
+function normalizeName(raw) {
   return String(raw ?? '').trim().replace(/\s+/g, ' ')
 }
 
 /** Met une majuscule à la première lettre : "lucas" → "Lucas" */
-export function capitalize(name) {
+function capitalize(name) {
   return name.charAt(0).toLocaleUpperCase('fr') + name.slice(1)
 }
 
 /** Clé de comparaison insensible à la casse : "LUCAS" et "lucas" → "lucas" */
-export function nameKey(raw) {
+function nameKey(raw) {
   return normalizeName(raw).toLocaleLowerCase('fr')
 }
 

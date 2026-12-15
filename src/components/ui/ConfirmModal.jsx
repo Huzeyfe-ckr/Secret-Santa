@@ -1,30 +1,27 @@
-import Modal from './Modal'
+import Modal, { ModalActions } from './Modal'
 import Button from './Button'
 
-/** Modale de confirmation générique (action destructive ou sensible). */
-export default function ConfirmModal({
-  open,
-  onCancel,
-  onConfirm,
-  title,
-  children,
-  icon,
-  tone = 'danger',
-  confirmLabel = 'Confirmer',
-  cancelLabel = 'Annuler',
-  confirmIcon,
-}) {
+/**
+ * Modale de confirmation d'une action destructive.
+ * Confirmer ferme la modale, puis lance l'action.
+ */
+export default function ConfirmModal({ open, onClose, onConfirm, title, children, icon, confirmLabel, confirmIcon }) {
+  function confirm() {
+    onClose()
+    onConfirm()
+  }
+
   return (
-    <Modal open={open} onClose={onCancel} title={title} icon={icon} tone={tone}>
+    <Modal open={open} onClose={onClose} title={title} icon={icon} tone="danger">
       <div className="leading-relaxed">{children}</div>
-      <div className="mt-7 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
-        <Button variant="ghost" onClick={onCancel} autoFocus>
-          {cancelLabel}
+      <ModalActions>
+        <Button variant="ghost" onClick={onClose} autoFocus>
+          Annuler
         </Button>
-        <Button variant={tone === 'danger' ? 'danger' : 'primary'} onClick={onConfirm} icon={confirmIcon}>
+        <Button variant="danger" onClick={confirm} icon={confirmIcon}>
           {confirmLabel}
         </Button>
-      </div>
+      </ModalActions>
     </Modal>
   )
 }

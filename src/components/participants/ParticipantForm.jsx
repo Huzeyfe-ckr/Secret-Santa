@@ -66,7 +66,7 @@ export default function ParticipantForm({ participants, onAdd }) {
             maxLength={MAX_NAME_LENGTH + 10}
             aria-invalid={Boolean(error)}
             aria-describedby={error ? 'participant-error' : 'participant-hint'}
-            className={`h-14 w-full rounded-full border bg-night-950/60 pr-4 pl-12 text-lg text-mist-50 transition-[border-color,box-shadow] outline-none placeholder:text-mist-400/70 focus:ring-4 ${
+            className={`h-14 w-full rounded-full border bg-night-950/60 pr-4 pl-12 text-lg text-mist-50 transition-field outline-none placeholder:text-mist-400/70 focus:ring-4 ${
               error
                 ? 'border-seal-400 focus:ring-seal-500/20'
                 : 'border-mist-200/15 focus:border-flame-300 focus:ring-flame-300/15'

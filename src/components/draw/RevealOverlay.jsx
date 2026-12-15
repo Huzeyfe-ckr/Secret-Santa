@@ -75,7 +75,7 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
           {step === 'confirm' && (
             <motion.div key="confirm" {...stepMotion} className="flex max-w-md flex-col items-center">
               <PassDeviceAnimation />
-              <p className="mt-8 text-sm font-bold tracking-[0.25em] text-mist-300 uppercase">Passe l’appareil à</p>
+              <p className="mt-8 text-sm font-bold tracking-caps-wide text-mist-300 uppercase">Passe l’appareil à</p>
               <h2 className="ink-outline mt-2 font-display text-5xl leading-tight break-words text-blaze sm:text-6xl">
                 <NinjaText>{giver.name}</NinjaText>
               </h2>
@@ -106,7 +106,7 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
               <AnimatePresence mode="wait">
                 <motion.p
                   key={phase}
-                  className="font-display text-xl text-mist-50 min-[400px]:text-2xl"
+                  className="font-display text-xl text-mist-50 xs:text-2xl"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}

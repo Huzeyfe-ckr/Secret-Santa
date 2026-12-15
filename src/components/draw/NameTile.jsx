@@ -20,7 +20,7 @@ export default function NameTile({ participant, revealed, isNext, onClick }) {
         className={`relative flex w-full flex-col items-center gap-3 overflow-hidden rounded-3xl border px-3 pt-6 pb-4 text-center transition-colors ${
           revealed
             ? 'border-white/6 bg-night-800/40 hover:bg-night-800/70'
-            : 'border-flame-300/20 bg-night-700/55 shadow-[0_18px_40px_-24px_rgb(248_201_80/0.6)] hover:border-flame-300/50'
+            : 'border-flame-300/20 bg-night-700/55 shadow-tile hover:border-flame-300/50'
         }`}
       >
         <motion.span
@@ -46,7 +46,7 @@ export default function NameTile({ participant, revealed, isNext, onClick }) {
             animate={revealed ? { rotate: 0 } : { rotate: [-3, 3, -3] }}
             transition={revealed ? undefined : { duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <ScrollMark className={`w-16 sm:w-20 ${revealed ? 'opacity-45 grayscale-[70%]' : ''}`} />
+            <ScrollMark className={`w-16 sm:w-20 ${revealed ? 'opacity-45 grayscale-70' : ''}`} />
           </motion.span>
           {revealed && (
             <motion.span
@@ -84,7 +84,7 @@ function StatusPill({ revealed, isNext }) {
       initial={{ opacity: 0, y: 6, scale: 0.8 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-      className={`rounded-full px-2.5 py-0.5 text-[0.7rem] font-bold tracking-wide uppercase ${color}`}
+      className={`rounded-full px-2.5 py-0.5 text-2xs font-bold tracking-wide uppercase ${color}`}
     >
       {label}
     </motion.span>

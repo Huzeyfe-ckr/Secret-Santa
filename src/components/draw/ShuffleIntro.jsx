@@ -44,7 +44,7 @@ export default function ShuffleIntro({ count, onDone }) {
   }, [reduce, onDoneRef])
 
   return (
-    <div className="flex min-h-[72dvh] flex-col items-center justify-center gap-12 py-10 text-center" role="status">
+    <div className="flex min-h-shuffle flex-col items-center justify-center gap-12 py-10 text-center" role="status">
       <div className="relative h-36 w-52 sm:h-40 sm:w-60">
         {done && <SmokeBurst count={10} spread={0.8} />}
         {cards.map((c, i) => (
@@ -65,7 +65,7 @@ export default function ShuffleIntro({ count, onDone }) {
               scale: { duration: 0.4, delay: i * 0.05 },
             }}
           >
-            <ScrollMark className="size-full drop-shadow-[0_16px_24px_rgb(0_0_0/0.55)]" />
+            <ScrollMark className="size-full drop-shadow-lift-lg" />
           </motion.div>
         ))}
       </div>

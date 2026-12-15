@@ -17,7 +17,7 @@ export default function ParticipantList({ participants, onRemove }) {
         {participants.length === 0 && <EmptyState key="empty" />}
       </AnimatePresence>
 
-      <motion.ul layout className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2" aria-label="Participants">
+      <motion.ul layout className="grid grid-cols-1 gap-2.5 xs-md:grid-cols-2" aria-label="Participants">
         <AnimatePresence mode="popLayout" initial={false}>
           {participants.map((participant, index) => (
             <ParticipantItem key={participant.id} participant={participant} index={index} onRemove={onRemove} />
@@ -38,7 +38,7 @@ function ParticipantItem({ participant, index, onRemove, ref }) {
       exit={{ opacity: 0, scale: 0.6, y: 30, rotate: 10, filter: 'blur(4px)', transition: { duration: 0.25 } }}
       transition={{ type: 'spring', stiffness: 380, damping: 24 }}
       whileHover={{ y: -3, scale: 1.015 }}
-      className="group flex items-center gap-3 rounded-2xl border border-white/8 bg-night-700/45 py-2.5 pr-2 pl-3 shadow-[0_8px_20px_-12px_rgb(0_0_0/0.8)]"
+      className="group flex items-center gap-3 rounded-2xl border border-white/8 bg-night-700/45 py-2.5 pr-2 pl-3 shadow-chip"
     >
       <motion.span
         className="shrink-0"

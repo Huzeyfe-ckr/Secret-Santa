@@ -1,8 +1,10 @@
 /* ==========================================================================
    Secret Santa — « Édition ninja »
-   Thème Tailwind CSS v4 : tous les tokens (couleurs, polices, ombres)
-   sont déclarés dans @theme et deviennent des classes utilitaires
-   (bg-night-900, text-flame-300, font-display, shadow-glow…).
+   Thème Tailwind CSS v4 : tous les tokens (couleurs, polices, tailles,
+   ombres) sont déclarés dans @theme et deviennent des classes utilitaires
+   (bg-night-900, fill-gold, font-display, shadow-glow, drop-shadow-legible…).
+   Les dégradés, motifs et formes ont leur @utility plus bas.
+   Règle du projet : aucune valeur de style n'est écrite en dur dans les composants.
    ========================================================================== */
 
 @import '@fontsource/shojumaru';
@@ -11,19 +13,58 @@
 @import 'tailwindcss';
 
 @theme {
+  /* --- Points de rupture (en plus de sm, md, lg… de Tailwind) ----------- */
+  --breakpoint-3xs: 21.25rem; /* 340 px : très petits téléphones (libellés des étapes masqués) */
+  --breakpoint-2xs: 23.75rem; /* 380 px : bouton « Tout effacer » réduit à son icône */
+  --breakpoint-xs: 25rem; /* 400 px : grands téléphones */
+  --breakpoint-xs-md: 26.25rem; /* 420 px : liste des participants sur 2 colonnes */
+  --breakpoint-xs-lg: 27.5rem; /* 440 px : nom du site affiché dans l'en-tête */
+
+  /* --- Dimensions nommées (w-*, h-*, inset-*… : var(--spacing-nom)) ----- */
+  --spacing-icon: 1.15em; /* icône d'un bouton, proportionnelle au texte */
+  --spacing-roller-cap: 29px; /* extrémité du rouleau : bouton + embout + bague */
+  --spacing-scroll: min(92vw, 340px); /* largeur du parchemin de mission */
+  --spacing-scroll-paper: clamp(16rem, calc(100svh - 24rem), 24rem); /* hauteur du papier déroulé */
+  --spacing-modal: 88dvh; /* hauteur max. d'une modale */
+  --spacing-shuffle: 72dvh; /* hauteur min. de l'animation de mélange */
+  --spacing-rooftop: 115vh; /* hauteur de la scène des toits */
+  --spacing-card-gap: 24vh; /* défilement entre deux ordres de mission */
+  --spacing-card-hold: 14vh; /* pause une fois la pile complète */
+  --spacing-card-sticker: 5.1rem; /* sticker qui s'accroche au bord de la carte */
+  --spacing-halo: 45%; /* débord du halo d'une lanterne */
+  --spacing-double: 200%; /* moitié du talisman : contient le talisman entier */
+
   /* --- Typographie ------------------------------------------------------ */
   /* Ninja Naruto (ASCII seul) ; Shojumaru ne sert que de secours pour un caractère absent */
   --font-display: 'Ninja Naruto', 'Shojumaru', ui-serif, Georgia, serif; /* titres, coups de pinceau */
   --font-brush: 'Kaushan Script', cursive; /* écriture manuscrite des parchemins */
   --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
   --font-kanji: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif;
+  --font-sign: 'Shojumaru', Georgia, serif; /* enseigne du panneau des missions */
+
+  --text-3xs: 0.62rem; /* mentions du parchemin de mission */
+  --text-2xs: 0.7rem; /* pastilles, surtitres sur petit écran */
+  --text-name-sm: 1.35rem; /* prénom long sur le parchemin */
+  --text-name-md: 1.7rem;
+  --text-badge: 1.15em; /* initiale du badge ninja, relative à la taille du badge */
+
+  /* Petites capitales espacées (surtitres, étiquettes) */
+  --tracking-caps-tight: 0.14em;
+  --tracking-caps: 0.2em;
+  --tracking-caps-wide: 0.25em;
+  --tracking-caps-wider: 0.3em;
+
+  --leading-title: 0.95; /* titre « Secret Santa » sur deux lignes */
 
   /* --- Nuit indigo (fonds) ---------------------------------------------- */
   --color-night-950: #0a0918;
   --color-night-900: #12102a;
   --color-night-800: #1c1840;
+  --color-night-750: #1f1c52;
   --color-night-700: #29225a;
   --color-night-600: #3a3078;
+  --color-roof: #14112e; /* silhouettes des toits du village */
+  --color-snow: #eef2fd; /* neige sur les toits */
 
   /* --- Brume (textes secondaires) --------------------------------------- */
   --color-mist-50: #f7f5ff;
@@ -35,42 +76,93 @@
   /* --- Flamme (action principale) --------------------------------------- */
   --color-flame-200: #ffe2b0;
   --color-flame-300: #ffc46a;
+  --color-flame-350: #ffaa50;
   --color-flame-400: #ffa13a;
   --color-flame-500: #f57f1f;
   --color-flame-600: #cf600d;
+  --color-flame-800: #9c4a0b;
+  --color-ember: #ff7846; /* halo de la lanterne rouge */
 
   /* --- Vermillon (sceaux, erreurs) ------------------------------- */
   --color-seal-300: #ff9b8c;
   --color-seal-400: #f4604c;
   --color-seal-500: #dc3a2b;
   --color-seal-600: #b82b1f;
+  --color-seal-650: #a5261b;
   --color-seal-700: #8a1d15;
 
   /* --- Bambou (succès) -------------------------------------------------- */
   --color-bamboo-300: #9fe5a9;
   --color-bamboo-400: #5cc579;
   --color-bamboo-500: #2f9c57;
-  --color-bamboo-700: #1a5c34;
 
   /* --- Sakura (touches douces) ------------------------------------------ */
   --color-sakura-200: #ffdbe5;
-  --color-sakura-300: #ffb5c9;
+  --color-sakura-300: #f8a5bd;
   --color-sakura-400: #f388a7;
 
   /* --- Parchemin ---------------------------------------------------------- */
   --color-paper-50: #fdf7e6;
   --color-paper-100: #f5e9cc;
-  --color-paper-200: #ead5a8;
-  --color-paper-300: #d8ba80;
+  --color-paper-400: #c9a96b;
   --color-paper-700: #6e5128;
+  --color-parchment: #f4ebd3; /* papier du parchemin de mission */
+  --color-parchment-band: #cdb38a; /* frises latérales du parchemin */
+  --color-parchment-edge: #a98d5f;
+  --color-talisman: #f6ecd2;
+  --color-roll-light: #f0dfb8; /* logo : parchemin roulé */
+  --color-roll-dark: #cfae72;
+  --color-roll-end: #e6cf9f;
   --color-ink: #1d1611;
+
+  /* --- Illustrations (stickers SVG, décor) ------------------------------ */
+  --color-gold-light: #ffd970;
+  --color-gold: #f5c24a;
+  --color-gold-dark: #e0a325;
+  --color-leaf-light: #43bd83; /* sapin, houx, nori */
+  --color-leaf: #4f9a5c;
+  --color-leaf-dark: #2f6b3b;
+  --color-sprout: #8cc56a; /* oignons verts du ramen */
+  --color-sprout-dark: #5d9440;
+  --color-wood-cut: #ecc690;
+  --color-wood: #a8713d;
+  --color-wood-dark: #7a4a22;
+  --color-trunk: #8a5a3b;
+  --color-metal-light: #eef1f8; /* shuriken, punaise */
+  --color-metal: #c9cfe0;
+  --color-metal-dark: #7c859f;
+  --color-bauble: #5b9cf0; /* boules bleues du sapin */
+  --color-broth: #f2b057;
+  --color-noodle: #ffe08a;
 
   /* --- Ombres & lueurs -------------------------------------------------- */
   --shadow-glow: 0 0 0 1px rgb(255 196 106 / 0.4), 0 10px 40px -8px rgb(245 127 31 / 0.6);
+  --shadow-glow-danger: 0 10px 30px -12px var(--color-seal-500);
   --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 24px 60px -24px rgb(0 0 0 / 0.7);
-  --shadow-paper: 0 2px 0 rgb(255 255 255 / 0.6) inset, 0 18px 40px -16px rgb(0 0 0 / 0.65);
+  --shadow-tile: 0 18px 40px -24px rgb(248 201 80 / 0.6); /* parchemin encore scellé */
+  --shadow-chip: 0 8px 20px -12px rgb(0 0 0 / 0.8); /* étiquette de participant */
+  --shadow-stack: 0 -6px 24px -10px rgb(0 0 0 / 0.5), 0 24px 50px -20px rgb(0 0 0 / 0.8); /* cartes empilées */
+  --shadow-scroll: 0 18px 30px -16px rgb(0 0 0 / 0.75); /* papier du parchemin */
+  --shadow-strip: 0 4px 10px rgb(0 0 0 / 0.45); /* bande du talisman */
+  --shadow-bubble: 0 6px 16px rgb(0 0 0 / 0.45); /* bulle « Touche-moi ! » */
+  --shadow-spark: 0 0 8px 2px var(--color-flame-400); /* étincelles du talisman */
+  --inset-shadow-badge: inset 0 -4px 8px rgb(0 0 0 / 0.25);
+
+  /* drop-shadow : l'ombre suit la forme (texte, image détourée, SVG) */
+  --drop-shadow-legible-sm: 0 1px 4px rgb(0 0 0 / 0.9); /* texte posé sur la photo de fond */
+  --drop-shadow-legible: 0 2px 6px rgb(0 0 0 / 0.9);
+  --drop-shadow-legible-lg: 0 2px 8px rgb(0 0 0 / 0.9);
+  --drop-shadow-title: 0 8px 24px rgb(0 0 0 / 0.6);
+  --drop-shadow-lift-sm: 0 4px 10px rgb(0 0 0 / 0.5); /* objet qui flotte au-dessus du fond */
+  --drop-shadow-lift: 0 6px 8px rgb(0 0 0 / 0.45);
+  --drop-shadow-lift-lg: 0 16px 24px rgb(0 0 0 / 0.55);
+
+  --blur-flake: 1.5px; /* flocons au premier plan */
 
   --radius-4xl: 2rem;
+  --radius-tab: 3px; /* boutons du rouleau, talisman */
+  --radius-cap: 7px; /* embouts du rouleau */
+  --radius-leaf: 100% 0; /* confetti en forme de feuille */
 }
 
 /* ==========================================================================
@@ -178,6 +270,271 @@
 /* Images de personnages qui ont déjà leur propre liseré blanc : on garde seulement l'ombre portée */
 .sticker:has([data-outline='none']) {
   filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.45));
+}
+
+/* ==========================================================================
+   Décors : dégradés, motifs et formes utilisés par les composants
+   (aucune couleur ni dégradé n'est écrit en dur dans le JSX)
+   ========================================================================== */
+
+/* Lueur du couchant derrière le titre de l'accueil */
+@utility sunset-glow {
+  background-image: radial-gradient(
+    ellipse 60% 55% at 50% 70%,
+    color-mix(in srgb, var(--color-flame-500) 28%, transparent),
+    transparent 70%
+  );
+}
+
+/* Halo d'une lanterne, dans une couleur de la palette : halo-ember, halo-flame-350… */
+@utility halo-* {
+  background-image: radial-gradient(circle, color-mix(in srgb, --value(--color-*) 55%, transparent), transparent 65%);
+}
+
+/* Boule de fumée façon dessin animé : blanche, ombrée, cernée d'un trait lilas */
+@utility smoke-puff {
+  background-image: radial-gradient(circle at 38% 32%, var(--color-white), #eeeaf6 45%, #c9c2da);
+  box-shadow:
+    inset 0 -5px 9px rgb(80 70 120 / 0.22),
+    0 0 0 1.5px rgb(140 130 175 / 0.55);
+}
+
+/* Bordure de brocart des ordres de mission (comme les parchemins du tirage) */
+@utility brocade {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-night-700) 0 14px,
+    var(--color-night-600) 14px 16px
+  );
+}
+
+/* Rouleaux du parchemin de mission : dégradés « cylindre » (clair au milieu, sombre sur les bords) */
+@utility roller-knob {
+  background-image: linear-gradient(180deg, #0d0d0d, #4a4a4a 45%, #111);
+}
+@utility roller-cap {
+  background-image: linear-gradient(180deg, #4a1820, #a23c49 28%, #e3848f 48%, #a23c49 70%, #3d131a);
+}
+@utility roller-ring {
+  background-image: linear-gradient(180deg, #5a3f12, #f3d27a 45%, #b8892c 72%, #4d3510);
+}
+@utility roller-body {
+  background-image: linear-gradient(180deg, #112824, #3a6f63 30%, #86bfb0 50%, #3a6f63 68%, #0e221f);
+}
+/* Rainures qui défilent quand on tire le rouleau (background-position animé par Motion) */
+@utility roller-grooves {
+  background-image: repeating-linear-gradient(180deg, transparent 0 7px, rgb(0 0 0 / 0.2) 7px 8px);
+}
+
+/* Gland du rouleau : perle et franges */
+@utility tassel-bead {
+  background-image: radial-gradient(
+    circle at 35% 30%,
+    var(--color-flame-200),
+    var(--color-flame-500) 60%,
+    var(--color-flame-600)
+  );
+}
+@utility tassel-fringe {
+  background-image: repeating-linear-gradient(90deg, var(--color-seal-500) 0 2px, var(--color-seal-700) 2px 3px);
+}
+
+/* Frise latérale du parchemin : spirale de nuage + petit crapaud, en motif répété (56 px de haut) */
+@utility scroll-band {
+  background-color: var(--color-parchment-band);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='56' viewBox='0 0 16 56'%3E%3Cpath d='M4 9c5-4 10-1 9 4-1 4-6 4-7 1-1-2 1-4 3-3' fill='none' stroke='%23c4847c' stroke-width='1.8' stroke-linecap='round'/%3E%3Cg transform='translate(8 40)' fill='%234f7f70'%3E%3Cellipse rx='6' ry='4.4'/%3E%3Ccircle cx='-3.4' cy='-3.6' r='2.3'/%3E%3Ccircle cx='3.4' cy='-3.6' r='2.3'/%3E%3Ccircle cx='-3.4' cy='-3.9' r='0.9' fill='%2317302a'/%3E%3Ccircle cx='3.4' cy='-3.9' r='0.9' fill='%2317302a'/%3E%3Cpath d='M-3 1c2 1.6 4 1.6 6 0' stroke='%2317302a' stroke-width='0.8' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* Frise de droite : décalée d'un demi-motif */
+@utility scroll-band-alt {
+  background-position-y: 28px;
+}
+
+/* Formes découpées */
+@utility clip-shuriken {
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+/* Talisman déchiré en deux : bord dentelé de chaque moitié */
+@utility clip-torn-top {
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 84% 100%, 68% 91%, 52% 100%, 36% 91%, 20% 100%, 0 92%);
+}
+@utility clip-torn-bottom {
+  clip-path: polygon(0 8%, 20% 0, 36% 9%, 52% 0, 68% 9%, 84% 0, 100% 6%, 100% 100%, 0 100%);
+}
+
+/* Couleur d'un arrêt de dégradé SVG (<stop>) prise dans la palette : stop-paper-50, stop-roll-dark… */
+@utility stop-* {
+  stop-color: --value(--color-*);
+}
+
+/* ==========================================================================
+   Placement des illustrations (pourcentages relatifs à leur scène)
+   ========================================================================== */
+
+/* Accueil : lanternes suspendues */
+@utility hero-lantern-ninja {
+  left: 5%;
+  @variant sm {
+    left: 10%;
+  }
+}
+@utility hero-lantern-orange {
+  left: 20%;
+}
+@utility hero-lantern-paper {
+  right: 6%;
+  @variant sm {
+    right: 12%;
+  }
+}
+
+/* Accueil : stickers en parallaxe (ninjas du bas, sapin, cadeau, shuriken, ramen) */
+@utility hero-sticker-left {
+  left: calc(var(--spacing) * -3);
+  @variant sm {
+    left: 3%;
+  }
+}
+@utility hero-sticker-right {
+  right: calc(var(--spacing) * -3);
+  @variant sm {
+    right: 3%;
+  }
+}
+@utility hero-sapin {
+  left: 17%;
+  @variant lg {
+    left: 19%;
+  }
+}
+@utility hero-gift {
+  right: 18%;
+  @variant lg {
+    right: 21%;
+  }
+}
+@utility hero-shuriken {
+  top: 24%;
+  left: 8%;
+}
+@utility hero-ramen {
+  top: 22%;
+  right: 12%;
+  @variant lg {
+    right: 18%;
+  }
+}
+
+/* Fond illustré : ciel de nuit (plus clair vers l'horizon) et hauteur du village */
+@utility cartoon-sky {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-night-950) 0%,
+    var(--color-night-800) 50%,
+    var(--color-night-700) 100%
+  );
+}
+/* Lune : coin haut droit sur téléphone, vers l'intérieur sur grand écran (jamais derrière le titre) */
+@utility scene-moon {
+  top: calc(var(--spacing) * 2);
+  right: calc(var(--spacing) * -1);
+  width: 6.25rem;
+  @variant sm {
+    right: 8%;
+  }
+  @variant lg {
+    top: 7%;
+    right: 15%;
+    width: 9rem;
+  }
+}
+@utility scene-village {
+  height: 42svh;
+  min-height: 15rem;
+  @variant lg {
+    height: 50vh;
+  }
+}
+/* Voile du haut : en-tête et titres lisibles sur le ciel */
+@utility scene-veil {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-night-950) 35%, transparent) 0%,
+    transparent 25%
+  );
+}
+
+/* Scène des toits : la ligne des toits est à 14 % du bas de la section */
+@utility rooftop-skyline {
+  bottom: 14%;
+  width: max(100%, 900px);
+}
+@utility rooftop-runner {
+  bottom: calc(14% + 40px);
+  @variant sm {
+    bottom: calc(14% + 64px);
+  }
+}
+@utility rooftop-gift {
+  right: -12%;
+  bottom: 18%;
+  width: 38%;
+}
+@utility rooftop-fade {
+  height: 14.5%;
+}
+
+/* Appel final : « POUF ! » au centre de la fumée */
+@utility final-poof {
+  top: 38%;
+}
+
+/* Sticker : bûche de substitution et bulle « Touche-moi ! » */
+@utility sticker-log {
+  inset-inline: 12%;
+}
+@utility sticker-hint {
+  left: 22%;
+}
+
+/* Badge ninja : pans du bandeau, bandeau, initiale (proportionnels au badge) */
+@utility ninja-tail-upper {
+  top: 16%;
+  right: -14%;
+  height: 13%;
+  width: 34%;
+  rotate: 22deg;
+}
+@utility ninja-tail-lower {
+  top: 21%;
+  right: -10%;
+  height: 11%;
+  width: 28%;
+  rotate: 52deg;
+}
+@utility ninja-headband {
+  top: 13%;
+  height: 15%;
+}
+@utility ninja-initial {
+  margin-top: 26%;
+}
+
+/* Parchemin : crapauds invoqués et nuage qui cache le prénom */
+@utility scroll-toads {
+  width: 40%;
+  @variant xs {
+    width: 44%;
+  }
+}
+@utility scroll-cloud {
+  inset-inline: 2%;
+}
+
+/* Champ de saisie : seules la bordure et la lueur du focus s'animent */
+@utility transition-field {
+  transition-property: border-color, box-shadow;
+  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration, var(--default-transition-duration));
 }
 
 /* ==========================================================================

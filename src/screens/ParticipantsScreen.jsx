@@ -2,13 +2,13 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Shuffle, Trash2 } from 'lucide-react'
 import Header from '../components/Header'
+import ScreenIntro from '../components/ScreenIntro'
 import Button from '../components/ui/Button'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import ParticipantForm from '../components/participants/ParticipantForm'
 import ParticipantList from '../components/participants/ParticipantList'
 import { MIN_PARTICIPANTS } from '../lib/draw'
 import { Character, Sticker } from '../components/stickers'
-import NinjaText from '../components/ui/NinjaText'
 
 /** Écran 2 : saisie et gestion de la liste des participants. */
 export default function ParticipantsScreen({ participants, onAdd, onRemove, onClear, onLaunch, onHome }) {
@@ -22,21 +22,19 @@ export default function ParticipantsScreen({ participants, onAdd, onRemove, onCl
       <Header current="participants" onHome={onHome} />
 
       <main className="mx-auto max-w-3xl px-4 pt-8 pb-48 sm:px-6 sm:pt-12">
-        <div className="flex items-end justify-between gap-3">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-            <p className="text-xs font-bold tracking-[0.3em] text-flame-300 uppercase">Étape 1 · Le clan</p>
-            <h2 className="ink-outline mt-2 font-display text-4xl leading-tight text-mist-50 sm:text-5xl">
-              <NinjaText>Qui rejoint le clan&nbsp;?</NinjaText>
-            </h2>
-            <p className="mt-3 max-w-lg text-mist-100 drop-shadow-[0_2px_6px_rgb(0_0_0/0.9)]">
-              Ajoute le prénom de chaque ninja qui participe à l’échange de cadeaux.
-            </p>
-          </motion.div>
-          {/* Sticker « qui dépasse » : ses mains s'accrochent au rebord du panneau juste en dessous */}
-          <Sticker className="relative z-10 -mb-10 w-22 shrink-0 min-[400px]:w-28 sm:w-36" rotate={0} delay={0.35} from="bottom" kawarimi>
-            <Character slot="participants" />
-          </Sticker>
-        </div>
+        <ScreenIntro
+          eyebrow="Étape 1 · Le clan"
+          title="Qui rejoint le clan&nbsp;?"
+          delay={0.1}
+          sticker={
+            // Sticker « qui dépasse » : ses mains s'accrochent au rebord du panneau juste en dessous
+            <Sticker className="relative z-10 -mb-10 w-22 shrink-0 xs:w-28 sm:w-36" delay={0.35} from="bottom" kawarimi>
+              <Character slot="participants" />
+            </Sticker>
+          }
+        >
+          Ajoute le prénom de chaque ninja qui participe à l’échange de cadeaux.
+        </ScreenIntro>
 
         <motion.section
           className="glass mt-8 rounded-4xl p-4 sm:p-6"
@@ -63,7 +61,7 @@ export default function ParticipantsScreen({ participants, onAdd, onRemove, onCl
                     onClick={() => setConfirmClear(true)}
                     aria-label="Tout effacer"
                   >
-                    <span className="max-[380px]:hidden">Tout effacer</span>
+                    <span className="max-2xs:hidden">Tout effacer</span>
                   </Button>
                 </motion.div>
               )}
@@ -113,11 +111,8 @@ export default function ParticipantsScreen({ participants, onAdd, onRemove, onCl
 
       <ConfirmModal
         open={confirmClear}
-        onCancel={() => setConfirmClear(false)}
-        onConfirm={() => {
-          setConfirmClear(false)
-          onClear()
-        }}
+        onClose={() => setConfirmClear(false)}
+        onConfirm={onClear}
         icon={Trash2}
         title="Dissoudre le clan ?"
         confirmLabel="Tout effacer"
