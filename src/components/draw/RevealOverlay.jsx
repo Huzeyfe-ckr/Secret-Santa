@@ -16,7 +16,7 @@ const stepMotion = {
 }
 
 const HINTS = {
-  sealed: 'Brise le sceau pour libérer ton parchemin',
+  sealed: 'Le sceau se brise…',
   unsealed: 'Tire le rouleau vers le bas',
   summoning: 'Invocation !',
   open: 'Retiens bien ce prénom !',
@@ -27,7 +27,7 @@ const HINTS = {
 /**
  * Parcours de révélation anti-spoiler, en plein écran, pour UN participant :
  *   1. « confirm »  : passe l'appareil à X, vérifie que personne ne regarde
- *   2. « scroll »   : X déchire le talisman, tire le rouleau pour dérouler le parchemin,
+ *   2. « scroll »   : le talisman se déchire tout seul, X tire le rouleau pour dérouler le parchemin,
  *                     le prénom est « invoqué » dans un nuage de fumée, puis X le roule
  *   3. « done »     : confirmation, on peut passer l'appareil au suivant
  * Le destinataire n'est visible qu'à l'étape 2, parchemin déroulé.
@@ -140,7 +140,7 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
                         Mission acceptée, je roule
                       </Button>
                     </motion.div>
-                  ) : phase === 'sealed' || phase === 'unsealed' ? (
+                  ) : phase === 'unsealed' ? (
                     <motion.p
                       key={`hint-${phase}`}
                       className="flex items-center gap-2 text-sm text-mist"
@@ -149,12 +149,12 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
                       exit={{ opacity: 0 }}
                     >
                       <motion.span
-                        animate={phase === 'sealed' ? { y: [0, -5, 0] } : { y: [0, 5, 0] }}
+                        animate={{ y: [0, 5, 0] }}
                         transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
                       >
-                        {phase === 'sealed' ? <Hand className="size-4" aria-hidden /> : <ChevronsDown className="size-4" aria-hidden />}
+                        <ChevronsDown className="size-4" aria-hidden />
                       </motion.span>
-                      {phase === 'sealed' ? 'Touche le talisman 封 sur le rouleau' : 'Glisse le gland vers le bas, ou touche le rouleau'}
+                      Glisse le rouleau vers le bas, ou touche-le
                     </motion.p>
                   ) : null}
                 </AnimatePresence>

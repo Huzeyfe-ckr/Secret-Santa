@@ -275,7 +275,7 @@
 
 /* Panneau voilé de brume (glassmorphism) */
 @utility glass {
-  background-color: color-mix(in srgb, var(--color-night-dark) 58%, transparent);
+  background-color: color-mix(in srgb, var(--color-night-dark) 86%, transparent);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid color-mix(in srgb, var(--color-mist-light) 12%, transparent);
@@ -488,6 +488,17 @@
   @variant lg {
     height: 50vh;
   }
+}
+/* Voile de lisibilité : assombrit tout le décor (ciel, lune, village) quand du contenu passe devant.
+   Son opacité (0 → 1) est pilotée par NightSky : au défilement de l'accueil, en permanence sur les écrans 2 et 3. */
+@utility scene-dim {
+  background-color: color-mix(in srgb, var(--color-night-darkest) 75%, transparent);
+}
+/* Pastille discrète derrière un bouton ou un lien posé directement sur le décor */
+@utility glass-soft {
+  background-color: color-mix(in srgb, var(--color-night-darkest) 62%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 /* Voile du haut : en-tête et titres lisibles sur le ciel */
 @utility scene-veil {

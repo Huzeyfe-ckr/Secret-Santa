@@ -11,6 +11,7 @@ import { EASE_IN_OUT, EASE_OUT } from '../../lib/easing'
 import { vibrate } from '../../lib/haptics'
 
 const TAIL = 80 // px : place sous le rouleau du bas (gland + crapauds)
+const AUTO_BREAK_MS = 900 // le talisman se déchire seul, juste le temps de le voir
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 // Nuage qui cache le prénom tant que le parchemin n'est pas entièrement déroulé
@@ -32,7 +33,8 @@ const COVER = [
  * Parchemin d'invocation (pièce maîtresse de l'écran de tirage), qui se déroule vers le bas : pensé pour un téléphone tenu en portrait.
  *
  * Parcours interactif, piloté par `phase` (le parent affiche les consignes) :
- *   sealed    → un talisman 封 lie les deux rouleaux : le toucher le déchire en deux (étincelles)
+ *   sealed    → un talisman 封 lie les deux rouleaux ; il se déchire tout seul (étincelles) peu après l'ouverture,
+ *               sans demander de geste (le toucher l'accélère)
  *   unsealed  → on tire le rouleau du bas (ou son gland) avec le doigt ; relâché assez bas, il finit de se dérouler
  *               seul, sinon il remonte. Toucher le rouleau (ou Entrée au clavier) le déroule d'un coup.
  *   summoning → le nuage qui cachait le prénom explose (« Pouf ! »), le prénom apparaît, les crapauds sont invoqués
@@ -51,6 +53,7 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
   const rollerRef = useRef(null)
   const dragged = useRef(false)
   const busy = useRef(false)
+  const broken = useRef(false) // sceau déjà brisé (minuterie et toucher ne le brisent qu'une fois)
   const alive = useRef(true)
   const onPhaseRef = useLatest(onPhaseChange)
 
@@ -100,8 +103,17 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
     })
   }
 
-  function breakSeal() {
+  // Le sceau se brise automatiquement : une étape de moins pour le joueur
+  useEffect(() => {
     if (phase !== 'sealed') return
+    const timer = setTimeout(breakSeal, reduce ? 0 : AUTO_BREAK_MS)
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- uniquement à l'ouverture
+  }, [])
+
+  function breakSeal() {
+    if (phase !== 'sealed' || broken.current) return
+    broken.current = true
     vibrate(20)
     setSealed(false)
     onPhaseRef.current('unsealed')
@@ -293,24 +305,23 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
         <Tassel swing={canPull} />
       </motion.button>
 
-      {/* Piste en pointillés : là où le papier va se dérouler */}
+      {/* Flèches sous le rouleau : indiquent dans quel sens tirer (aucun cadre, pour ne pas évoquer une zone de dépôt) */}
       <AnimatePresence>
-        {(phase === 'sealed' || phase === 'unsealed') && (
+        {canPull && (
           <motion.span
-            key="track"
-            className="pointer-events-none absolute inset-x-roller-cap rounded-sm border-2 border-dashed border-mist-light/15 bg-chalk/2"
-            style={{ top: ROLLER * 2 + 8, height: height - 16 }}
+            key="arrows"
+            className="pointer-events-none absolute inset-x-0 flex justify-center text-flame-lighter drop-shadow-legible"
+            style={{ top: ROLLER * 2 + height / 2 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.2 } }}
             aria-hidden
           >
             <motion.span
-              className="absolute bottom-3 left-1/2 -translate-x-1/2 text-mist-light/30"
-              animate={{ y: [0, 6, 0] }}
+              animate={{ y: [0, 10, 0], opacity: [0.5, 1, 0.5] }}
               transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <ChevronsDown className="size-7" />
+              <ChevronsDown className="size-9" strokeWidth={2.2} />
             </motion.span>
           </motion.span>
         )}

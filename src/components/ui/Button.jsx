@@ -5,7 +5,8 @@ const VARIANTS = {
   primary:
     'bg-linear-to-b from-flame-lighter to-flame text-night-darkest shadow-glow hover:from-flame-pale hover:to-flame-bright disabled:from-night-light disabled:to-night-light disabled:text-mist-dark',
   secondary: 'glass text-mist-pale hover:bg-night-light/70 disabled:opacity-40',
-  ghost: 'text-mist-light hover:bg-chalk/6 hover:text-mist-pale disabled:opacity-40',
+  // Fond discret : reste lisible même posé sur le village illustré
+  ghost: 'glass-soft text-mist-lighter hover:bg-night-light hover:text-mist-pale disabled:opacity-40',
   danger:
     'bg-linear-to-b from-seal-light to-seal-dark text-chalk shadow-glow-danger hover:from-seal-lighter hover:to-seal disabled:opacity-40',
 }

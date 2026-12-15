@@ -19,8 +19,8 @@ export default function NameTile({ participant, revealed, isNext, onClick }) {
         aria-label={`${participant.name} : ${revealed ? 'parchemin déjà lu, le relire' : 'dérouler mon parchemin'}`}
         className={`relative flex w-full flex-col items-center gap-3 overflow-hidden rounded-3xl border px-3 pt-6 pb-4 text-center transition-colors ${
           revealed
-            ? 'border-chalk/6 bg-night-dark/40 hover:bg-night-dark/70'
-            : 'border-flame-lighter/20 bg-night-light/55 shadow-tile hover:border-flame-lighter/50'
+            ? 'border-chalk/6 bg-night-dark/85 hover:bg-night-dark'
+            : 'border-flame-lighter/20 bg-night-light/90 shadow-tile hover:border-flame-lighter/50'
         }`}
       >
         <motion.span

@@ -65,7 +65,8 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <NightSky />
+      {/* Décor vif sur l'accueil, voilé sur les écrans de jeu pour la lisibilité */}
+      <NightSky dimmed={screen !== 'landing'} />
       <div className="relative z-10 min-h-dvh">
         <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
           <motion.div key={screen} variants={pageVariants} initial="initial" animate="enter" exit="exit">
