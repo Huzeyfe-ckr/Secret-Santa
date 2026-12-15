@@ -24,8 +24,8 @@ const CLOUDS = [
 function Cloud({ x, y, s }) {
   return (
     <g filter="url(#sky-outline)" transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-70 18 Q-74 -6 -46 -8 Q-40 -36 -10 -30 Q4 -52 30 -36 Q60 -38 58 -10 Q80 -4 74 18 Z" className="fill-night-600" />
-      <path d="M-56 10 Q-20 2 10 10" className="stroke-night-700" strokeWidth="4" strokeLinecap="round" fill="none" opacity="0.6" />
+      <path d="M-70 18 Q-74 -6 -46 -8 Q-40 -36 -10 -30 Q4 -52 30 -36 Q60 -38 58 -10 Q80 -4 74 18 Z" className="fill-night-lighter" />
+      <path d="M-56 10 Q-20 2 10 10" className="stroke-night-light" strokeWidth="4" strokeLinecap="round" fill="none" opacity="0.6" />
     </g>
   )
 }
@@ -36,7 +36,7 @@ export default function StarrySky() {
     <svg
       viewBox="0 0 1600 1000"
       preserveAspectRatio="xMidYMin slice"
-      className="absolute inset-0 size-full text-white"
+      className="absolute inset-0 size-full text-chalk"
       aria-hidden
       focusable="false"
     >

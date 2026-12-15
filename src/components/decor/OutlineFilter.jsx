@@ -1,6 +1,6 @@
 /**
  * Filtre SVG « autocollant » : liseré blanc autour de la silhouette + ombre portée douce,
- * comme les stickers. Le blanc vient de `currentColor` : le <svg> parent porte `text-white`.
+ * comme les stickers. Le blanc vient de `currentColor` : le <svg> parent porte `text-chalk`.
  * À appliquer sur un groupe : filter="url(#id)". Épaisseur en unités du viewBox.
  */
 export default function OutlineFilter({ id, width = 5, shadow = 6 }) {

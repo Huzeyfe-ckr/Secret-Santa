@@ -38,7 +38,7 @@ export default function ParticipantForm({ participants, onAdd }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <label htmlFor="participant-name" className="mb-2 block text-sm font-bold text-mist-200">
+      <label htmlFor="participant-name" className="mb-2 block text-sm font-bold text-mist-light">
         Prénom du participant
       </label>
 
@@ -46,7 +46,7 @@ export default function ParticipantForm({ participants, onAdd }) {
         <div className="relative flex-1">
           <UserRoundPlus
             className={`pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 transition-colors ${
-              error ? 'text-seal-300' : 'text-mist-400'
+              error ? 'text-seal-lighter' : 'text-mist-dark'
             }`}
             aria-hidden
           />
@@ -66,10 +66,10 @@ export default function ParticipantForm({ participants, onAdd }) {
             maxLength={MAX_NAME_LENGTH + 10}
             aria-invalid={Boolean(error)}
             aria-describedby={error ? 'participant-error' : 'participant-hint'}
-            className={`h-14 w-full rounded-full border bg-night-950/60 pr-4 pl-12 text-lg text-mist-50 transition-field outline-none placeholder:text-mist-400/70 focus:ring-4 ${
+            className={`h-14 w-full rounded-full border bg-night-darkest/60 pr-4 pl-12 text-lg text-mist-pale transition-field outline-none placeholder:text-mist-dark/70 focus:ring-4 ${
               error
-                ? 'border-seal-400 focus:ring-seal-500/20'
-                : 'border-mist-200/15 focus:border-flame-300 focus:ring-flame-300/15'
+                ? 'border-seal-light focus:ring-seal/20'
+                : 'border-mist-light/15 focus:border-flame-lighter focus:ring-flame-lighter/15'
             }`}
           />
         </div>
@@ -85,7 +85,7 @@ export default function ParticipantForm({ participants, onAdd }) {
               key="error"
               id="participant-error"
               role="alert"
-              className="flex items-center gap-1.5 font-semibold text-seal-300"
+              className="flex items-center gap-1.5 font-semibold text-seal-lighter"
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
@@ -98,13 +98,13 @@ export default function ParticipantForm({ participants, onAdd }) {
             <motion.p
               key="hint"
               id="participant-hint"
-              className="text-mist-400"
+              className="text-mist-dark"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
-              Astuce : appuie sur <kbd className="rounded-md border border-white/15 bg-white/5 px-1.5 py-0.5 font-sans text-xs">Entrée</kbd> pour ajouter plus vite.
+              Astuce : appuie sur <kbd className="rounded-md border border-chalk/15 bg-chalk/5 px-1.5 py-0.5 font-sans text-xs">Entrée</kbd> pour ajouter plus vite.
             </motion.p>
           )}
         </AnimatePresence>

@@ -42,12 +42,12 @@ export default function RecapModal({ open, onClose, pairs }) {
                 <motion.li
                   key={giver.id}
                   variants={{ hidden: { opacity: 0, x: -16 }, show: { opacity: 1, x: 0 } }}
-                  className="flex items-center gap-3 rounded-2xl bg-night-950/40 px-3 py-2.5"
+                  className="flex items-center gap-3 rounded-2xl bg-night-darkest/40 px-3 py-2.5"
                 >
                   <NinjaBadge id={giver.id} name={giver.name} className="size-8 text-sm" />
-                  <span className="min-w-0 flex-1 truncate font-bold text-mist-50">{giver.name}</span>
-                  <ArrowRight className="size-4 shrink-0 text-flame-300" aria-label="offre à" />
-                  <span className="min-w-0 flex-1 truncate text-right font-display text-lg text-flame-300">
+                  <span className="min-w-0 flex-1 truncate font-bold text-mist-pale">{giver.name}</span>
+                  <ArrowRight className="size-4 shrink-0 text-flame-lighter" aria-label="offre à" />
+                  <span className="min-w-0 flex-1 truncate text-right font-display text-lg text-flame-lighter">
                     <NinjaText>{receiver.name}</NinjaText>
                   </span>
                 </motion.li>
@@ -62,10 +62,10 @@ export default function RecapModal({ open, onClose, pairs }) {
         ) : (
           <motion.div key="warning" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <p className="leading-relaxed">
-              <strong className="text-seal-300">Attention aux spoilers !</strong> Toutes les combinaisons du tirage
+              <strong className="text-seal-lighter">Attention aux spoilers !</strong> Toutes les combinaisons du tirage
               vont s’afficher en clair. À réserver à l’organisateur, en cas d’oubli.
             </p>
-            <p className="mt-3 text-sm text-mist-300">Vérifiez que les autres participants ne regardent pas l’écran.</p>
+            <p className="mt-3 text-sm text-mist">Vérifiez que les autres participants ne regardent pas l’écran.</p>
             <ModalActions>
               <Button variant="ghost" onClick={onClose} autoFocus>
                 Annuler

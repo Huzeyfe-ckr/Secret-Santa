@@ -56,7 +56,7 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
       role="dialog"
       aria-modal="true"
       aria-label={`Parchemin secret de ${giver.name}`}
-      className="fixed inset-0 z-40 overflow-x-hidden overflow-y-auto bg-night-950/90 backdrop-blur-2xl"
+      className="fixed inset-0 z-40 overflow-x-hidden overflow-y-auto bg-night-darkest/90 backdrop-blur-2xl"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.3 } }}
@@ -65,7 +65,7 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
         type="button"
         onClick={onClose}
         aria-label="Fermer et revenir à la liste"
-        className="fixed top-4 right-4 z-10 grid size-11 place-items-center rounded-full bg-white/6 text-mist-200 transition-colors hover:bg-white/12 hover:text-mist-50"
+        className="fixed top-4 right-4 z-10 grid size-11 place-items-center rounded-full bg-chalk/6 text-mist-light transition-colors hover:bg-chalk/12 hover:text-mist-pale"
       >
         <X className="size-5" aria-hidden />
       </button>
@@ -75,16 +75,16 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
           {step === 'confirm' && (
             <motion.div key="confirm" {...stepMotion} className="flex max-w-md flex-col items-center">
               <PassDeviceAnimation />
-              <p className="mt-8 text-sm font-bold tracking-caps-wide text-mist-300 uppercase">Passe l’appareil à</p>
+              <p className="mt-8 text-sm font-bold tracking-caps-wide text-mist uppercase">Passe l’appareil à</p>
               <h2 className="ink-outline mt-2 font-display text-5xl leading-tight break-words text-blaze sm:text-6xl">
                 <NinjaText>{giver.name}</NinjaText>
               </h2>
-              <p className="mt-4 leading-relaxed text-mist-200">
+              <p className="mt-4 leading-relaxed text-mist-light">
                 {giver.name}, assure-toi que personne d’autre ne regarde l’écran avant de dérouler ton parchemin de mission.
               </p>
 
               {alreadyRevealed && (
-                <p className="mt-5 flex items-start gap-2 rounded-2xl bg-flame-300/10 px-4 py-3 text-left text-sm text-flame-200">
+                <p className="mt-5 flex items-start gap-2 rounded-2xl bg-flame-lighter/10 px-4 py-3 text-left text-sm text-flame-pale">
                   <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
                   Tu as déjà lu ton parchemin. Tu peux le relire si tu as oublié le prénom.
                 </p>
@@ -106,7 +106,7 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
               <AnimatePresence mode="wait">
                 <motion.p
                   key={phase}
-                  className="font-display text-xl text-mist-50 xs:text-2xl"
+                  className="font-display text-xl text-mist-pale xs:text-2xl"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -143,7 +143,7 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
                   ) : phase === 'sealed' || phase === 'unsealed' ? (
                     <motion.p
                       key={`hint-${phase}`}
-                      className="flex items-center gap-2 text-sm text-mist-300"
+                      className="flex items-center gap-2 text-sm text-mist"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
@@ -165,17 +165,17 @@ export default function RevealOverlay({ giver, receiver, alreadyRevealed, onReve
           {step === 'done' && (
             <motion.div key="done" {...stepMotion} className="flex max-w-md flex-col items-center">
               <motion.span
-                className="grid size-24 place-items-center rounded-full bg-bamboo-500/20 text-bamboo-300 ring-8 ring-bamboo-500/10"
+                className="grid size-24 place-items-center rounded-full bg-bamboo/20 text-bamboo-lighter ring-8 ring-bamboo/10"
                 initial={{ scale: 0, rotate: -45 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.1 }}
               >
                 <Check className="size-12" strokeWidth={3} aria-hidden />
               </motion.span>
-              <h2 className="mt-7 font-display text-4xl text-mist-50">
+              <h2 className="mt-7 font-display text-4xl text-mist-pale">
                 <NinjaText>Parchemin roulé !</NinjaText>
               </h2>
-              <p className="mt-3 leading-relaxed text-mist-200">
+              <p className="mt-3 leading-relaxed text-mist-light">
                 Garde bien le secret, {giver.name} 🤫 Un ninja ne parle jamais.
                 <br />
                 Tu peux maintenant passer l’appareil à la personne suivante.
@@ -197,12 +197,12 @@ function PassDeviceAnimation() {
   return (
     <div className="relative flex h-24 w-48 items-center justify-center" aria-hidden>
       <motion.span
-        className="absolute h-px w-36 bg-linear-to-r from-transparent via-flame-300/60 to-transparent"
+        className="absolute h-px w-36 bg-linear-to-r from-transparent via-flame-lighter/60 to-transparent"
         animate={{ opacity: [0.2, 0.8, 0.2] }}
         transition={{ duration: 1.8, repeat: Infinity }}
       />
       <motion.span
-        className="grid size-20 place-items-center rounded-3xl bg-flame-300/15 text-flame-300 ring-1 ring-flame-300/30"
+        className="grid size-20 place-items-center rounded-3xl bg-flame-lighter/15 text-flame-lighter ring-1 ring-flame-lighter/30"
         animate={{ x: [-50, 50], rotate: [-12, 12] }}
         transition={{ duration: 1.6, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
       >

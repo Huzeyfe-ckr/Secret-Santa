@@ -73,7 +73,7 @@ function MissionCard({ step, index, total }) {
       <li className="sticky" style={{ top: STACK_TOP + index * STACK_STEP }}>
         <motion.article
           style={{ scale }}
-          className="relative origin-top rounded-2xl bg-paper-50 text-ink shadow-stack"
+          className="relative origin-top rounded-2xl bg-paper-pale text-ink shadow-stack"
           initial={{ opacity: 0, y: 60, rotate: index % 2 ? 2 : -2 }}
           whileInView={{ opacity: 1, y: 0, rotate: 0 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -85,7 +85,7 @@ function MissionCard({ step, index, total }) {
           <div className="relative px-4 pt-5 pb-6 xs:px-5 sm:px-7">
             <div className="flex items-start gap-3 pr-14 xs:gap-3.5 xs:pr-18 sm:pr-24">
               <motion.span
-                className="grid size-10 shrink-0 -rotate-7 place-items-center rounded-lg border-3 border-seal-500 font-kanji text-2xl xs:size-13 xs:text-3xl font-bold text-seal-500"
+                className="grid size-10 shrink-0 -rotate-7 place-items-center rounded-lg border-3 border-seal font-kanji text-2xl xs:size-13 xs:text-3xl font-bold text-seal"
                 initial={{ scale: 2.2, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
                 viewport={{ once: true, amount: 0.8 }}
@@ -100,7 +100,7 @@ function MissionCard({ step, index, total }) {
                 {step.kanji}
               </motion.span>
               <div>
-                <p className="flex items-center gap-1.5 text-2xs font-extrabold tracking-caps-tight whitespace-nowrap text-seal-600 uppercase xs:tracking-caps">
+                <p className="flex items-center gap-1.5 text-2xs font-extrabold tracking-caps-tight whitespace-nowrap text-seal-dark uppercase xs:tracking-caps">
                   <Icon className="size-3.5" aria-hidden /> Mission n°
                   {index + 1}
                 </p>
@@ -109,7 +109,7 @@ function MissionCard({ step, index, total }) {
                 </h3>
               </div>
             </div>
-            <p className="mt-3.5 leading-relaxed text-paper-700">{step.text}</p>
+            <p className="mt-3.5 leading-relaxed text-paper-dark">{step.text}</p>
           </div>
 
           <div className="brocade h-3 rounded-b-2xl" />
@@ -117,7 +117,7 @@ function MissionCard({ step, index, total }) {
           {/* Assombrissement quand la carte est recouverte par la suivante */}
           <motion.div
             style={{ opacity: shade }}
-            className="pointer-events-none absolute inset-0 rounded-2xl bg-night-950"
+            className="pointer-events-none absolute inset-0 rounded-2xl bg-night-darkest"
           />
 
           <motion.div style={{ opacity: artOpacity }} className={`absolute ${step.sticker.className}`}>
@@ -149,10 +149,10 @@ export default function HowItWorks() {
         viewport={{ once: true, amount: 0.6 }}
         transition={{ type: 'spring', stiffness: 120, damping: 18 }}
       >
-        <h2 className="ink-outline font-display text-4xl text-mist-50 sm:text-6xl">
+        <h2 className="ink-outline font-display text-4xl text-mist-pale sm:text-6xl">
           <NinjaText>Comment ça marche&nbsp;?</NinjaText>
         </h2>
-        <p className="drop-shadow-legible mt-3 text-mist-100">
+        <p className="drop-shadow-legible mt-3 text-mist-lighter">
           Trois ordres de mission, un seul téléphone, zéro spoiler.
         </p>
       </motion.div>

@@ -7,8 +7,8 @@ import { useLatest } from '../../hooks/useLatest'
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 
 const TONES = {
-  default: 'bg-flame-300/15 text-flame-300',
-  danger: 'bg-seal-500/20 text-seal-300',
+  default: 'bg-flame-lighter/15 text-flame-lighter',
+  danger: 'bg-seal/20 text-seal-lighter',
 }
 
 /**
@@ -57,7 +57,7 @@ export default function Modal({ open, onClose, title, icon: Icon, tone = 'defaul
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.2, delay: 0.05 } }}
         >
-          <div className="absolute inset-0 bg-night-950/75 backdrop-blur-sm" onClick={onClose} aria-hidden />
+          <div className="absolute inset-0 bg-night-darkest/75 backdrop-blur-sm" onClick={onClose} aria-hidden />
 
           {/* Calque du glisser (mobile) : suit le doigt vers le bas ; le panneau dedans gère l'entrée et la sortie */}
           <motion.div
@@ -81,7 +81,7 @@ export default function Modal({ open, onClose, title, icon: Icon, tone = 'defaul
               aria-modal="true"
               aria-labelledby={titleId}
               tabIndex={-1}
-              className="glass relative max-h-modal w-full overflow-y-auto rounded-4xl bg-night-800/90 p-6 pt-4 outline-none sm:p-7"
+              className="glass relative max-h-modal w-full overflow-y-auto rounded-4xl bg-night-dark/90 p-6 pt-4 outline-none sm:p-7"
               initial={{ y: 60, scale: 0.94, opacity: 0 }}
               animate={{ y: 0, scale: 1, opacity: 1 }}
               exit={{ y: 40, scale: 0.96, opacity: 0 }}
@@ -93,14 +93,14 @@ export default function Modal({ open, onClose, title, icon: Icon, tone = 'defaul
                 onPointerDown={(event) => dragControls.start(event)}
                 aria-hidden
               >
-                <span className="mt-1 h-1.5 w-12 rounded-full bg-mist-200/30" />
+                <span className="mt-1 h-1.5 w-12 rounded-full bg-mist-light/30" />
               </div>
 
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Fermer"
-                className="absolute top-4 right-4 grid size-9 place-items-center rounded-full text-mist-300 transition-colors hover:bg-white/8 hover:text-mist-50 max-sm:top-7"
+                className="absolute top-4 right-4 grid size-9 place-items-center rounded-full text-mist transition-colors hover:bg-chalk/8 hover:text-mist-pale max-sm:top-7"
               >
                 <X className="size-5" aria-hidden />
               </button>
@@ -116,10 +116,10 @@ export default function Modal({ open, onClose, title, icon: Icon, tone = 'defaul
                 </motion.div>
               )}
 
-              <h2 id={titleId} className="pr-8 font-display text-2xl text-mist-50 sm:text-3xl">
+              <h2 id={titleId} className="pr-8 font-display text-2xl text-mist-pale sm:text-3xl">
                 <NinjaText>{title}</NinjaText>
               </h2>
-              <div className="mt-3 text-mist-200">{children}</div>
+              <div className="mt-3 text-mist-light">{children}</div>
             </motion.div>
           </motion.div>
         </motion.div>

@@ -60,7 +60,7 @@ export default function Hero({ ctaLabel, onStart, hasSession, onAskReset }) {
       <Lantern className="hero-lantern-ninja" length={40} size={40} kanji="忍" delay={0.4} />
       <Lantern className="hero-lantern-orange hidden sm:flex" length={110} size={32} color="orange" delay={0.6} />
       <Lantern className="hero-lantern-paper" length={80} size={36} color="paper" delay={0.5} />
-      <SealStamp className="absolute top-32 right-6 hidden size-32 text-flame-300/20 lg:block" />
+      <SealStamp className="absolute top-32 right-6 hidden size-32 text-flame-lighter/20 lg:block" />
 
       {/* Stickers en parallaxe */}
       <Sticker className="hero-sticker-left absolute bottom-10 z-20 w-28 sm:w-40 lg:w-48" rotate={-8} delay={1} parallax={0.12} kawarimi hint="Touche-moi !">
@@ -85,7 +85,7 @@ export default function Hero({ ctaLabel, onStart, hasSession, onAskReset }) {
       {/* Titre + accroche + CTA */}
       <motion.div style={{ opacity: contentOpacity, y: contentY, scale: contentScale }} className="relative z-10">
         <motion.div className="flex max-w-3xl flex-col items-center" variants={container} initial="hidden" animate="show">
-          <motion.p variants={item} className="text-2xs font-bold tracking-caps text-flame-300 uppercase xs:text-xs xs:tracking-caps-wider sm:text-sm">
+          <motion.p variants={item} className="text-2xs font-bold tracking-caps text-flame-lighter uppercase xs:text-xs xs:tracking-caps-wider sm:text-sm">
             Édition ninja · Missions de Noël
           </motion.p>
 
@@ -93,15 +93,15 @@ export default function Hero({ ctaLabel, onStart, hasSession, onAskReset }) {
             <span className="sr-only">Secret Santa</span>
             <AnimatedWord word="Secret" className="text-blaze text-6xl sm:text-7xl lg:text-8xl" />
             <br />
-            <AnimatedWord word="Santa" className="text-6xl text-paper-50 sm:text-7xl lg:text-8xl" />
+            <AnimatedWord word="Santa" className="text-6xl text-paper-pale sm:text-7xl lg:text-8xl" />
           </h1>
 
           <motion.p
             variants={item}
-            className="mt-5 max-w-md text-base leading-relaxed text-mist-100 drop-shadow-legible-lg sm:text-lg"
+            className="mt-5 max-w-md text-base leading-relaxed text-mist-lighter drop-shadow-legible-lg sm:text-lg"
           >
             Tirez au sort qui gâte qui à Noël, puis faites passer le téléphone : chacun déroule son parchemin de mission,{' '}
-            <strong className="text-flame-200">sans rien dévoiler aux autres</strong>.
+            <strong className="text-flame-pale">sans rien dévoiler aux autres</strong>.
           </motion.p>
 
           <motion.div variants={item} className="mt-7">
@@ -115,7 +115,7 @@ export default function Hero({ ctaLabel, onStart, hasSession, onAskReset }) {
         <motion.button
           type="button"
           onClick={scrollToSteps}
-          className="glass flex flex-col items-center gap-0.5 rounded-2xl px-4 pt-1.5 pb-1 text-2xs font-bold tracking-caps whitespace-nowrap text-mist-100 uppercase"
+          className="glass flex flex-col items-center gap-0.5 rounded-2xl px-4 pt-1.5 pb-1 text-2xs font-bold tracking-caps whitespace-nowrap text-mist-lighter uppercase"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.8 }}

@@ -6,13 +6,13 @@ function MoonShape({ cx, cy, r }) {
       {/* bonnet de Noël */}
       <path
         d={`M${cx - 54} ${cy - 34} Q${cx - 34} ${cy - 122} ${cx + 44} ${cy - 120} Q${cx + 22} ${cy - 92} ${cx + 36} ${cy - 54} Z`}
-        className="fill-seal-500"
+        className="fill-seal"
       />
-      <circle cx={cx} cy={cy} r={r} className="fill-paper-50" />
+      <circle cx={cx} cy={cy} r={r} className="fill-paper-pale" />
       {/* cratères */}
-      <circle cx={cx + 30} cy={cy - 24} r="9" className="fill-paper-100" />
-      <circle cx={cx + 36} cy={cy + 22} r="6" className="fill-paper-100" />
-      <circle cx={cx - 34} cy={cy + 30} r="5" className="fill-paper-100" />
+      <circle cx={cx + 30} cy={cy - 24} r="9" className="fill-paper-light" />
+      <circle cx={cx + 36} cy={cy + 22} r="6" className="fill-paper-light" />
+      <circle cx={cx - 34} cy={cy + 30} r="5" className="fill-paper-light" />
       {/* bord blanc du bonnet + pompon */}
       <rect x={cx - 62} y={cy - 62} width="100" height="24" rx="12" transform={`rotate(-16 ${cx - 12} ${cy - 50})`} className="fill-snow" />
       <circle cx={cx + 46} cy={cy - 120} r="14" className="fill-snow" />
@@ -22,8 +22,8 @@ function MoonShape({ cx, cy, r }) {
         <path d={`M${cx + 8} ${cy + 2} q9 8 18 0`} />
         <path d={`M${cx - 8} ${cy + 22} q8 6 16 0`} />
       </g>
-      <circle cx={cx - 30} cy={cy + 18} r="8" className="fill-sakura-300" opacity="0.8" />
-      <circle cx={cx + 30} cy={cy + 18} r="8" className="fill-sakura-300" opacity="0.8" />
+      <circle cx={cx - 30} cy={cy + 18} r="8" className="fill-sakura-light" opacity="0.8" />
+      <circle cx={cx + 30} cy={cy + 18} r="8" className="fill-sakura-light" opacity="0.8" />
     </g>
   )
 }
@@ -35,7 +35,7 @@ function MoonShape({ cx, cy, r }) {
  */
 export default function Moon({ className = '' }) {
   return (
-    <svg viewBox="880 12 150 216" className={`text-white ${className}`} aria-hidden focusable="false">
+    <svg viewBox="880 12 150 216" className={`text-chalk ${className}`} aria-hidden focusable="false">
       <defs>
         <OutlineFilter id="moon-outline" width={3.5} shadow={5} />
       </defs>

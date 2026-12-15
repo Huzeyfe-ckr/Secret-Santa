@@ -43,7 +43,7 @@ export default function SmokeBurst({ x = '50%', y = '50%', count = 14, spread = 
       ))}
       {label && (
         <motion.span
-          className={`ink-outline absolute -translate-x-1/2 -translate-y-1/2 font-display whitespace-nowrap text-mist-50 ${labelClassName}`}
+          className={`ink-outline absolute -translate-x-1/2 -translate-y-1/2 font-display whitespace-nowrap text-mist-pale ${labelClassName}`}
           initial={{ scale: 0, rotate: -20, opacity: 0, y: 0 }}
           animate={{ scale: [0, 1.3, 1], rotate: -8, opacity: [0, 1, 1, 0], y: '-210%' }}
           transition={{ duration: 1.2, ease: EASE_OUT, opacity: { duration: 1.2, times: [0, 0.12, 0.75, 1] } }}

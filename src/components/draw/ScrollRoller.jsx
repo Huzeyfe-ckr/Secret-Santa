@@ -36,7 +36,7 @@ export function Tassel({ swing }) {
         animate={swing ? { rotate: [-8, 8] } : { rotate: 0 }}
         transition={swing ? { duration: 1.1, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' } : { duration: 0.3 }}
       >
-        <span className="h-4 w-0.5 bg-seal-700" />
+        <span className="h-4 w-0.5 bg-seal-darkest" />
         <span className="tassel-bead size-3.5 rounded-full shadow" />
         <span className="tassel-fringe -mt-0.5 h-8 w-3.5 rounded-b-md" />
       </motion.span>

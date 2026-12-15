@@ -2,9 +2,9 @@ import { motion } from 'motion/react'
 
 // Classes du thème (index.css) : corps, nervures et halo de chaque lanterne
 const COLORS = {
-  red: { body: 'fill-seal-500', rib: 'stroke-seal-700', glow: 'halo-ember' },
-  orange: { body: 'fill-flame-500', rib: 'stroke-flame-800', glow: 'halo-flame-350' },
-  paper: { body: 'fill-paper-100', rib: 'stroke-paper-400', glow: 'halo-flame-200' },
+  red: { body: 'fill-seal', rib: 'stroke-seal-darkest', glow: 'halo-ember' },
+  orange: { body: 'fill-flame', rib: 'stroke-flame-darker', glow: 'halo-flame-light' },
+  paper: { body: 'fill-paper-light', rib: 'stroke-paper', glow: 'halo-flame-pale' },
 }
 
 /** Lanterne en papier suspendue qui se balance (pivot en haut du fil) et rayonne. */
@@ -22,7 +22,7 @@ export default function Lantern({ length = 90, size = 44, color = 'red', kanji, 
       }}
       aria-hidden
     >
-      <span className="w-px bg-linear-to-b from-mist-200/0 to-mist-200/70" style={{ height: length }} />
+      <span className="w-px bg-linear-to-b from-mist-light/0 to-mist-light/70" style={{ height: length }} />
       <span className="relative" style={{ width: size }}>
         <motion.span
           className={`absolute -inset-halo rounded-full blur-xl ${c.glow}`}
@@ -35,7 +35,7 @@ export default function Lantern({ length = 90, size = 44, color = 'red', kanji, 
           <g className={c.rib} strokeWidth="1.6" fill="none" opacity="0.55">
             <path d="M9 24 Q30 18 51 24 M8 36 Q30 31 52 36 M8 48 Q30 45 52 48 M8 60 Q30 58 52 60 M9 70 Q30 71 51 70" />
           </g>
-          <path d="M16 14 C12 22 12 64 16 74" className="stroke-white" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.25" />
+          <path d="M16 14 C12 22 12 64 16 74" className="stroke-chalk" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.25" />
           {kanji && (
             <text x="30" y="52" textAnchor="middle" fontSize="20" fontWeight="700" className="fill-ink font-kanji">
               {kanji}

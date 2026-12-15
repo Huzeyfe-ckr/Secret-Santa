@@ -9,7 +9,7 @@ export default function NinjaBadge({ id, name, className = 'size-10 text-base' }
       <span className="ninja-tail-upper absolute origin-left rounded-r-full bg-ink" />
       <span className="ninja-tail-lower absolute origin-left rounded-r-full bg-ink" />
       <span
-        className={`relative grid size-full place-items-center overflow-hidden rounded-full bg-linear-to-br font-display text-night-950 inset-shadow-badge ${badgeFor(id)}`}
+        className={`relative grid size-full place-items-center overflow-hidden rounded-full bg-linear-to-br font-display text-night-darkest inset-shadow-badge ${badgeFor(id)}`}
       >
         <span className="ninja-headband absolute inset-x-0 bg-ink" />
         <span className="ninja-initial text-badge leading-none">

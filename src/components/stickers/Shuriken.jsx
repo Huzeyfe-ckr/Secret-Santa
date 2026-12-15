@@ -15,7 +15,7 @@ export default function Shuriken({ className = '', spin = false }) {
         <path d={shurikenPath(60, 60, 44, 12)} className="fill-metal-light" opacity="0.7" />
         <path d="M60 4 L60 60 L116 60" className="stroke-metal-dark" strokeWidth="2" fill="none" opacity="0.5" />
         <circle cx="60" cy="60" r="13" className="fill-metal-dark" />
-        <circle cx="60" cy="60" r="7" className="fill-night-750" />
+        <circle cx="60" cy="60" r="7" className="fill-night" />
       </motion.g>
     </svg>
   )

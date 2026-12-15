@@ -32,7 +32,7 @@ export default function Talisman({ giverName, onBreak, disabled }) {
       }}
     >
       <motion.span
-        className="pointer-events-none absolute -inset-2 rounded-lg border-2 border-flame-300"
+        className="pointer-events-none absolute -inset-2 rounded-lg border-2 border-flame-lighter"
         animate={{ scale: [1, 1.3], opacity: [0.85, 0] }}
         transition={{ duration: 1.5, repeat: Infinity, ease: 'easeOut' }}
         variants={{ torn: { opacity: 0, transition: { duration: 0.1 } } }}
@@ -76,7 +76,7 @@ export default function Talisman({ giverName, onBreak, disabled }) {
       {SPARKS.map((spark, i) => (
         <motion.span
           key={i}
-          className="pointer-events-none absolute top-1/2 left-1/2 size-1.5 rounded-full bg-flame-200 opacity-0 shadow-spark"
+          className="pointer-events-none absolute top-1/2 left-1/2 size-1.5 rounded-full bg-flame-pale opacity-0 shadow-spark"
           variants={{
             torn: { x: spark.x, y: spark.y, opacity: [0, 1, 0], scale: [0.5, 1.4, 0.2], transition: { duration: 0.55, ease: EASE_OUT } },
           }}
@@ -94,9 +94,9 @@ function TalismanPaper({ top = false, whole = false }) {
       className={`absolute inset-x-0 flex flex-col items-center justify-center rounded-tab bg-talisman shadow-strip ${whole ? 'h-full' : 'h-double'}`}
       style={{ top: whole || top ? 0 : '-100%' }}
     >
-      <span className="absolute inset-y-1 left-1 w-0.5 bg-seal-500" />
-      <span className="absolute inset-y-1 right-1 w-0.5 bg-seal-500" />
-      <span className="font-kanji text-2xl leading-none font-bold text-seal-600">封</span>
+      <span className="absolute inset-y-1 left-1 w-0.5 bg-seal" />
+      <span className="absolute inset-y-1 right-1 w-0.5 bg-seal" />
+      <span className="font-kanji text-2xl leading-none font-bold text-seal-dark">封</span>
     </span>
   )
 }

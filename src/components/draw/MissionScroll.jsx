@@ -197,14 +197,14 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
             className="relative flex h-full flex-col items-center px-6 text-center xs:px-7"
             style={{ paddingTop: ROLLER / 2 + 14, paddingBottom: ROLLER / 2 + 12 }}
           >
-            <p className="text-3xs font-extrabold tracking-caps-wide text-seal-600 uppercase">
+            <p className="text-3xs font-extrabold tracking-caps-wide text-seal-dark uppercase">
               Contrat d’invocation
             </p>
-            <span className="mt-1.5 h-0.75 w-3/4 border-y border-paper-700/40" />
-            <p className="mt-2 line-clamp-2 font-brush text-base leading-tight text-paper-700 xs:text-lg">
+            <span className="mt-1.5 h-0.75 w-3/4 border-y border-paper-dark/40" />
+            <p className="mt-2 line-clamp-2 font-brush text-base leading-tight text-paper-dark xs:text-lg">
               {giverName}, ta mission de Noël :
             </p>
-            <p className="mt-1 text-3xs font-extrabold tracking-caps text-paper-700/80 uppercase">
+            <p className="mt-1 text-3xs font-extrabold tracking-caps text-paper-dark/80 uppercase">
               offrir un cadeau à
             </p>
 
@@ -215,7 +215,7 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
                   {revealed && (
                     <motion.p
                       key="name"
-                      className={`max-w-full font-display leading-tight break-words text-seal-600 ${nameSize}`}
+                      className={`max-w-full font-display leading-tight break-words text-seal-dark ${nameSize}`}
                       initial={{ scale: 0.3, opacity: 0, filter: 'blur(10px)' }}
                       animate={{
                         scale: 1,
@@ -243,7 +243,7 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
                 {revealed && (
                   <motion.span
                     key="stamp"
-                    className="absolute top-0 right-0 grid size-9 place-items-center rounded-md border-2 border-seal-500 bg-parchment/80 font-kanji text-lg font-bold text-seal-500"
+                    className="absolute top-0 right-0 grid size-9 place-items-center rounded-md border-2 border-seal bg-parchment/80 font-kanji text-lg font-bold text-seal"
                     initial={{ scale: 2.6, opacity: 0, rotate: -30 }}
                     animate={{ scale: 1, opacity: 1, rotate: -10, transition: { delay: 0.8, type: 'spring', stiffness: 420, damping: 16 } }}
                     exit={{ opacity: 0, transition: { duration: 0.2 } }}
@@ -257,8 +257,8 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
               <AnimatePresence initial={false}>{!revealed && <SmokeCover key="cover" />}</AnimatePresence>
             </div>
 
-            <p className="flex items-center gap-1.5 text-2xs font-semibold text-paper-700">
-              <Fingerprint className="h-5 w-4 shrink-0 -rotate-12 text-seal-500/80" />
+            <p className="flex items-center gap-1.5 text-2xs font-semibold text-paper-dark">
+              <Fingerprint className="h-5 w-4 shrink-0 -rotate-12 text-seal/80" />
               Garde le secret, comme un vrai ninja
             </p>
           </div>
@@ -298,7 +298,7 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
         {(phase === 'sealed' || phase === 'unsealed') && (
           <motion.span
             key="track"
-            className="pointer-events-none absolute inset-x-roller-cap rounded-sm border-2 border-dashed border-mist-200/15 bg-white/2"
+            className="pointer-events-none absolute inset-x-roller-cap rounded-sm border-2 border-dashed border-mist-light/15 bg-chalk/2"
             style={{ top: ROLLER * 2 + 8, height: height - 16 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -306,7 +306,7 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
             aria-hidden
           >
             <motion.span
-              className="absolute bottom-3 left-1/2 -translate-x-1/2 text-mist-200/30"
+              className="absolute bottom-3 left-1/2 -translate-x-1/2 text-mist-light/30"
               animate={{ y: [0, 6, 0] }}
               transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
             >
@@ -321,7 +321,7 @@ export default function MissionScroll({ giverName, receiverName, phase, onPhaseC
         {canPull && !touched && (
           <motion.span
             key="ghost"
-            className="pointer-events-none absolute left-1/2 z-30 ml-3 text-flame-200 drop-shadow-legible"
+            className="pointer-events-none absolute left-1/2 z-30 ml-3 text-flame-pale drop-shadow-legible"
             style={{ top: ROLLER * 2 + 4 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 1, 1, 0], y: [0, 0, 70, 70] }}

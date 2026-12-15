@@ -27,15 +27,15 @@ export default function Log({ className = '' }) {
       <circle cx="50" cy="30" r="1.6" className="fill-wood-dark" opacity="0.6" />
 
       {/* neige */}
-      <path d="M23 28 C22 17 42 14 52 20 C58 15 72 17 72 24 C64 22 58 27 50 26 C40 24 31 31 23 28 Z" className="fill-white" />
+      <path d="M23 28 C22 17 42 14 52 20 C58 15 72 17 72 24 C64 22 58 27 50 26 C40 24 31 31 23 28 Z" className="fill-chalk" />
 
       {/* houx */}
       <g transform="translate(30 42)">
         <ellipse rx="9" ry="4.2" transform="rotate(-30) translate(-6 0)" className="fill-leaf" />
         <ellipse rx="9" ry="4.2" transform="rotate(25) translate(7 0)" className="fill-leaf-dark" />
-        <circle cx="-1" cy="-3" r="3.2" className="fill-seal-500" />
-        <circle cx="4" cy="-1" r="3.2" className="fill-seal-650" />
-        <circle cx="1" cy="2.5" r="3.2" className="fill-seal-500" />
+        <circle cx="-1" cy="-3" r="3.2" className="fill-seal" />
+        <circle cx="4" cy="-1" r="3.2" className="fill-seal-darker" />
+        <circle cx="1" cy="2.5" r="3.2" className="fill-seal" />
       </g>
 
       {/* shuriken planté dans la bûche */}

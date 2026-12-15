@@ -44,10 +44,10 @@ export default function ParticipantsScreen({ participants, onAdd, onRemove, onCl
         >
           <ParticipantForm participants={participants} onAdd={onAdd} />
 
-          <div className="mt-4 mb-3 flex items-center justify-between gap-3 border-t border-white/8 pt-4">
-            <h3 className="flex items-center gap-1 font-bold whitespace-nowrap text-mist-100">
+          <div className="mt-4 mb-3 flex items-center justify-between gap-3 border-t border-chalk/8 pt-4">
+            <h3 className="flex items-center gap-1 font-bold whitespace-nowrap text-mist-lighter">
               Le clan{' '}
-              <span className="ml-1 rounded-full bg-white/8 px-2 py-0.5 text-sm text-mist-300" aria-live="polite">
+              <span className="ml-1 rounded-full bg-chalk/8 px-2 py-0.5 text-sm text-mist" aria-live="polite">
                 {count} participant{count > 1 ? 's' : ''}
               </span>
             </h3>
@@ -73,20 +73,20 @@ export default function ParticipantsScreen({ participants, onAdd, onRemove, onCl
       </main>
 
       {/* Barre d'action fixée en bas : accessible au pouce sur mobile */}
-      <div className="safe-bottom fixed inset-x-0 bottom-0 z-20 bg-linear-to-t from-night-950 from-75% to-night-950/0 px-4 pt-10">
+      <div className="safe-bottom fixed inset-x-0 bottom-0 z-20 bg-linear-to-t from-night-darkest from-75% to-night-darkest/0 px-4 pt-10">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 sm:flex-row sm:justify-between">
           <div className="flex items-center gap-3" aria-live="polite">
             <div className="flex gap-1.5" aria-hidden>
               {Array.from({ length: MIN_PARTICIPANTS }, (_, i) => (
                 <motion.span
                   key={i}
-                  className={`size-3 rounded-full border border-flame-300/40 transition-colors duration-300 ${i < count ? 'bg-flame-300' : 'bg-transparent'}`}
+                  className={`size-3 rounded-full border border-flame-lighter/40 transition-colors duration-300 ${i < count ? 'bg-flame-lighter' : 'bg-transparent'}`}
                   animate={{ scale: i < count ? [1, 1.4, 1] : 1 }}
                   transition={{ duration: 0.35 }}
                 />
               ))}
             </div>
-            <p className="text-sm font-semibold text-mist-200">
+            <p className="text-sm font-semibold text-mist-light">
               {canLaunch
                 ? 'Tout est prêt pour le tirage !'
                 : `Encore ${missing} participant${missing > 1 ? 's' : ''} pour lancer le tirage`}

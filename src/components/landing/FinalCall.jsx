@@ -71,16 +71,16 @@ export default function FinalCall({ ctaLabel, onStart, hasSession, onAskReset })
         viewport={{ once: true, amount: 0.6 }}
         transition={{ type: 'spring', stiffness: 120, damping: 18 }}
       >
-        <h2 className="ink-outline mt-12 font-display text-4xl text-mist-50 sm:text-5xl">
+        <h2 className="ink-outline mt-12 font-display text-4xl text-mist-pale sm:text-5xl">
           <NinjaText>Prêts pour la mission de Noël&nbsp;?</NinjaText>
         </h2>
-        <p className="drop-shadow-legible mx-auto mt-3 max-w-md text-mist-100">
+        <p className="drop-shadow-legible mx-auto mt-3 max-w-md text-mist-lighter">
           Il ne faut qu’une minute pour préparer les parchemins. Les ninjas du Père Noël s’occupent du reste.
         </p>
         <div className="mt-8">
           <StartActions label={ctaLabel} onStart={onStart} hasSession={hasSession} onAskReset={onAskReset} />
         </div>
-        <p className="mt-6 inline-flex items-center gap-2 text-xs text-mist-200 drop-shadow-legible-sm">
+        <p className="mt-6 inline-flex items-center gap-2 text-xs text-mist-light drop-shadow-legible-sm">
           <HardDriveDownload className="size-3.5" aria-hidden /> Votre partie est sauvegardée sur cet appareil.
         </p>
       </motion.div>

@@ -35,6 +35,5 @@ export const CAST = {
   participants: SHIKAMARU,
   draw: TSUNADE,
   done: NARUTO,
-  // invoqués dans la fumée quand le parchemin de mission se déroule
   summon: CRAPAUDS,
 }

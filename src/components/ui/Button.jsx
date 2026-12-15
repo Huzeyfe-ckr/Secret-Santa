@@ -3,11 +3,11 @@ import { motion } from 'motion/react'
 const VARIANTS = {
   // Désactivé : fond opaque (pas de transparence) pour rester lisible sur la barre fixe.
   primary:
-    'bg-linear-to-b from-flame-300 to-flame-500 text-night-950 shadow-glow hover:from-flame-200 hover:to-flame-400 disabled:from-night-700 disabled:to-night-700 disabled:text-mist-400',
-  secondary: 'glass text-mist-50 hover:bg-night-700/70 disabled:opacity-40',
-  ghost: 'text-mist-200 hover:bg-white/6 hover:text-mist-50 disabled:opacity-40',
+    'bg-linear-to-b from-flame-lighter to-flame text-night-darkest shadow-glow hover:from-flame-pale hover:to-flame-bright disabled:from-night-light disabled:to-night-light disabled:text-mist-dark',
+  secondary: 'glass text-mist-pale hover:bg-night-light/70 disabled:opacity-40',
+  ghost: 'text-mist-light hover:bg-chalk/6 hover:text-mist-pale disabled:opacity-40',
   danger:
-    'bg-linear-to-b from-seal-400 to-seal-600 text-white shadow-glow-danger hover:from-seal-300 hover:to-seal-500 disabled:opacity-40',
+    'bg-linear-to-b from-seal-light to-seal-dark text-chalk shadow-glow-danger hover:from-seal-lighter hover:to-seal disabled:opacity-40',
 }
 
 const SIZES = {

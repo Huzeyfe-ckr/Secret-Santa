@@ -2,9 +2,13 @@
    Secret Santa — « Édition ninja »
    Thème Tailwind CSS v4 : tous les tokens (couleurs, polices, tailles,
    ombres) sont déclarés dans @theme et deviennent des classes utilitaires
-   (bg-night-900, fill-gold, font-display, shadow-glow, drop-shadow-legible…).
+   (bg-night-darker, fill-gold, font-display, shadow-glow, drop-shadow-legible…).
    Les dégradés, motifs et formes ont leur @utility plus bas.
    Règle du projet : aucune valeur de style n'est écrite en dur dans les composants.
+   Couleurs : la palette par défaut de Tailwind est désactivée (--color-*: initial) ;
+   seules les couleurs déclarées ici existent (text-seal-lighter, bg-chalk/8…).
+   Nuances nommées du plus clair au plus foncé : -pale, -lighter, -light, (base),
+   -dark, -darker, -darkest.
    ========================================================================== */
 
 @import '@fontsource/shojumaru';
@@ -56,56 +60,63 @@
 
   --leading-title: 0.95; /* titre « Secret Santa » sur deux lignes */
 
+  /* --- Couleurs : on repart de zéro (aucune couleur par défaut de Tailwind) --- */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-chalk: #ffffff; /* blanc pur : reflets, liserés des stickers */
+  --color-soot: #000000; /* noir pur : ombres, voiles */
+
   /* --- Nuit indigo (fonds) ---------------------------------------------- */
-  --color-night-950: #0a0918;
-  --color-night-900: #12102a;
-  --color-night-800: #1c1840;
-  --color-night-750: #1f1c52;
-  --color-night-700: #29225a;
-  --color-night-600: #3a3078;
+  --color-night-darkest: #0a0918;
+  --color-night-darker: #12102a;
+  --color-night-dark: #1c1840;
+  --color-night: #1f1c52;
+  --color-night-light: #29225a;
+  --color-night-lighter: #3a3078;
   --color-roof: #14112e; /* silhouettes des toits du village */
   --color-snow: #eef2fd; /* neige sur les toits */
 
   /* --- Brume (textes secondaires) --------------------------------------- */
-  --color-mist-50: #f7f5ff;
-  --color-mist-100: #ece8fb;
-  --color-mist-200: #d4cef0;
-  --color-mist-300: #b0a7d9;
-  --color-mist-400: #8b81bd;
+  --color-mist-pale: #f7f5ff;
+  --color-mist-lighter: #ece8fb;
+  --color-mist-light: #d4cef0;
+  --color-mist: #b0a7d9;
+  --color-mist-dark: #8b81bd;
 
   /* --- Flamme (action principale) --------------------------------------- */
-  --color-flame-200: #ffe2b0;
-  --color-flame-300: #ffc46a;
-  --color-flame-350: #ffaa50;
-  --color-flame-400: #ffa13a;
-  --color-flame-500: #f57f1f;
-  --color-flame-600: #cf600d;
-  --color-flame-800: #9c4a0b;
+  --color-flame-pale: #ffe2b0;
+  --color-flame-lighter: #ffc46a;
+  --color-flame-light: #ffaa50;
+  --color-flame-bright: #ffa13a;
+  --color-flame: #f57f1f;
+  --color-flame-dark: #cf600d;
+  --color-flame-darker: #9c4a0b;
   --color-ember: #ff7846; /* halo de la lanterne rouge */
 
   /* --- Vermillon (sceaux, erreurs) ------------------------------- */
-  --color-seal-300: #ff9b8c;
-  --color-seal-400: #f4604c;
-  --color-seal-500: #dc3a2b;
-  --color-seal-600: #b82b1f;
-  --color-seal-650: #a5261b;
-  --color-seal-700: #8a1d15;
+  --color-seal-lighter: #ff9b8c;
+  --color-seal-light: #f4604c;
+  --color-seal: #dc3a2b;
+  --color-seal-dark: #b82b1f;
+  --color-seal-darker: #a5261b;
+  --color-seal-darkest: #8a1d15;
 
   /* --- Bambou (succès) -------------------------------------------------- */
-  --color-bamboo-300: #9fe5a9;
-  --color-bamboo-400: #5cc579;
-  --color-bamboo-500: #2f9c57;
+  --color-bamboo-lighter: #9fe5a9;
+  --color-bamboo-light: #5cc579;
+  --color-bamboo: #2f9c57;
 
   /* --- Sakura (touches douces) ------------------------------------------ */
-  --color-sakura-200: #ffdbe5;
-  --color-sakura-300: #f8a5bd;
-  --color-sakura-400: #f388a7;
+  --color-sakura-pale: #ffdbe5;
+  --color-sakura-light: #f8a5bd;
+  --color-sakura: #f388a7;
 
   /* --- Parchemin ---------------------------------------------------------- */
-  --color-paper-50: #fdf7e6;
-  --color-paper-100: #f5e9cc;
-  --color-paper-400: #c9a96b;
-  --color-paper-700: #6e5128;
+  --color-paper-pale: #fdf7e6;
+  --color-paper-light: #f5e9cc;
+  --color-paper: #c9a96b;
+  --color-paper-dark: #6e5128;
   --color-parchment: #f4ebd3; /* papier du parchemin de mission */
   --color-parchment-band: #cdb38a; /* frises latérales du parchemin */
   --color-parchment-edge: #a98d5f;
@@ -135,27 +146,51 @@
   --color-broth: #f2b057;
   --color-noodle: #ffe08a;
 
+  --color-gold-glow: #f8c950; /* lueur d'un parchemin encore scellé */
+  --color-paper-grain: #d8ba80; /* grain du papier */
+  --color-smoke-mid: #eeeaf6; /* boule de fumée */
+  --color-smoke-low: #c9c2da;
+  --color-smoke-shade: #504678;
+  --color-smoke-edge: #8c82af;
+
+  /* --- Rouleau du parchemin de mission (dégradés « cylindre ») ---------- */
+  --color-knob-light: #4a4a4a; /* bouton */
+  --color-knob-dark: #0d0d0d;
+  --color-knob-darker: #111111;
+  --color-lacquer-light: #e3848f; /* embout laqué */
+  --color-lacquer: #a23c49;
+  --color-lacquer-dark: #4a1820;
+  --color-lacquer-darker: #3d131a;
+  --color-brass-light: #f3d27a; /* bague dorée */
+  --color-brass: #b8892c;
+  --color-brass-dark: #5a3f12;
+  --color-brass-darker: #4d3510;
+  --color-jade-light: #86bfb0; /* corps du rouleau */
+  --color-jade: #3a6f63;
+  --color-jade-dark: #112824;
+  --color-jade-darker: #0e221f;
+
   /* --- Ombres & lueurs -------------------------------------------------- */
-  --shadow-glow: 0 0 0 1px rgb(255 196 106 / 0.4), 0 10px 40px -8px rgb(245 127 31 / 0.6);
-  --shadow-glow-danger: 0 10px 30px -12px var(--color-seal-500);
-  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 24px 60px -24px rgb(0 0 0 / 0.7);
-  --shadow-tile: 0 18px 40px -24px rgb(248 201 80 / 0.6); /* parchemin encore scellé */
-  --shadow-chip: 0 8px 20px -12px rgb(0 0 0 / 0.8); /* étiquette de participant */
-  --shadow-stack: 0 -6px 24px -10px rgb(0 0 0 / 0.5), 0 24px 50px -20px rgb(0 0 0 / 0.8); /* cartes empilées */
-  --shadow-scroll: 0 18px 30px -16px rgb(0 0 0 / 0.75); /* papier du parchemin */
-  --shadow-strip: 0 4px 10px rgb(0 0 0 / 0.45); /* bande du talisman */
-  --shadow-bubble: 0 6px 16px rgb(0 0 0 / 0.45); /* bulle « Touche-moi ! » */
-  --shadow-spark: 0 0 8px 2px var(--color-flame-400); /* étincelles du talisman */
-  --inset-shadow-badge: inset 0 -4px 8px rgb(0 0 0 / 0.25);
+  --shadow-glow: 0 0 0 1px color-mix(in srgb, var(--color-flame-lighter) 40%, transparent), 0 10px 40px -8px color-mix(in srgb, var(--color-flame) 60%, transparent);
+  --shadow-glow-danger: 0 10px 30px -12px var(--color-seal);
+  --shadow-card: 0 1px 0 0 color-mix(in srgb, var(--color-chalk) 6%, transparent) inset, 0 24px 60px -24px color-mix(in srgb, var(--color-soot) 70%, transparent);
+  --shadow-tile: 0 18px 40px -24px color-mix(in srgb, var(--color-gold-glow) 60%, transparent); /* parchemin encore scellé */
+  --shadow-chip: 0 8px 20px -12px color-mix(in srgb, var(--color-soot) 80%, transparent); /* étiquette de participant */
+  --shadow-stack: 0 -6px 24px -10px color-mix(in srgb, var(--color-soot) 50%, transparent), 0 24px 50px -20px color-mix(in srgb, var(--color-soot) 80%, transparent); /* cartes empilées */
+  --shadow-scroll: 0 18px 30px -16px color-mix(in srgb, var(--color-soot) 75%, transparent); /* papier du parchemin */
+  --shadow-strip: 0 4px 10px color-mix(in srgb, var(--color-soot) 45%, transparent); /* bande du talisman */
+  --shadow-bubble: 0 6px 16px color-mix(in srgb, var(--color-soot) 45%, transparent); /* bulle « Touche-moi ! » */
+  --shadow-spark: 0 0 8px 2px var(--color-flame-bright); /* étincelles du talisman */
+  --inset-shadow-badge: inset 0 -4px 8px color-mix(in srgb, var(--color-soot) 25%, transparent);
 
   /* drop-shadow : l'ombre suit la forme (texte, image détourée, SVG) */
-  --drop-shadow-legible-sm: 0 1px 4px rgb(0 0 0 / 0.9); /* texte posé sur la photo de fond */
-  --drop-shadow-legible: 0 2px 6px rgb(0 0 0 / 0.9);
-  --drop-shadow-legible-lg: 0 2px 8px rgb(0 0 0 / 0.9);
-  --drop-shadow-title: 0 8px 24px rgb(0 0 0 / 0.6);
-  --drop-shadow-lift-sm: 0 4px 10px rgb(0 0 0 / 0.5); /* objet qui flotte au-dessus du fond */
-  --drop-shadow-lift: 0 6px 8px rgb(0 0 0 / 0.45);
-  --drop-shadow-lift-lg: 0 16px 24px rgb(0 0 0 / 0.55);
+  --drop-shadow-legible-sm: 0 1px 4px color-mix(in srgb, var(--color-soot) 90%, transparent); /* texte posé sur la photo de fond */
+  --drop-shadow-legible: 0 2px 6px color-mix(in srgb, var(--color-soot) 90%, transparent);
+  --drop-shadow-legible-lg: 0 2px 8px color-mix(in srgb, var(--color-soot) 90%, transparent);
+  --drop-shadow-title: 0 8px 24px color-mix(in srgb, var(--color-soot) 60%, transparent);
+  --drop-shadow-lift-sm: 0 4px 10px color-mix(in srgb, var(--color-soot) 50%, transparent); /* objet qui flotte au-dessus du fond */
+  --drop-shadow-lift: 0 6px 8px color-mix(in srgb, var(--color-soot) 45%, transparent);
+  --drop-shadow-lift-lg: 0 16px 24px color-mix(in srgb, var(--color-soot) 55%, transparent);
 
   --blur-flake: 1.5px; /* flocons au premier plan */
 
@@ -185,16 +220,16 @@
   }
 
   body {
-    @apply min-h-dvh bg-night-950 font-sans text-mist-100 antialiased;
+    @apply min-h-dvh bg-night-darkest font-sans text-mist-lighter antialiased;
     font-feature-settings: 'ss01', 'cv11';
   }
 
   ::selection {
-    @apply bg-flame-400 text-night-950;
+    @apply bg-flame-bright text-night-darkest;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-flame-300;
+    @apply outline-2 outline-offset-2 outline-flame-lighter;
   }
 
   /* Polices en une seule graisse : pas de faux gras ni de faux italique */
@@ -222,10 +257,10 @@
 @utility text-blaze {
   background-image: linear-gradient(
     180deg,
-    var(--color-flame-200) 0%,
-    var(--color-flame-300) 35%,
-    var(--color-flame-500) 75%,
-    var(--color-seal-500) 100%
+    var(--color-flame-pale) 0%,
+    var(--color-flame-lighter) 35%,
+    var(--color-flame) 75%,
+    var(--color-seal) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -240,19 +275,19 @@
 
 /* Panneau voilé de brume (glassmorphism) */
 @utility glass {
-  background-color: rgb(28 24 64 / 0.58);
+  background-color: color-mix(in srgb, var(--color-night-dark) 58%, transparent);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgb(212 206 240 / 0.12);
+  border: 1px solid color-mix(in srgb, var(--color-mist-light) 12%, transparent);
   box-shadow: var(--shadow-card);
 }
 
 /* Grain de papier très léger */
 @utility paper-grain {
   background-image:
-    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.55), transparent 45%),
-    radial-gradient(circle at 80% 90%, rgb(216 186 128 / 0.4), transparent 50%),
-    repeating-linear-gradient(90deg, rgb(110 81 40 / 0.035) 0 2px, transparent 2px 7px);
+    radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--color-chalk) 55%, transparent), transparent 45%),
+    radial-gradient(circle at 80% 90%, color-mix(in srgb, var(--color-paper-grain) 40%, transparent), transparent 50%),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-paper-dark) 3.5%, transparent) 0 2px, transparent 2px 7px);
 }
 
 /* Marges sûres pour les mobiles à encoche */
@@ -263,13 +298,13 @@
 /* Effet « sticker » : contour blanc découpé + ombre portée.
    Les drop-shadow successifs s'additionnent et dessinent le liseré. */
 @utility sticker {
-  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff)
-    drop-shadow(0 -3px 0 #fff) drop-shadow(0 12px 14px rgb(0 0 0 / 0.45));
+  filter: drop-shadow(3px 0 0 var(--color-chalk)) drop-shadow(-3px 0 0 var(--color-chalk)) drop-shadow(0 3px 0 var(--color-chalk))
+    drop-shadow(0 -3px 0 var(--color-chalk)) drop-shadow(0 12px 14px color-mix(in srgb, var(--color-soot) 45%, transparent));
 }
 
 /* Images de personnages qui ont déjà leur propre liseré blanc : on garde seulement l'ombre portée */
 .sticker:has([data-outline='none']) {
-  filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.45));
+  filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--color-soot) 45%, transparent));
 }
 
 /* ==========================================================================
@@ -281,62 +316,62 @@
 @utility sunset-glow {
   background-image: radial-gradient(
     ellipse 60% 55% at 50% 70%,
-    color-mix(in srgb, var(--color-flame-500) 28%, transparent),
+    color-mix(in srgb, var(--color-flame) 28%, transparent),
     transparent 70%
   );
 }
 
-/* Halo d'une lanterne, dans une couleur de la palette : halo-ember, halo-flame-350… */
+/* Halo d'une lanterne, dans une couleur de la palette : halo-ember, halo-flame-light… */
 @utility halo-* {
   background-image: radial-gradient(circle, color-mix(in srgb, --value(--color-*) 55%, transparent), transparent 65%);
 }
 
 /* Boule de fumée façon dessin animé : blanche, ombrée, cernée d'un trait lilas */
 @utility smoke-puff {
-  background-image: radial-gradient(circle at 38% 32%, var(--color-white), #eeeaf6 45%, #c9c2da);
+  background-image: radial-gradient(circle at 38% 32%, var(--color-chalk), var(--color-smoke-mid) 45%, var(--color-smoke-low));
   box-shadow:
-    inset 0 -5px 9px rgb(80 70 120 / 0.22),
-    0 0 0 1.5px rgb(140 130 175 / 0.55);
+    inset 0 -5px 9px color-mix(in srgb, var(--color-smoke-shade) 22%, transparent),
+    0 0 0 1.5px color-mix(in srgb, var(--color-smoke-edge) 55%, transparent);
 }
 
 /* Bordure de brocart des ordres de mission (comme les parchemins du tirage) */
 @utility brocade {
   background-image: repeating-linear-gradient(
     90deg,
-    var(--color-night-700) 0 14px,
-    var(--color-night-600) 14px 16px
+    var(--color-night-light) 0 14px,
+    var(--color-night-lighter) 14px 16px
   );
 }
 
 /* Rouleaux du parchemin de mission : dégradés « cylindre » (clair au milieu, sombre sur les bords) */
 @utility roller-knob {
-  background-image: linear-gradient(180deg, #0d0d0d, #4a4a4a 45%, #111);
+  background-image: linear-gradient(180deg, var(--color-knob-dark), var(--color-knob-light) 45%, var(--color-knob-darker));
 }
 @utility roller-cap {
-  background-image: linear-gradient(180deg, #4a1820, #a23c49 28%, #e3848f 48%, #a23c49 70%, #3d131a);
+  background-image: linear-gradient(180deg, var(--color-lacquer-dark), var(--color-lacquer) 28%, var(--color-lacquer-light) 48%, var(--color-lacquer) 70%, var(--color-lacquer-darker));
 }
 @utility roller-ring {
-  background-image: linear-gradient(180deg, #5a3f12, #f3d27a 45%, #b8892c 72%, #4d3510);
+  background-image: linear-gradient(180deg, var(--color-brass-dark), var(--color-brass-light) 45%, var(--color-brass) 72%, var(--color-brass-darker));
 }
 @utility roller-body {
-  background-image: linear-gradient(180deg, #112824, #3a6f63 30%, #86bfb0 50%, #3a6f63 68%, #0e221f);
+  background-image: linear-gradient(180deg, var(--color-jade-dark), var(--color-jade) 30%, var(--color-jade-light) 50%, var(--color-jade) 68%, var(--color-jade-darker));
 }
 /* Rainures qui défilent quand on tire le rouleau (background-position animé par Motion) */
 @utility roller-grooves {
-  background-image: repeating-linear-gradient(180deg, transparent 0 7px, rgb(0 0 0 / 0.2) 7px 8px);
+  background-image: repeating-linear-gradient(180deg, transparent 0 7px, color-mix(in srgb, var(--color-soot) 20%, transparent) 7px 8px);
 }
 
 /* Gland du rouleau : perle et franges */
 @utility tassel-bead {
   background-image: radial-gradient(
     circle at 35% 30%,
-    var(--color-flame-200),
-    var(--color-flame-500) 60%,
-    var(--color-flame-600)
+    var(--color-flame-pale),
+    var(--color-flame) 60%,
+    var(--color-flame-dark)
   );
 }
 @utility tassel-fringe {
-  background-image: repeating-linear-gradient(90deg, var(--color-seal-500) 0 2px, var(--color-seal-700) 2px 3px);
+  background-image: repeating-linear-gradient(90deg, var(--color-seal) 0 2px, var(--color-seal-darkest) 2px 3px);
 }
 
 /* Frise latérale du parchemin : spirale de nuage + petit crapaud, en motif répété (56 px de haut) */
@@ -361,7 +396,7 @@
   clip-path: polygon(0 8%, 20% 0, 36% 9%, 52% 0, 68% 9%, 84% 0, 100% 6%, 100% 100%, 0 100%);
 }
 
-/* Couleur d'un arrêt de dégradé SVG (<stop>) prise dans la palette : stop-paper-50, stop-roll-dark… */
+/* Couleur d'un arrêt de dégradé SVG (<stop>) prise dans la palette : stop-paper-pale, stop-roll-dark… */
 @utility stop-* {
   stop-color: --value(--color-*);
 }
@@ -428,9 +463,9 @@
 @utility cartoon-sky {
   background-image: linear-gradient(
     180deg,
-    var(--color-night-950) 0%,
-    var(--color-night-800) 50%,
-    var(--color-night-700) 100%
+    var(--color-night-darkest) 0%,
+    var(--color-night-dark) 50%,
+    var(--color-night-light) 100%
   );
 }
 /* Lune : coin haut droit sur téléphone, vers l'intérieur sur grand écran (jamais derrière le titre) */
@@ -458,7 +493,7 @@
 @utility scene-veil {
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--color-night-950) 35%, transparent) 0%,
+    color-mix(in srgb, var(--color-night-darkest) 35%, transparent) 0%,
     transparent 25%
   );
 }
@@ -582,7 +617,7 @@
 
 /* Titres en dégradé (fond découpé sur le texte) : l'accent, positionné en absolu, n'en profite pas */
 .text-blaze .ninja-mark::after {
-  color: var(--color-flame-200);
+  color: var(--color-flame-pale);
 }
 
 /* Titres en dégradé + contour : les traits de Ninja Naruto sont fins, le text-stroke recouvrait

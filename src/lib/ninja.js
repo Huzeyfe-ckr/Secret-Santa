@@ -5,12 +5,12 @@
 
 /** Couleurs des badges (classes Tailwind du thème, voir index.css). */
 const BADGES = [
-  'from-seal-300 to-seal-600',
-  'from-flame-200 to-flame-500',
-  'from-bamboo-300 to-bamboo-500',
-  'from-mist-200 to-mist-400',
-  'from-sakura-200 to-sakura-400',
-  'from-flame-300 to-seal-500',
+  'from-seal-lighter to-seal-dark',
+  'from-flame-pale to-flame',
+  'from-bamboo-lighter to-bamboo',
+  'from-mist-light to-mist-dark',
+  'from-sakura-pale to-sakura',
+  'from-flame-lighter to-seal',
 ]
 
 /** Rangs ninja, du débutant au chef de village. */

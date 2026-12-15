@@ -84,7 +84,7 @@ export default function ShuffleIntro({ count, onDone }) {
             </motion.p>
           ) : (
             <motion.div key="shuffling" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -10 }}>
-              <p className="font-display text-2xl text-mist-50 sm:text-3xl">
+              <p className="font-display text-2xl text-mist-pale sm:text-3xl">
                 <NinjaText>Les ninjas mélangent les parchemins…</NinjaText>
               </p>
               <Button variant="ghost" size="sm" icon={FastForward} className="mt-4" onClick={() => onDoneRef.current()}>

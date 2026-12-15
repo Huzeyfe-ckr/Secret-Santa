@@ -69,14 +69,14 @@ export default function DrawScreen({ participants, assignments, revealed, onReve
                 transition={{ delay: 0.1 }}
               >
                 <div className="flex items-baseline justify-between text-sm font-semibold">
-                  <span className="text-mist-200">Parchemins lus</span>
-                  <span className="text-xl font-extrabold text-mist-50 tabular-nums" aria-live="polite">
-                    {openedCount} <span className="text-mist-400">/ {total}</span>
+                  <span className="text-mist-light">Parchemins lus</span>
+                  <span className="text-xl font-extrabold text-mist-pale tabular-nums" aria-live="polite">
+                    {openedCount} <span className="text-mist-dark">/ {total}</span>
                   </span>
                 </div>
-                <div className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-white/8">
+                <div className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-chalk/8">
                   <motion.div
-                    className="h-full origin-left rounded-full bg-linear-to-r from-bamboo-400 via-flame-300 to-flame-400"
+                    className="h-full origin-left rounded-full bg-linear-to-r from-bamboo-light via-flame-lighter to-flame-bright"
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: total ? openedCount / total : 0 }}
                     transition={{ type: 'spring', stiffness: 80, damping: 18 }}
@@ -88,7 +88,7 @@ export default function DrawScreen({ participants, assignments, revealed, onReve
               <AnimatePresence>
                 {allDone && (
                   <motion.div
-                    className="relative mt-5 flex items-center gap-4 rounded-3xl border border-bamboo-400/30 bg-bamboo-500/15 p-4 sm:p-5"
+                    className="relative mt-5 flex items-center gap-4 rounded-3xl border border-bamboo-light/30 bg-bamboo/15 p-4 sm:p-5"
                     initial={{ opacity: 0, y: 20, scale: 0.9 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
@@ -99,10 +99,10 @@ export default function DrawScreen({ participants, assignments, revealed, onReve
                       <Character slot="done" />
                     </Sticker>
                     <div>
-                      <p className="font-display text-xl text-mist-50">
+                      <p className="font-display text-xl text-mist-pale">
                         <NinjaText>Toutes les missions sont attribuées !</NinjaText>
                       </p>
-                      <p className="text-sm text-mist-200">Joyeux Noël, ninjas 🎄 Rendez-vous le jour J pour l’échange des cadeaux.</p>
+                      <p className="text-sm text-mist-light">Joyeux Noël, ninjas 🎄 Rendez-vous le jour J pour l’échange des cadeaux.</p>
                     </div>
                   </motion.div>
                 )}
@@ -129,12 +129,12 @@ export default function DrawScreen({ participants, assignments, revealed, onReve
 
               {/* Espace organisateur */}
               <motion.section
-                className="mt-12 rounded-3xl border border-dashed border-white/12 p-4 sm:p-5"
+                className="mt-12 rounded-3xl border border-dashed border-chalk/12 p-4 sm:p-5"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
               >
-                <h3 className="flex items-center gap-2 text-xs font-bold tracking-caps text-mist-300 uppercase">
+                <h3 className="flex items-center gap-2 text-xs font-bold tracking-caps text-mist uppercase">
                   <Lock className="size-3.5" aria-hidden /> Espace organisateur
                 </h3>
                 <div className="mt-4 flex flex-wrap gap-2">

@@ -54,7 +54,7 @@ export default function RooftopRun() {
         <p className="ink-outline font-display text-5xl text-blaze sm:text-7xl">
           <NinjaText>Livraison en cours…</NinjaText>
         </p>
-        <p className="mx-auto mt-4 max-w-md text-mist-200 drop-shadow-legible-lg sm:text-lg">
+        <p className="mx-auto mt-4 max-w-md text-mist-light drop-shadow-legible-lg sm:text-lg">
           Les ninjas filent sur les toits enneigés pour livrer les cadeaux… mais personne ne sait qui gâte qui.
         </p>
       </motion.div>

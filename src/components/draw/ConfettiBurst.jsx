@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { random } from '../../lib/random'
 
 // Couleurs des confettis (classes du thème, voir index.css)
-const COLORS = ['bg-seal-500', 'bg-seal-400', 'bg-bamboo-500', 'bg-bamboo-400', 'bg-flame-300', 'bg-white']
+const COLORS = ['bg-seal', 'bg-seal-light', 'bg-bamboo', 'bg-bamboo-light', 'bg-flame-lighter', 'bg-chalk']
 
 /**
  * Explosion de confettis de Noël et de petits shuriken (Motion) depuis le centre du parent.

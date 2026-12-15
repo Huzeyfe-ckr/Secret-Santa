@@ -28,7 +28,7 @@ function Mountain({ x0, px, py, x1 }) {
   const peak = `L${px - 28} ${py + 18} Q${px} ${py - 4} ${px + 28} ${py + 18}`
   return (
     <g filter="url(#village-outline)">
-      <path d={`M${x0} ${GROUND} ${peak} L${x1} ${GROUND} Z`} className="fill-night-600" />
+      <path d={`M${x0} ${GROUND} ${peak} L${x1} ${GROUND} Z`} className="fill-night-lighter" />
       <path
         d={`M${xl} ${capY} ${peak} L${xr} ${capY} Q${(xr + px) / 2} ${capY + 22} ${px + (xr - px) * 0.3} ${capY} Q${px} ${capY + 26} ${px - (px - xl) * 0.3} ${capY} Q${(xl + px) / 2} ${capY + 22} ${xl} ${capY} Z`}
         className="fill-snow"
@@ -57,15 +57,15 @@ function Pagoda() {
       <circle cx={CX} cy="148" r="9" className="fill-gold" />
 
       {/* socle de pierre */}
-      <rect x={CX - 80} y="405" width="160" height="28" rx="6" className="fill-mist-300" />
-      <rect x={CX - 26} y="415" width="52" height="18" rx="3" className="fill-mist-400" />
+      <rect x={CX - 80} y="405" width="160" height="28" rx="6" className="fill-mist" />
+      <rect x={CX - 26} y="415" width="52" height="18" rx="3" className="fill-mist-dark" />
 
       {TIERS.map(([top, bottom, ww, rw], i) => (
         <g key={top}>
           {/* mur + piliers */}
-          <rect x={CX - ww} y={top} width={ww * 2} height={bottom - top} className="fill-paper-100" />
-          <rect x={CX - ww} y={top} width="8" height={bottom - top} className="fill-seal-650" />
-          <rect x={CX + ww - 8} y={top} width="8" height={bottom - top} className="fill-seal-650" />
+          <rect x={CX - ww} y={top} width={ww * 2} height={bottom - top} className="fill-paper-light" />
+          <rect x={CX - ww} y={top} width="8" height={bottom - top} className="fill-seal-darker" />
+          <rect x={CX + ww - 8} y={top} width="8" height={bottom - top} className="fill-seal-darker" />
           {/* fenêtre allumée (porte au rez-de-chaussée) */}
           {i === 0 ? (
             <path d={`M${CX - 16} ${bottom} V${top + 22} Q${CX} ${top + 8} ${CX + 16} ${top + 22} V${bottom} Z`} className="fill-wood-dark" />
@@ -81,7 +81,7 @@ function Pagoda() {
           {/* toit aux bords relevés */}
           <path
             d={`M${CX - rw} ${top + 2} Q${CX - rw * 0.6} ${top} ${CX - ww * 0.75} ${top - 22} L${CX + ww * 0.75} ${top - 22} Q${CX + rw * 0.6} ${top} ${CX + rw} ${top + 2} Q${CX} ${top + 16} ${CX - rw} ${top + 2} Z`}
-            className="fill-seal-500"
+            className="fill-seal"
           />
           {/* neige sur le toit */}
           <path
@@ -92,7 +92,7 @@ function Pagoda() {
           {[-1, 1].map((side) => (
             <g key={side}>
               <line x1={CX + side * (rw - 8)} y1={top + 4} x2={CX + side * (rw - 8)} y2={top + 14} className="stroke-ink" strokeWidth="2" />
-              <ellipse cx={CX + side * (rw - 8)} cy={top + 22} rx="7" ry="9" className="fill-flame-500" />
+              <ellipse cx={CX + side * (rw - 8)} cy={top + 22} rx="7" ry="9" className="fill-flame" />
             </g>
           ))}
         </g>
@@ -105,17 +105,17 @@ function Pagoda() {
 
 // [x, largeur, hauteur du mur, classes du toit]
 const HOUSES = [
-  [560, 92, 62, 'fill-seal-500 stroke-seal-500'],
+  [560, 92, 62, 'fill-seal stroke-seal'],
   [662, 66, 48, 'fill-bauble stroke-bauble'],
-  [878, 76, 54, 'fill-bamboo-500 stroke-bamboo-500'],
-  [968, 100, 66, 'fill-flame-500 stroke-flame-500'],
-  [110, 110, 70, 'fill-flame-500 stroke-flame-500'],
-  [245, 80, 54, 'fill-seal-500 stroke-seal-500'],
+  [878, 76, 54, 'fill-bamboo stroke-bamboo'],
+  [968, 100, 66, 'fill-flame stroke-flame'],
+  [110, 110, 70, 'fill-flame stroke-flame'],
+  [245, 80, 54, 'fill-seal stroke-seal'],
   [350, 118, 74, 'fill-bauble stroke-bauble'],
-  [1120, 90, 60, 'fill-seal-500 stroke-seal-500'],
-  [1240, 118, 74, 'fill-bamboo-500 stroke-bamboo-500'],
+  [1120, 90, 60, 'fill-seal stroke-seal'],
+  [1240, 118, 74, 'fill-bamboo stroke-bamboo'],
   [1390, 88, 58, 'fill-bauble stroke-bauble'],
-  [1500, 100, 66, 'fill-flame-500 stroke-flame-500'],
+  [1500, 100, 66, 'fill-flame stroke-flame'],
 ]
 
 function House({ x, w, h, roof }) {
@@ -124,7 +124,7 @@ function House({ x, w, h, roof }) {
   const ridge = top - h * 0.55
   return (
     <g filter="url(#village-outline)">
-      <rect x={x} y={top} width={w} height={h} rx="6" className="fill-paper-100" />
+      <rect x={x} y={top} width={w} height={h} rx="6" className="fill-paper-light" />
       <path d={`M${x - 12} ${top + 4} L${x + w * 0.22} ${ridge} L${x + w * 0.78} ${ridge} L${x + w + 12} ${top + 4} Z`} className={roof} strokeWidth="10" strokeLinejoin="round" />
       <path
         d={`M${x + w * 0.22 - 12} ${ridge + 2} Q${x + w / 2} ${ridge - 16} ${x + w * 0.78 + 12} ${ridge + 2} Q${x + w * 0.62} ${ridge + 12} ${x + w * 0.5} ${ridge + 5} Q${x + w * 0.36} ${ridge + 13} ${x + w * 0.22 - 12} ${ridge + 2} Z`}
@@ -178,8 +178,8 @@ function Snowman({ x }) {
       <circle cx={x} cy={base - 30} r="32" className="fill-snow" />
       <circle cx={x} cy={base - 82} r="23" className="fill-snow" />
       {/* écharpe */}
-      <path d={`M${x - 22} ${base - 62} Q${x} ${base - 54} ${x + 22} ${base - 62} L${x + 20} ${base - 54} Q${x} ${base - 46} ${x - 20} ${base - 54} Z`} className="fill-seal-500" />
-      <rect x={x + 8} y={base - 56} width="10" height="26" rx="4" className="fill-seal-500" />
+      <path d={`M${x - 22} ${base - 62} Q${x} ${base - 54} ${x + 22} ${base - 62} L${x + 20} ${base - 54} Q${x} ${base - 46} ${x - 20} ${base - 54} Z`} className="fill-seal" />
+      <rect x={x + 8} y={base - 56} width="10" height="26" rx="4" className="fill-seal" />
       {/* bandeau ninja avec plaque */}
       <rect x={x - 23} y={base - 100} width="46" height="10" className="fill-ink" />
       <rect x={x - 11} y={base - 102} width="22" height="14" rx="3" className="fill-metal" />
@@ -187,7 +187,7 @@ function Snowman({ x }) {
       {/* visage */}
       <circle cx={x - 8} cy={base - 82} r="3" className="fill-ink" />
       <circle cx={x + 8} cy={base - 82} r="3" className="fill-ink" />
-      <path d={`M${x} ${base - 76} L${x + 18} ${base - 72} L${x} ${base - 70} Z`} className="fill-flame-500" />
+      <path d={`M${x} ${base - 76} L${x + 18} ${base - 72} L${x} ${base - 70} Z`} className="fill-flame" />
       {/* boutons */}
       <circle cx={x} cy={base - 36} r="3.5" className="fill-ink" />
       <circle cx={x} cy={base - 22} r="3.5" className="fill-ink" />
@@ -200,7 +200,7 @@ export default function SnowVillage({ className = '' }) {
     <svg
       viewBox="0 0 1600 500"
       preserveAspectRatio="xMidYMax slice"
-      className={`text-white ${className}`}
+      className={`text-chalk ${className}`}
       aria-hidden
       focusable="false"
     >
@@ -224,7 +224,7 @@ export default function SnowVillage({ className = '' }) {
         d={`M0 ${GROUND} Q200 ${GROUND - 16} 400 ${GROUND - 2} T800 ${GROUND} T1200 ${GROUND - 4} T1600 ${GROUND - 8} V500 H0 Z`}
         className="fill-snow"
       />
-      <path d="M0 482 Q300 458 600 476 T1200 472 T1600 466 V500 H0 Z" className="fill-mist-100" />
+      <path d="M0 482 Q300 458 600 476 T1200 472 T1600 466 V500 H0 Z" className="fill-mist-lighter" />
 
       <Snowman x={1018} />
       <Snowman x={330} />

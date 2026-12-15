@@ -9,7 +9,7 @@ export default function StartActions({ label, onStart, hasSession, onAskReset })
       <Button size="lg" onClick={onStart} iconRight={ArrowRight} className="relative overflow-hidden">
         <motion.span
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-white/40 blur-md"
+          className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-chalk/40 blur-md"
           initial={{ left: '-40%' }}
           animate={{ left: ['-40%', '140%'] }}
           transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 2.4, ease: 'easeInOut' }}
