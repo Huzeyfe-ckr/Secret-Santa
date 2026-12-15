@@ -85,12 +85,9 @@ export default function Hero({ ctaLabel, onStart, hasSession, onAskReset }) {
       {/* Titre + accroche + CTA */}
       <motion.div style={{ opacity: contentOpacity, y: contentY, scale: contentScale }} className="relative z-10">
         <motion.div className="flex max-w-3xl flex-col items-center" variants={container} initial="hidden" animate="show">
-          <motion.p variants={item} className="text-2xs font-bold tracking-caps text-flame-lighter uppercase xs:text-xs xs:tracking-caps-wider sm:text-sm">
-            Édition ninja · Missions de Noël
-          </motion.p>
 
           <h1 className="ink-outline mt-4 font-display leading-title drop-shadow-title">
-            <span className="sr-only">Secret Santa</span>
+            <span className="sr-only ">Secret Santa</span>
             <AnimatedWord word="Secret" className="text-blaze text-6xl sm:text-7xl lg:text-8xl" />
             <br />
             <AnimatedWord word="Santa" className="text-6xl text-paper-pale sm:text-7xl lg:text-8xl" />

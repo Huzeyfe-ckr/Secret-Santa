@@ -265,6 +265,10 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* Le dégradé n'est peint que dans la boîte de l'élément : on l'agrandit (sans changer la mise en page)
+     pour que le contour d'encre (ink-outline) qui dépasse des lettres ne soit pas coupé. */
+  padding-block: 0.2em;
+  margin-block: -0.2em;
 }
 
 /* Contour d'encre épais autour des titres (lisible sur tous les fonds) */
