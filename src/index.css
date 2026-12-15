@@ -489,8 +489,8 @@
     height: 50vh;
   }
 }
-/* Voile de lisibilité : assombrit tout le décor (ciel, lune, village) quand du contenu passe devant.
-   Son opacité (0 → 1) est pilotée par NightSky : au défilement de l'accueil, en permanence sur les écrans 2 et 3. */
+/* Voile de lisibilité : assombrit tout le décor (ciel, lune, village) pour que les textes restent lisibles.
+   Permanent, sur tous les écrans. */
 @utility scene-dim {
   background-color: color-mix(in srgb, var(--color-night-darkest) 75%, transparent);
 }

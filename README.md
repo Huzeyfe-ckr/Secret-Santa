@@ -54,7 +54,7 @@ Le prénom n'est inséré dans la page qu'une fois le parchemin entièrement ouv
 ## 📱 Mobile & accessibilité
 
 - Pensé d'abord pour le téléphone : bouton principal sous le pouce, modales qui se ferment en glissant vers le bas.
-- Fond illustré voilé dès que du contenu passe devant, pour garder le texte lisible.
+- Fond illustré recouvert d'un voile sombre sur tout le site, pour garder le texte lisible.
 - Modales accessibles (`role="dialog"`, Échap, focus restauré), `aria-live` sur les messages.
 
 ## 🗂️ Architecture
